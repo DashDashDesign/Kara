@@ -83,6 +83,7 @@ Open **Balance and keys** at the top right of the app. Each provider has its pag
 | **Black Forest Labs** | An API key | FLUX 3.1, 3, 3 Klein, 2 Pro and 2 Max |
 | **ImagineArt** | An API key | Z-Image Turbo, ImagineArt 2.0, ImagineArt 1.5 Pro, ImagineArt 1.5 (text only) |
 | **ToAPIs** | An API key | Nano Banana (Pro, 2.1, 2, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Qwen-Image 3 and 3 Pro, FLUX 2 Pro and Flex, Seedream 5.5, 5 Pro, 5 Lite, 4.5 and 4, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0 |
+| **AceDataCloud** | An API key | Nano Banana (Pro, 2.1, 2, 2 Lite, first version) |
 
 When a model exists at several providers, Kara uses the first one you have a key for and remembers your choice per model. Every image keeps the name of the provider that made it.
 

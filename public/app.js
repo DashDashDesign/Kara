@@ -348,6 +348,7 @@
         bfl: ['Black Forest Labs', 'The makers of FLUX, without a middleman. Paid per image. Needs a BFL API key.'],
         imagineart: ['ImagineArt', 'Paid per image, from the balance of your ImagineArt account. Text only: no reference images. Needs an ImagineArt API key.'],
         toapis: ['ToAPIs', 'Paid per image, many models (Nano Banana, GPT Image, Seedream...). An independent reseller. Needs a ToAPIs API key.'],
+        acedata: ['AceDataCloud', 'Paid per image, Nano Banana only. An independent reseller. Needs an AceDataCloud API key.'],
       },
       kieOn: 'KIE connected',
       kieOff: 'KIE not available',
@@ -735,6 +736,7 @@
         bfl: ['Black Forest Labs', "Les créateurs de FLUX, sans intermédiaire. Payant à l'image. Demande une clé API BFL."],
         imagineart: ['ImagineArt', "Payant à l'image, sur le solde de votre compte ImagineArt. Texte seulement : pas d'images de référence. Demande une clé API ImagineArt."],
         toapis: ['ToAPIs', "Payant à l'image, beaucoup de modèles (Nano Banana, GPT Image, Seedream...). Un revendeur indépendant. Demande une clé API ToAPIs."],
+        acedata: ['AceDataCloud', "Payant à l'image, Nano Banana seulement. Un revendeur indépendant. Demande une clé API AceDataCloud."],
       },
       kieOn: 'KIE connecté',
       kieOff: 'KIE indisponible',
@@ -913,7 +915,7 @@
 
   // Each call names the provider it is for (header x-user-provider): the one picked for the current model.
   // Online, the visitor's own key for it goes along (x-user-key). Never in a URL. Keys stay in this browser.
-  const BYOK = ['router', 'magnific', 'kie', 'fal', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis'];
+  const BYOK = ['router', 'magnific', 'kie', 'fal', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata'];
   const keys = {};
   let userProvider = '';
   try {
@@ -962,7 +964,7 @@
   // (nothing is copied into this repository). Offline, or when only a generic icon comes back, initials show instead.
   const LOGO_DOMAINS = {
     kie: 'kie.ai', fal: 'fal.ai', magnific: 'magnific.com', cloud: 'comfy.org', router: 'comfy.org', local: 'comfy.org',
-    wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com',
+    wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com', acedata: 'acedata.cloud',
     KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
     ZI: 'tongyi.aliyun.com', QW: 'qwen.ai', FX: 'bfl.ai', NB: 'gemini.google.com', GPT: 'openai.com', SD: 'seed.bytedance.com', KR: 'krea.ai', ID: 'ideogram.ai', HD: 'hidream.ai',
   };
@@ -4337,9 +4339,9 @@ function addFaceDownload(root) {
   /* ---------- Which provider runs which model ---------- */
 
   // KIE first: it is the cheapest almost every time. Then fal (prices known in advance), Comfy Router, Magnific, Comfy Cloud, this PC.
-  const ORDER = ['kie', 'fal', 'router', 'magnific', 'wavespeed', 'bfl', 'replicate', 'imagineart', 'toapis', 'cloud', 'local'];
+  const ORDER = ['kie', 'fal', 'router', 'magnific', 'wavespeed', 'bfl', 'replicate', 'imagineart', 'toapis', 'acedata', 'cloud', 'local'];
   // How providers are listed on screen: the three Comfy ways first, then the other APIs.
-  const SHOWN = ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis'];
+  const SHOWN = ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata'];
 
   // Comfy Cloud is not offered (30/10, Greg: same key as Comfy Router, only Z-Image Turbo, a subscription, never tested):
   // its code stays in the server, it just does not appear.
@@ -6388,6 +6390,7 @@ function addFaceDownload(root) {
       bfl: 'https://dashboard.bfl.ai',
       imagineart: 'https://platform.imagine.art',
       toapis: 'https://toapis.com/dashboard/tokens',
+      acedata: 'https://platform.acedata.cloud',
     };
     $('keyLink').hidden = $('keyRow').hidden || !KEY_PAGES[provider];
     $('keyLink').href = KEY_PAGES[provider] || '#';
@@ -6569,6 +6572,7 @@ function addFaceDownload(root) {
     bfl: 'https://dashboard.bfl.ai',
     imagineart: 'https://platform.imagine.art',
     toapis: 'https://toapis.com/dashboard/billing',
+    acedata: 'https://platform.acedata.cloud',
   };
 
   // Where to read the balance when the provider does not give it.

@@ -38,7 +38,7 @@ let routerLast = null;
 let routerPath = null;
 let routerIdem = null;
 const routerJobs = new Map();
-// Fake WaveSpeed, Replicate, BFL, ImagineArt and ToAPIs, under /more/<provider>
+// Fake WaveSpeed, Replicate, BFL, ImagineArt, ToAPIs and AceDataCloud, under /more/<provider>
 let moreLast = null;
 const moreJobs = new Map();
 let leakedKey = false;
@@ -220,12 +220,20 @@ const server = http.createServer((req, res) => {
         if (route === '/media/uploads') return json(res, 200, { code: 200, data: { upload: { url: `${self}/more/${who}/put`, headers: { 'content-type': 'image/png' } }, download_url: `${self}/in.png` } });
         if (route === '/uploads/images') return json(res, 200, { success: true, data: { url: `${self}/in.png` } });
         if (route === '/files') return json(res, 201, { id: 'f', urls: { get: `${self}/in.png` } });
+        // AceDataCloud reads a task with a POST: unknown ids (the key check) get a 404, like a missing task.
+        if (who === 'acedata' && route === '/nano-banana/tasks') {
+          const asked = JSON.parse(text).id;
+          if (!moreJobs.has(asked)) return json(res, 404, { error: { code: 'not_found', message: 'task not found' } });
+          const ready = Date.now() - moreJobs.get(asked) > DELAY_MS;
+          return json(res, 200, ready ? { id: asked, response: { success: true, task_id: asked, data: [{ prompt: 'x', image_url: img }] } } : { id: asked });
+        }
         const id = `more-req-${++counter}`;
         moreLast = { who, route, body: JSON.parse(text), idem: req.headers['idempotency-key'] || null };
         moreJobs.set(id, Date.now());
         if (who === 'wavespeed' || who === 'imagineart') return json(res, 200, { code: 200, data: { id, status: 'pending' } });
         if (who === 'bfl') return json(res, 200, { id, polling_url: `${self}/more/bfl/poll/${id}` });
         if (who === 'toapis') return json(res, 200, { id, object: 'generation.task', status: 'queued' });
+        if (who === 'acedata') return json(res, 200, { task_id: id });
         return json(res, 201, { id, status: 'starting' });
       });
       return;

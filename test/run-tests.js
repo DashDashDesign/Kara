@@ -995,8 +995,8 @@ async function main() {
     });
   });
 
-  // WaveSpeed, Replicate, BFL, ImagineArt, ToAPIs (lib/providers.js)
-  const MORE = ['wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis'];
+  // WaveSpeed, Replicate, BFL, ImagineArt, ToAPIs, AceDataCloud (lib/providers.js)
+  const MORE = ['wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata'];
   const SPECS = require('../lib/providers').SPECS;
   const moreRound = async (label, key, body) => {
     console.log(`  -- more providers: ${label}`);
@@ -1087,6 +1087,21 @@ async function main() {
       const left = await (await fetch(APP + '/api/balance?provider=toapis')).json();
       assert.equal(left.amount, 5.05);
       assert.equal(left.credits, 1010);
+    });
+    await check('acedata: Nano Banana asked in async, images sent as they are, the task read with a POST', async () => {
+      let s = await make('acedata', { selection: { layout: 'sheet' }, model: 'nano-banana-pro', refs: [png, png], refMode: 'sheet', render: { ratio: 'auto', resolution: '2k' } });
+      assert.equal(s.route, '/nano-banana/images');
+      assert.equal(s.body.action, 'edit');
+      assert.equal(s.body.model, 'nano-banana-pro');
+      assert.equal(s.body.async, true);
+      assert.equal(s.body.aspect_ratio, '16:9');
+      assert.equal(s.body.resolution, '2K');
+      assert.deepEqual(s.body.image_urls, [png, png]);
+      s = await make('acedata', { selection: {}, model: 'nano-banana' });
+      assert.equal(s.body.action, 'generate');
+      assert.equal(s.body.resolution, undefined);
+      assert.equal(s.body.image_urls, undefined);
+      assert.equal((await (await fetch(APP + '/api/balance?provider=acedata')).json()).error, 'unsupported');
     });
     await check('bfl: a job id pointing to another host is refused (the key never leaves for it)', async () => {
       for (const u of ['https://evil.example/x', 'https://bfl.ai.evil.example/x', 'http://api.bfl.ai/x']) {
