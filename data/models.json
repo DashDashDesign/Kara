@@ -5800,11 +5800,12 @@
     {
       "id": "minimax-h3",
       "name": "MiniMax H3 Image",
-      "open": false,
+      "open": true,
+      "license": "MiniMax Community License",
       "refs": true,
       "maxRefs": 16,
-      "en": "MiniMax's image model, up to 16 reference images.",
-      "fr": "Le modèle d'image de MiniMax, jusqu'à 16 images de référence.",
+      "en": "MiniMax's image model, up to 16 reference images. Open weights, but the license excludes running them yourself in the EU, the UK, the US and Korea. Through the online providers it works everywhere.",
+      "fr": "Le modèle d'image de MiniMax, jusqu'à 16 images de référence. Poids publics, mais la licence interdit de les faire tourner soi-même dans l'UE, au Royaume-Uni, aux États-Unis et en Corée. Via les services en ligne, il marche partout.",
       "engines": {
         "kie": {
           "ratios": [
