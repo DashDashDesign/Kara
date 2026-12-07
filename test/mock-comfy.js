@@ -38,6 +38,9 @@ let routerLast = null;
 let routerPath = null;
 let routerIdem = null;
 const routerJobs = new Map();
+// Fake WaveSpeed, Replicate, BFL, ImagineArt and ToAPIs, under /more/<provider>
+let moreLast = null;
+const moreJobs = new Map();
 let leakedKey = false;
 let interrupted = 0;
 let counter = 0;
@@ -157,6 +160,10 @@ const server = http.createServer((req, res) => {
   }
 
   // ---- Fake Comfy Router: key in X-API-Key, one route per model, native bodies and results ----
+  if (url.pathname === '/customers/balance') {
+    if (req.headers['x-api-key'] !== CLOUD_KEY) return json(res, 401, { message: 'authentication required' });
+    return json(res, 200, { amount_micros: 600, effective_balance_micros: 500, currency: 'usd' });
+  }
   if (url.pathname.startsWith('/v2/models/')) {
     if (req.headers['x-api-key'] !== CLOUD_KEY) return json(res, 401, { detail: 'Invalid API key', error_type: 'unauthorized' });
     if (req.method === 'GET' && url.pathname.endsWith('/openapi.json')) return json(res, 200, { openapi: '3.1.0' });
@@ -186,13 +193,62 @@ const server = http.createServer((req, res) => {
     const link = `http://127.0.0.1:${PORT}/signed/router_1.png`;
     if (job.model.startsWith('qwen/')) return json(res, 200, { output: { choices: [{ finish_reason: 'stop', message: { role: 'assistant', content: [{ image: link }] } }] } });
     if (job.model.startsWith('bfl/')) return json(res, 200, { status: 'Ready', result: { sample: link } });
+    if (job.model.startsWith('kling/')) return json(res, 200, { code: 0, data: [{ outputs: [{ type: 'image', url: link }] }] });
     if (job.model.startsWith('krea/')) return json(res, 200, { status: 'completed', result: { urls: [link] } });
     return json(res, 200, { data: [{ url: `http://127.0.0.1:${PORT}/signed/router_1.png`, size: '64x64' }] });
   }
   if (req.method === 'GET' && url.pathname === '/__router') return json(res, 200, { last: routerLast, path: routerPath, idem: routerIdem });
 
+  // ---- The five providers of lib/providers.js: each with its own key header, answers and upload ----
+  const more = url.pathname.match(/^\/more\/([a-z]+)(\/.*)$/);
+  if (more) {
+    const [, who, route] = more;
+    const self = `http://127.0.0.1:${PORT}`;
+    const img = `${self}/signed/more_1.png`;
+    if (req.method === 'PUT') {
+      if (req.headers.authorization || req.headers['x-key']) leakedKey = true;
+      req.resume();
+      return req.on('end', () => { res.writeHead(200); res.end(); });
+    }
+    const wants = { bfl: ['x-key', CLOUD_KEY] }[who] || ['authorization', `Bearer ${CLOUD_KEY}`];
+    if (req.headers[wants[0]] !== wants[1]) return json(res, 401, { detail: 'Unauthorized' });
+    if (req.method === 'POST') {
+      const chunks = [];
+      req.on('data', (c) => chunks.push(c));
+      req.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        if (route === '/media/uploads') return json(res, 200, { code: 200, data: { upload: { url: `${self}/more/${who}/put`, headers: { 'content-type': 'image/png' } }, download_url: `${self}/in.png` } });
+        if (route === '/uploads/images') return json(res, 200, { success: true, data: { url: `${self}/in.png` } });
+        if (route === '/files') return json(res, 201, { id: 'f', urls: { get: `${self}/in.png` } });
+        const id = `more-req-${++counter}`;
+        moreLast = { who, route, body: JSON.parse(text), idem: req.headers['idempotency-key'] || null };
+        moreJobs.set(id, Date.now());
+        if (who === 'wavespeed' || who === 'imagineart') return json(res, 200, { code: 200, data: { id, status: 'pending' } });
+        if (who === 'bfl') return json(res, 200, { id, polling_url: `${self}/more/bfl/poll/${id}` });
+        if (who === 'toapis') return json(res, 200, { id, object: 'generation.task', status: 'queued' });
+        return json(res, 201, { id, status: 'starting' });
+      });
+      return;
+    }
+    if (who === 'wavespeed' && route === '/balance') return json(res, 200, { code: 200, data: { balance: 12.5 } });
+    if (who === 'bfl' && route === '/credits') return json(res, 200, { credits: 250 });
+    if (who === 'imagineart' && route === '/usage/balance') return json(res, 200, { data: { balance: 900 } });
+    if (who === 'toapis' && route === '/user/balance') return json(res, 200, { credits_per_usd: 200, remain_balance: 5.05, remain_credits: 1010, unlimited_quota: false });
+    if (who === 'toapis' && route === '/models') return json(res, 200, { data: [] });
+    if (who === 'replicate' && route === '/account') return json(res, 200, { username: 'test' });
+    const id = (route.match(/more-req-\d+/) || [])[0];
+    if (!moreJobs.has(id)) return json(res, 404, { detail: 'not found' });
+    const ready = Date.now() - moreJobs.get(id) > DELAY_MS;
+    if (who === 'wavespeed') return json(res, 200, { code: 200, data: { status: ready ? 'completed' : 'processing', outputs: ready ? [img] : [] } });
+    if (who === 'imagineart') return json(res, 200, { data: { status: ready ? 'completed' : 'processing', images: ready ? [{ url: img }] : [] } });
+    if (who === 'toapis') return json(res, 200, ready ? { status: 'completed', result: { type: 'image', data: [{ url: img }] } } : { status: 'in_progress' });
+    if (who === 'bfl') return json(res, 200, ready ? { status: 'Ready', result: { sample: img } } : { status: 'Pending', result: null });
+    return json(res, 200, { status: ready ? 'succeeded' : 'processing', output: ready ? img : null });
+  }
+  if (req.method === 'GET' && url.pathname === '/__more') return json(res, 200, moreLast || {});
+
   // ---- Fake fal queue: key in Authorization: Key ..., links to status and result in the answer ----
-  if (/^\/(fal-ai|krea|openai|ideogram|bytedance|blackforestlabs|google)\//.test(url.pathname)) {
+  if (/^\/(fal-ai|krea|openai|ideogram|bytedance|blackforestlabs|google|kling|minimax|xai|microsoft)\//.test(url.pathname)) {
     if (req.headers.authorization !== `Key ${CLOUD_KEY}`) return json(res, 401, { detail: 'Unauthorized' });
     const m = url.pathname.match(/^(\/[^/]+\/[^/]+)\/requests\/([^/]+)(\/status)?$/);
     if (m) {
@@ -312,6 +368,10 @@ const server = http.createServer((req, res) => {
   }
 
   // ---- Fake Magnific API: key in x-magnific-api-key ----
+  if (url.pathname === '/v2/account') {
+    if (req.headers['x-magnific-api-key'] !== CLOUD_KEY) return json(res, 401, { message: 'invalid api key' });
+    return json(res, 200, { data: { plan: { tier: 'pro' }, credits: { available: 5000 } } });
+  }
   if (url.pathname.startsWith('/v1/ai/text-to-image/') || url.pathname.startsWith('/v1/ai/gemini-')) {
     if (req.headers['x-magnific-api-key'] !== CLOUD_KEY) return json(res, 401, { message: 'invalid api key' });
     if (req.method === 'POST') {

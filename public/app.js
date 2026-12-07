@@ -112,9 +112,27 @@
       aboutBy: 'Made by',
       aboutContrib: 'Contributors: ',
       aboutContribAll: 'all on GitHub',
-      budgetLabel: 'Balance',
-      budgetTitle: 'Balance per provider',
-      budgetTip: 'What is left with each image provider. Click to see them or to switch.',
+      budgetLabel: 'Balance and keys',
+      budgetTip: 'Your image providers: what is left with each one, and your keys.',
+      modelsTitle: 'Models',
+      filterType: 'Show only',
+      weightsRefs: 'With reference images',
+      onlyBadge: 'Only',
+      onlyTip: 'In Kara, only {p} has this model',
+      provAll: 'All',
+      provWindow: 'Providers',
+      provGroupReady: 'Ready',
+      provGroupAdd: 'To add',
+      provFind: 'Search a provider...',
+      provCount: '{n} models',
+      provCount1: '1 model',
+      provUse: 'Run {m} here',
+      provUsed: 'Runs {m} now',
+      provModels: 'See its models',
+      provBack: 'All providers',
+      provNone: 'No provider matches.',
+      provSetUp: 'set up',
+      keySavedShort: 'key saved',
       provReady: '{p}: ready.',
       provDown: '{p}: not answering.',
       provBalance: 'Left: {m}.',
@@ -208,9 +226,7 @@
       refImages: 'images',
       refBadFile: 'Only PNG, JPEG or WebP images.',
       needsRefsBadge: 'Needs an image',
-      settings: 'Keys',
       dockTitle: '// Settings',
-      providerTitle: '// Providers and keys',
       oddEyes: 'Odd eyes (two colours)',
       faceEditor: 'Face editor',
       viewFront: 'Front',
@@ -223,7 +239,6 @@
       sameAsHair: 'Same colour as the hair',
       hairLink: 'Choose the hair colour',
       topUp: 'Add credits',
-      noBalanceNote: 'These providers do not let an app read your balance, so it cannot be shown here. Check it on their website:',
       viewBalance: 'View my {p} balance',
       guide: 'Guide the image with this drawing',
       guideShort: 'Face drawing',
@@ -279,7 +294,7 @@
       modelTiles_small: 'Small tiles',
       modelTiles_medium: 'Medium tiles',
       modelTiles_big: 'Large tiles',
-      moneyTip: "Show prices in dollars (an estimate) or in the provider's credits",
+      moneyTip: "Show prices and balances in dollars (≈: an estimate) or in the provider's credits",
       searchModel: 'Search a model...',
       installBtn: '↓ {gb} GB',
       installTipSize: 'Install: downloads {gb} GB into your ComfyUI. A download you stop continues where it stopped.',
@@ -289,12 +304,8 @@
       installGatedTip: 'This model asks you to accept its licence on Hugging Face (free account). One click on the button, and Kara explains the three steps.',
       installTip: 'Downloads the missing files into your ComfyUI',
       noModelFound: 'No model matches.',
-      weightsAll: 'All',
       weightsOpen: 'Open weights',
-      weightsClosed: 'API only',
       weightsTip: "Open weights: you can download them. API only: they run on the provider's servers.",
-      showAll: 'Show all',
-      showAllTip: 'Also show the models this provider does not have',
       installedWord: 'installed',
       installedTip: 'Its files are already in your ComfyUI',
       removeTip: 'Delete this model from your ComfyUI (frees disk space)',
@@ -316,7 +327,12 @@
       notWith: 'not at {p}',
       keyMissing: 'add a key',
       balanceShort: 'no balance',
-      addKeyFor: 'Add a {p} key to use it (click)',
+      noKeyTip: '{p}: no key yet',
+      provChoose: 'Use {p}',
+      noKeyTitle: 'Your {p} key is missing',
+      noKeyText: 'To use these models, add your {p} key in the providers window.',
+      noKeyModel: 'To use {m}, add your {p} key in the providers window.',
+      noKeyGo: 'Add my key',
       provider: 'Provider',
       tiles_none: 'Names only',
       noAnswer: 'No answer from the app (connection lost, or the app was closed on your own machine). Reload the page and try again.',
@@ -327,6 +343,11 @@
         magnific: ['Magnific', 'Paid per image. Needs a Magnific API key.'],
         kie: ['KIE', 'Paid per image, many models (Qwen, Z-Image...). Needs a KIE API key.'],
         fal: ['fal', 'Paid per image, prices known in advance (Z-Image, FLUX, Krea...). Needs a fal API key.'],
+        wavespeed: ['WaveSpeed', 'Paid per image, often among the cheapest (Seedream, FLUX, Kling...). Needs a WaveSpeed API key.'],
+        replicate: ['Replicate', 'Paid per image (Nano Banana, Kling, Grok...). Needs a Replicate API token.'],
+        bfl: ['Black Forest Labs', 'The makers of FLUX, without a middleman. Paid per image. Needs a BFL API key.'],
+        imagineart: ['ImagineArt', 'Paid per image, from the balance of your ImagineArt account. Text only: no reference images. Needs an ImagineArt API key.'],
+        toapis: ['ToAPIs', 'Paid per image, many models (Nano Banana, GPT Image, Seedream...). An independent reseller. Needs a ToAPIs API key.'],
       },
       kieOn: 'KIE connected',
       kieOff: 'KIE not available',
@@ -351,8 +372,6 @@
       forgotOk: 'Key removed from your machine.',
       model: 'Model',
       localModels: 'On your own machine, free (a click runs it here)',
-      openModels: 'Open weights',
-      apiModels: 'API only',
       openBadge: 'Open',
       apiBadge: 'API',
       refsBadge: 'Reference images',
@@ -480,9 +499,27 @@
       aboutBy: 'Conçu par',
       aboutContrib: 'Contributeurs : ',
       aboutContribAll: 'tous sur GitHub',
-      budgetLabel: 'Solde',
-      budgetTitle: 'Solde par fournisseur',
-      budgetTip: "Ce qu'il reste chez chaque fournisseur d'images. Cliquez pour les voir ou pour en changer.",
+      budgetLabel: 'Solde et clés',
+      budgetTip: "Vos fournisseurs d'images : ce qu'il reste chez chacun, et vos clés.",
+      modelsTitle: 'Modèles',
+      filterType: 'Afficher seulement',
+      weightsRefs: 'Avec images de référence',
+      onlyBadge: 'Exclu',
+      onlyTip: 'Dans Kara, ce modèle n’existe que chez {p}',
+      provAll: 'Tous',
+      provWindow: 'Fournisseurs',
+      provGroupReady: 'Prêts',
+      provGroupAdd: 'À ajouter',
+      provFind: 'Chercher un fournisseur...',
+      provCount: '{n} modèles',
+      provCount1: '1 modèle',
+      provUse: 'Utiliser pour {m}',
+      provUsed: 'Utilisé pour {m}',
+      provModels: 'Voir ses modèles',
+      provBack: 'Tous les fournisseurs',
+      provNone: 'Aucun fournisseur ne correspond.',
+      provSetUp: 'à lancer',
+      keySavedShort: 'clé enregistrée',
       provReady: '{p} : prêt.',
       provDown: '{p} : ne répond pas.',
       provBalance: 'Reste : {m}.',
@@ -576,9 +613,7 @@
       refImages: 'images',
       refBadFile: 'Seulement des images PNG, JPEG ou WebP.',
       needsRefsBadge: 'Demande une image',
-      settings: 'Clés',
       dockTitle: '// Réglages',
-      providerTitle: '// Fournisseurs et clés',
       oddEyes: 'Yeux vairons (deux couleurs)',
       faceEditor: 'Éditeur de visage',
       viewFront: 'Face',
@@ -591,7 +626,6 @@
       sameAsHair: 'Même couleur que les cheveux',
       hairLink: 'Choisir la couleur des cheveux',
       topUp: 'Recharger des crédits',
-      noBalanceNote: "Ces fournisseurs ne permettent pas à une application de lire votre solde : il est techniquement impossible de l'afficher ici. Consultez-le sur leur site :",
       viewBalance: 'Voir mon solde {p}',
       guide: "Guider l'image avec ce dessin",
       guideShort: 'Dessin du visage',
@@ -647,7 +681,7 @@
       modelTiles_small: 'Petites cases',
       modelTiles_medium: 'Cases moyennes',
       modelTiles_big: 'Grandes cases',
-      moneyTip: "Afficher les prix en dollars (estimation) ou en crédits du fournisseur",
+      moneyTip: "Afficher les prix et les soldes en dollars (≈ : estimation) ou en crédits du fournisseur",
       searchModel: 'Rechercher un modèle...',
       installBtn: '↓ {gb} Go',
       installTipSize: "Installer : télécharge {gb} Go dans votre ComfyUI. Un téléchargement arrêté reprend là où il s'était arrêté.",
@@ -657,12 +691,8 @@
       installGatedTip: "Ce modèle demande d'accepter sa licence sur Hugging Face (compte gratuit). Un clic sur le bouton, et Kara explique les trois étapes.",
       installTip: 'Télécharge les fichiers manquants dans votre ComfyUI',
       noModelFound: 'Aucun modèle ne correspond.',
-      weightsAll: 'Tous',
       weightsOpen: 'Poids libres',
-      weightsClosed: 'API seulement',
       weightsTip: "Poids libres : on peut les télécharger. API seulement : ils tournent sur les serveurs du fournisseur.",
-      showAll: 'Voir tout',
-      showAllTip: "Affiche aussi les modèles que ce fournisseur n'a pas",
       installedWord: 'installé',
       installedTip: 'Ses fichiers sont déjà dans votre ComfyUI',
       removeTip: 'Supprimer ce modèle de votre ComfyUI (libère de la place)',
@@ -684,7 +714,12 @@
       notWith: 'pas chez {p}',
       keyMissing: 'ajouter une clé',
       balanceShort: 'pas de solde',
-      addKeyFor: 'Ajoutez une clé {p} pour l\'utiliser (clic)',
+      noKeyTip: '{p} : pas encore de clé',
+      provChoose: 'Passer par {p}',
+      noKeyTitle: 'Il manque votre clé {p}',
+      noKeyText: 'Pour utiliser ces modèles, ajoutez votre clé {p} dans la fenêtre des fournisseurs.',
+      noKeyModel: 'Pour utiliser {m}, ajoutez votre clé {p} dans la fenêtre des fournisseurs.',
+      noKeyGo: 'Ajouter ma clé',
       provider: 'Fournisseur',
       tiles_none: 'Noms seulement',
       noAnswer: 'Pas de réponse de l’app (connexion coupée, ou app fermée sur votre machine). Rechargez la page et réessayez.',
@@ -695,6 +730,11 @@
         magnific: ['Magnific', "Payant à l'image. Demande une clé API Magnific."],
         kie: ['KIE', "Payant à l'image, beaucoup de modèles (Qwen, Z-Image...). Demande une clé API KIE."],
         fal: ['fal', "Payant à l'image, prix connus d'avance (Z-Image, FLUX, Krea...). Demande une clé API fal."],
+        wavespeed: ['WaveSpeed', "Payant à l'image, souvent parmi les moins chers (Seedream, FLUX, Kling...). Demande une clé API WaveSpeed."],
+        replicate: ['Replicate', "Payant à l'image (Nano Banana, Kling, Grok...). Demande un jeton API Replicate."],
+        bfl: ['Black Forest Labs', "Les créateurs de FLUX, sans intermédiaire. Payant à l'image. Demande une clé API BFL."],
+        imagineart: ['ImagineArt', "Payant à l'image, sur le solde de votre compte ImagineArt. Texte seulement : pas d'images de référence. Demande une clé API ImagineArt."],
+        toapis: ['ToAPIs', "Payant à l'image, beaucoup de modèles (Nano Banana, GPT Image, Seedream...). Un revendeur indépendant. Demande une clé API ToAPIs."],
       },
       kieOn: 'KIE connecté',
       kieOff: 'KIE indisponible',
@@ -719,8 +759,6 @@
       forgotOk: 'Clé retirée de votre machine.',
       model: 'Modèle',
       localModels: 'Sur votre machine, gratuit (un clic le lance ici)',
-      openModels: 'Poids libres',
-      apiModels: 'API seulement',
       openBadge: 'Libre',
       apiBadge: 'API',
       refsBadge: 'Images de référence',
@@ -875,11 +913,9 @@
 
   // Each call names the provider it is for (header x-user-provider): the one picked for the current model.
   // Online, the visitor's own key for it goes along (x-user-key). Never in a URL. Keys stay in this browser.
-  const BYOK = ['router', 'magnific', 'kie', 'fal'];
+  const BYOK = ['router', 'magnific', 'kie', 'fal', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis'];
   const keys = {};
   let userProvider = '';
-  // The provider just picked in the pill when the current model does not run there: the models window shows its models, and its row stays lit.
-  let browsingProv = '';
   try {
     const old = localStorage.getItem('kara-user-key');
     if (old) {
@@ -926,6 +962,8 @@
   // (nothing is copied into this repository). Offline, or when only a generic icon comes back, initials show instead.
   const LOGO_DOMAINS = {
     kie: 'kie.ai', fal: 'fal.ai', magnific: 'magnific.com', cloud: 'comfy.org', router: 'comfy.org', local: 'comfy.org',
+    wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com',
+    KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
     ZI: 'tongyi.aliyun.com', QW: 'qwen.ai', FX: 'bfl.ai', NB: 'gemini.google.com', GPT: 'openai.com', SD: 'seed.bytedance.com', KR: 'krea.ai', ID: 'ideogram.ai', HD: 'hidream.ai',
   };
   function logo(id, text, cls = '') {
@@ -4217,8 +4255,8 @@ function addFaceDownload(root) {
   }
 
   // What one credit is worth, to show credits as dollars. KIE: its pricing page (200 credits = 1 $). Magnific: an estimate from the
-  // Premium plan (about 16 $ for 20,000 credits a month, read on third-party sites), so the figures are approximate.
-  const CREDIT_USD = { kie: 0.005, magnific: 0.0008 };
+  // Premium plan (about 16 $ for 20,000 credits a month, read on third-party sites), so the figures are approximate. ImagineArt: its doc.
+  const CREDIT_USD = { kie: 0.005, magnific: 0.0008, imagineart: 0.003 };
   // Shown as dollars (default) or as the provider's credits; kept on this device.
   const moneyMode = () => (read('kara-money') === 'credits' ? 'credits' : 'usd');
   const money = (usd) => new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 3 }).format(usd);
@@ -4299,9 +4337,9 @@ function addFaceDownload(root) {
   /* ---------- Which provider runs which model ---------- */
 
   // KIE first: it is the cheapest almost every time. Then fal (prices known in advance), Comfy Router, Magnific, Comfy Cloud, this PC.
-  const ORDER = ['kie', 'fal', 'router', 'magnific', 'cloud', 'local'];
+  const ORDER = ['kie', 'fal', 'router', 'magnific', 'wavespeed', 'bfl', 'replicate', 'imagineart', 'toapis', 'cloud', 'local'];
   // How providers are listed on screen: the three Comfy ways first, then the other APIs.
-  const SHOWN = ['local', 'router', 'kie', 'fal', 'magnific'];
+  const SHOWN = ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis'];
 
   // Comfy Cloud is not offered (30/10, Greg: same key as Comfy Router, only Z-Image Turbo, a subscription, never tested):
   // its code stays in the server, it just does not appear.
@@ -4333,14 +4371,12 @@ function addFaceDownload(root) {
   }
 
   function useModel(id) {
-    browsingProv = '';
     state.model = id;
     store('kara-model', id);
     userProvider = pickProvider(modelById(id));
   }
 
   function useProvider(p) {
-    browsingProv = '';
     store(`kara-prov-${state.model}`, p);
     userProvider = p;
     renderModels();
@@ -4360,60 +4396,92 @@ function addFaceDownload(root) {
   // Models as square tiles, like the menus: the list will grow. Hover or focus shows the details below the grid.
   // A model can carry an "img" (preview) in models.json; without it the tile shows its initials.
   // onPc: tile of the "on this PC" group, a click runs the model on this PC.
-  // The models panel: a row of providers on top; the models the chosen one does not offer are greyed,
-  // and the price under each model is the price with that provider.
-  let modelProv = read('kara-model-prov') || '';
+  // The models window: filters on the left (kind of model, provider), pictures on the right. With one provider chosen,
+  // only its models show, at its price; with all of them, each model shows with the provider that would run it.
+  let modelProv = 'all';
 
-  // Open weights or API only, and whether the models this provider does not have are shown (hidden by default).
-  const WEIGHTS = ['all', 'open', 'closed'];
-  const modelWeights = () => (WEIGHTS.includes(read('kara-model-weights')) ? read('kara-model-weights') : 'all');
-  const showUnavailable = () => read('kara-model-showall') === '1';
-  function weightButtons() {
-    const row = document.createElement('span');
-    row.className = 'tile-size model-sort model-weights';
-    row.setAttribute('role', 'group');
-    row.title = t('weightsTip');
-    for (const id of WEIGHTS) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = t(`weights${id[0].toUpperCase()}${id.slice(1)}`);
-      b.setAttribute('aria-pressed', id === modelWeights() ? 'true' : 'false');
-      b.addEventListener('click', (e) => {
-        e.stopPropagation();
-        store('kara-model-weights', id);
-        renderModels();
-      });
-      row.appendChild(b);
-    }
-    return row;
-  }
-  function showAllButton() {
+  // Two boxes to tick, together or not: open weights, models that take reference images.
+  const MODEL_FILTERS = ['open', 'refs'];
+  const filterOn = (id) => read(`kara-model-${id}`) === '1';
+  const takesRefs = (m) => !!m.refs && (modelProv === 'all' || !m.engines[modelProv] || m.engines[modelProv].maxRefs !== 0);
+  const passes = (m, id) => (id === 'open' ? !!m.open : takesRefs(m));
+  const passesAll = (m) => MODEL_FILTERS.every((id) => !filterOn(id) || passes(m, id));
+  // The provider a model shows with when none is chosen: the one running it now, else the one that would.
+  const tileProvider = (m) => (modelProv !== 'all' ? modelProv : m.id === state.model && userProvider ? userProvider : pickProvider(m));
+
+  function sideButton(text, on, count, act, mark) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'tile-size model-sort model-showall';
-    b.textContent = t('showAll');
-    b.title = t('showAllTip');
-    b.setAttribute('aria-pressed', showUnavailable() ? 'true' : 'false');
-    b.addEventListener('click', (e) => {
-      e.stopPropagation();
-      store('kara-model-showall', showUnavailable() ? '0' : '1');
-      renderModels();
-    });
+    b.className = 'side-pick';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const words = document.createElement('span');
+    words.className = 'side-pick-name';
+    if (mark) words.append(mark);
+    words.append(text);
+    const n = document.createElement('small');
+    n.textContent = count;
+    b.append(words, n);
+    b.addEventListener('click', act);
     return b;
   }
 
-  // The models window keeps the tallest height it had while it stays open (a pointer left outside by a shrinking
-  // window would close it: the bar's menus close when the pointer leaves).
-  function holdModelHeight() {
-    const box = $('modelList');
-    box.style.minHeight = `${Math.max(parseFloat(box.style.minHeight) || 0, box.offsetHeight)}px`;
-    const pop = box.closest('details');
-    if (pop && !pop.dataset.holdWatch) {
-      pop.dataset.holdWatch = '1';
-      pop.addEventListener('toggle', () => {
-        if (!pop.open) box.style.minHeight = '';
-      });
+  function sideCheck(text, id, count) {
+    const row = document.createElement('label');
+    row.className = 'side-pick side-check';
+    const words = document.createElement('span');
+    words.className = 'side-pick-name';
+    const tick = document.createElement('input');
+    tick.type = 'checkbox';
+    tick.id = `modelOnly-${id}`;
+    tick.checked = filterOn(id);
+    tick.addEventListener('change', () => {
+      store(`kara-model-${id}`, tick.checked ? '1' : '');
+      renderModels();
+      $(`modelOnly-${id}`).focus({ preventScroll: true });
+    });
+    words.append(tick, text);
+    const n = document.createElement('small');
+    n.textContent = count;
+    row.append(words, n);
+    return row;
+  }
+
+  function openModels(provider) {
+    if (provider) modelProv = provider;
+    modelQuery = '';
+    if ($('provDlg').open) $('provDlg').close();
+    if (!$('modelDlg').open) {
+      $('modelDlg').showModal();
+      noKeyboard();
     }
+    renderModels();
+    // A finger does not want the keyboard to pop up; a mouse user can type a name at once.
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) $('modelList').querySelector('.sheet-find').focus();
+    const now = $('modelList').querySelector('.model-tile[aria-pressed="true"]');
+    if (now) now.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openProviders(provider, message = '') {
+    if ($('modelDlg').open) $('modelDlg').close();
+    pendingProvider = provider || userProvider || null;
+    $('apiKey').value = '';
+    $('provFind').value = '';
+    $('provDlg').classList.toggle('detail', !!provider);
+    if (!$('provDlg').open) {
+      $('provDlg').showModal();
+      noKeyboard();
+    }
+    $('provTools').replaceChildren(moneyButtons());
+    renderSettings();
+    $('settingsResult').textContent = message;
+    $('provDetail').scrollTop = 0;
+    checkLocal();
+    loadBalances();
+  }
+
+  // A window puts the cursor in its search field: on a tablet or a phone that would open the keyboard over it.
+  function noKeyboard() {
+    if (window.matchMedia('(pointer: coarse)').matches && document.activeElement) document.activeElement.blur();
   }
 
   // Search in the models window: hides the cards that do not match, and the groups left empty.
@@ -4427,7 +4495,6 @@ function addFaceDownload(root) {
       tile.hidden = !ok;
       if (ok) shown += 1;
     }
-    for (const fold of box.querySelectorAll('.model-fold')) fold.hidden = !!q && ![...fold.querySelectorAll('.model-tile')].some((x) => !x.hidden);
     const none = box.querySelector('.model-none');
     if (none) none.hidden = shown > 0;
   }
@@ -4449,7 +4516,7 @@ function addFaceDownload(root) {
         /* ComfyUI or the route is not there: no button */
       }
     }));
-    if (changed && $('modelList').isConnected && modelProv === 'local') renderModels();
+    if (changed && $('modelDlg').open) renderModels();
   }
 
   // Deletes the files of an installed model, after a clear question (the disk space it frees, shared files kept).
@@ -4464,7 +4531,7 @@ function addFaceDownload(root) {
       const freed = out.deleted.reduce((n, f) => n + (f.gb || 0), 0).toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: 1 });
       $('modelInfo').textContent = t('removedMsg').replace('{name}', m.name).replace('{gb}', freed).replace('{kept}', String(out.kept.length));
     } catch (err) {
-      showError(err.message);
+      $('modelInfo').textContent = err.message;
     }
     loadLocalInfo(true);
   }
@@ -4497,11 +4564,7 @@ function addFaceDownload(root) {
       e.stopPropagation();
       e.preventDefault();
       if (st.needsToken) {
-        $('modelPop').open = false;
-        pendingProvider = 'local';
-        renderSettings();
-        $('settingsMenu').open = true;
-        $('settingsResult').textContent = t('hfNeeded');
+        openProviders('local', t('hfNeeded'));
         setTimeout(() => $('hfToken').focus(), 150);
         return;
       }
@@ -4510,7 +4573,7 @@ function addFaceDownload(root) {
         try {
           await postJson('/api/local/install/cancel', { model: m.id });
         } catch (err) {
-          showError(err.message);
+          $('modelInfo').textContent = err.message;
         }
         loadLocalInfo(true);
         return;
@@ -4518,7 +4581,7 @@ function addFaceDownload(root) {
       try {
         await postJson('/api/local/install', { model: m.id });
       } catch (err) {
-        showError(err.message);
+        $('modelInfo').textContent = err.message;
       }
       loadLocalInfo(true);
     };
@@ -4551,7 +4614,7 @@ function addFaceDownload(root) {
     const when = timeOf(m, provider);
     return when ? when.seconds : Infinity;
   }
-  // $ or credits, only for the providers that count in credits.
+  // $ or credits, in the models window (for the providers that count in credits) and in the providers window.
   function moneyButtons() {
     const row = document.createElement('span');
     row.className = 'tile-size model-sort model-money';
@@ -4565,8 +4628,10 @@ function addFaceDownload(root) {
       b.addEventListener('click', (e) => {
         e.stopPropagation();
         store('kara-money', id);
+        for (const x of row.children) x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
         renderModels();
         syncCost();
+        syncBalances();
       });
       row.appendChild(b);
     }
@@ -4592,12 +4657,60 @@ function addFaceDownload(root) {
     return row;
   }
 
+  // All providers together: the logos of those that have the model, top right of its picture. A click picks one for this model.
+  function providerLogos(m, provider) {
+    const row = document.createElement('em');
+    row.className = 'm-provs';
+    const ids = providersOf(m);
+    for (const p of [...ids.filter(hasKeyFor), ...ids.filter((x) => !hasKeyFor(x))]) {
+      const ok = hasKeyFor(p);
+      const el = document.createElement('span');
+      el.className = `m-prov${ok ? '' : ' off'}`;
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-pressed', p === provider ? 'true' : 'false');
+      el.title = ok ? [t('provChoose').replace('{p}', inSentence(p)), priceText(m, p).replace(/^≈ /, '')].filter(Boolean).join(' · ') : t('noKeyTip').replace('{p}', shortName(p));
+      el.appendChild(logo(p, shortName(p).slice(0, 2)));
+      const pick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!ok) {
+          showKeyNotice(p, m);
+          return;
+        }
+        store(`kara-prov-${m.id}`, p);
+        if (m.id === state.model) useProvider(p);
+        else renderModels();
+        const again = $('modelList').querySelector(`.model-tile[data-model="${m.id}"] .m-prov[aria-pressed="true"]`);
+        if (again) again.focus({ preventScroll: true });
+      };
+      el.addEventListener('click', pick);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') pick(e);
+      });
+      row.appendChild(el);
+    }
+    return row;
+  }
+
+  // The house models of a platform, which no other provider has: outlined in its colour, with a tag on the top edge.
+  const HOUSES = { IA: 'imagineart', MG: 'magnific' };
+  function onlyAt(m) {
+    const ids = Object.keys(m.engines || {});
+    return ids.length === 1 && HOUSES[m.family] === ids[0] ? ids[0] : '';
+  }
+
   function modelTile(m, provider) {
+    const house = onlyAt(m);
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'tile model-tile';
+    b.dataset.model = m.id;
     const here = !m.soon && !!(m.engines && m.engines[provider]);
     b.disabled = !here;
+    // No key yet for any provider that has it: the picture is dimmed and a click asks for the key.
+    const ready = here && hasKeyFor(provider);
+    if (here && !ready) b.classList.add('nokey');
     b.setAttribute('aria-pressed', m.id === state.model && provider === userProvider ? 'true' : 'false');
     const thumb = document.createElement('span');
     thumb.className = 'thumb';
@@ -4617,6 +4730,7 @@ function addFaceDownload(root) {
       fam.appendChild(logo(m.family, m.family));
       thumb.appendChild(fam);
     }
+    if (modelProv === 'all') b.classList.add('with-provs');
     const corner = document.createElement('span');
     corner.className = 'corner';
     corner.textContent = t(m.open ? 'openBadge' : 'apiBadge');
@@ -4625,12 +4739,23 @@ function addFaceDownload(root) {
       const refs = document.createElement('span');
       refs.className = 'refs-badge';
       refs.title = t('refsBadge');
-      refs.append(icon('image'), `${((m.engines && m.engines[provider] && m.engines[provider].maxRefs) || m.maxRefs) || ''}`);
-      thumb.appendChild(refs);
+      const takes = here && m.engines[provider].maxRefs !== undefined ? m.engines[provider].maxRefs : m.maxRefs;
+      refs.append(icon('image'), `${takes || ''}`);
+      if (takes !== 0) thumb.appendChild(refs);
     }
     const name = document.createElement('span');
     name.textContent = m.name;
     b.append(thumb, name);
+    if (house) {
+      b.dataset.only = house;
+      const tag = document.createElement('em');
+      tag.className = 'only-tag';
+      tag.title = t('onlyTip').replace('{p}', shortName(house));
+      const where = document.createElement('i');
+      where.textContent = shortName(house);
+      tag.append(logo(house, shortName(house).slice(0, 1), 'tiny'), t('onlyBadge'), where);
+      b.append(tag);
+    } else if (modelProv === 'all') b.append(providerLogos(m, provider));
     const price = document.createElement('small');
     price.className = 'm-price';
     if (here) {
@@ -4639,6 +4764,12 @@ function addFaceDownload(root) {
       const credits = CREDIT_USD[provider] && m.engines[provider].price && m.engines[provider].price[resolutionId(m.engines[provider])];
       if (credits != null && credits !== false) price.title = moneyMode() === 'usd' ? `${t('pricePerImage')} (${credits} ${t('credits')})` : `${t('pricePerImage')} (≈ ${money(credits * CREDIT_USD[provider])})`;
       if (priceText(m, provider) === t('free')) price.classList.add('free');
+      // All providers together: whose price it is.
+      if (modelProv === 'all') {
+        if (price.textContent === t('priceLater')) price.textContent = '';
+        const figure = price.textContent;
+        price.replaceChildren(logo(provider, shortName(provider).slice(0, 1), 'tiny'), figure || shortName(provider));
+      }
     } else {
       price.textContent = provider === 'local' ? t('notLocal') : t('notWith').replace('{p}', inSentence(provider));
     }
@@ -4708,13 +4839,17 @@ function addFaceDownload(root) {
     b.addEventListener('focus', info);
     b.addEventListener('click', () => {
       if (!here) return;
+      if (!ready) {
+        showKeyNotice(provider, m);
+        return;
+      }
       state.model = m.id;
       store('kara-model', m.id);
       store(`kara-prov-${m.id}`, provider);
       userProvider = provider;
       refreshStatus();
       syncBalances();
-      $('modelPop').open = false;
+      $('modelDlg').close();
       renderModels();
       renderAdvanced();
       renderRefs();
@@ -4747,22 +4882,57 @@ function addFaceDownload(root) {
     return row;
   }
 
+  // Above the models: the key of this provider is missing, with a button to its page in the providers window.
+  // m: the dimmed model that was clicked, if any.
+  function showKeyNotice(provider, m) {
+    const box = $('modelList').querySelector('.key-notice');
+    if (!box) return;
+    const words = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = t('noKeyTitle').replace('{p}', () => shortName(provider));
+    const text = document.createElement('p');
+    text.textContent = t(m ? 'noKeyModel' : 'noKeyText').replace('{p}', () => shortName(provider)).replace('{m}', () => (m ? m.name : ''));
+    words.append(title, text);
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.className = 'key-go';
+    go.textContent = t('noKeyGo');
+    go.addEventListener('click', () => {
+      if (m) askKey(provider, m.id);
+      else openProviders(provider);
+    });
+    box.replaceChildren(logo(provider, shortName(provider).slice(0, 2)), words, go);
+    box.hidden = false;
+    // A click on a model: the message blinks once, so that it is seen.
+    box.classList.remove('seen');
+    if (m) {
+      void box.offsetWidth;
+      box.classList.add('seen');
+    }
+  }
+
   function renderModels() {
     const list = $('modelList');
+    // Drawn again in place (a filter, a price): the list stays where it was scrolled.
+    const was = list.querySelector('.model-scroll');
+    const at = was ? was.scrollTop : 0;
     list.textContent = '';
     list.dataset.size = modelTileSize();
-    const all = models().models;
+    const all = models().models.filter((m) => providersOf(m).length);
     // Every provider of this version that offers at least one model.
-    const provs = SHOWN.filter((p) => providersHere().includes(p) && all.some((m) => !m.soon && m.engines && m.engines[p]));
-    if (!provs.includes(modelProv)) modelProv = provs.includes(userProvider) ? userProvider : provs.find(hasKeyFor) || provs[0] || '';
+    const provs = SHOWN.filter((p) => providersHere().includes(p) && all.some((m) => m.engines[p]));
+    if (!provs.includes(modelProv)) modelProv = 'all';
+    // Top: title, search, sort, size, close.
     const top = document.createElement('div');
-    top.className = 'prov-switch';
-    // Line 1: search and size. Line 2: the providers together. Line 3: dollars or credits, and the sort.
-    const head = document.createElement('div');
-    head.className = 'ps-head';
+    top.className = 'sheet-head';
+    const title = document.createElement('p');
+    title.className = 'mono';
+    title.id = 'modelDlgTitle';
+    title.textContent = `// ${t('modelsTitle')}`;
     const find = document.createElement('input');
     find.type = 'search';
-    find.className = 'ps-find';
+    find.className = 'sheet-find';
+    find.autocomplete = 'off';
     find.placeholder = t('searchModel');
     find.setAttribute('aria-label', t('searchModel'));
     find.value = modelQuery;
@@ -4770,84 +4940,77 @@ function addFaceDownload(root) {
       modelQuery = find.value;
       filterModels();
     });
-    find.addEventListener('keydown', (e) => e.stopPropagation());
-    head.appendChild(find);
-    const chips = document.createElement('div');
-    chips.className = 'ps-chips';
-    chips.setAttribute('aria-label', t('provider'));
     const tools = document.createElement('div');
-    tools.className = 'ps-tools';
-    top.append(head, chips, tools);
-    for (const p of provs) {
-      const ok = hasKeyFor(p);
-      const pill = document.createElement('button');
-      pill.type = 'button';
-      pill.className = `ghost small${ok ? '' : ' nokey'}`;
-      pill.setAttribute('aria-pressed', p === modelProv ? 'true' : 'false');
-      pill.append(logo(p, shortName(p).slice(0, 2), 'small'), shortName(p));
-      // Without a key: greyed, says so, and a click opens Keys for that provider.
-      if (!ok) pill.title = p === 'local' ? t('localOff') : t('addKeyFor').replace('{p}', STR[lang].providers[p][0]);
-      pill.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (!ok) {
-          if (p !== 'local') askKey(p, state.model);
-          return;
-        }
+    tools.className = 'sheet-tools';
+    tools.append(...(modelProv === 'all' || CREDIT_USD[modelProv] ? [moneyButtons()] : []), modelSortButtons(), modelSizeButtons());
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'ghost icon sheet-close';
+    close.textContent = '✕';
+    close.setAttribute('aria-label', t('close'));
+    close.addEventListener('click', () => $('modelDlg').close());
+    top.append(title, find, tools, close);
+    // Left: the two boxes to tick, then the provider.
+    const cols = document.createElement('div');
+    cols.className = 'sheet-cols';
+    const side = document.createElement('div');
+    side.className = 'sheet-side';
+    const block = (name, buttons) => {
+      const box = document.createElement('div');
+      box.className = 'side-block';
+      box.setAttribute('role', 'group');
+      box.setAttribute('aria-label', name);
+      const h = document.createElement('p');
+      h.className = 'side-title';
+      h.textContent = name;
+      box.append(h, ...buttons);
+      side.append(box);
+    };
+    const inProv = (m) => modelProv === 'all' || !!m.engines[modelProv];
+    block(t('filterType'), MODEL_FILTERS.map((id) => sideCheck(t(id === 'open' ? 'weightsOpen' : 'weightsRefs'), id, all.filter((m) => inProv(m) && passes(m, id)).length)));
+    block(t('provider'), ['all', ...provs].map((p) => {
+      const ok = p === 'all' || hasKeyFor(p);
+      const n = all.filter((m) => (p === 'all' || m.engines[p]) && passesAll(m)).length;
+      const b = sideButton(p === 'all' ? t('provAll') : shortName(p), p === modelProv, n, () => {
+        // Without a key yet: its models show dimmed, under a message that leads to the providers window.
         modelProv = p;
-        store('kara-model-prov', p);
-        // The current model goes along when this provider has it.
-        const cur = modelById(state.model);
-        if (cur && cur.engines && cur.engines[p] && p !== userProvider) useProvider(p);
-        else renderModels();
-      });
-      chips.appendChild(pill);
-    }
-    head.appendChild(modelSizeButtons());
-    tools.append(weightButtons(), ...(CREDIT_USD[modelProv] ? [moneyButtons()] : []), modelSortButtons(), showAllButton());
-    list.appendChild(top);
-    // Open weights, then API only; in each, the models of the chosen provider first.
-    const has = (m) => !m.soon && !!(m.engines && m.engines[modelProv]);
-    const sortKey = modelSort() === 'price' ? (m) => priceValue(m, modelProv) : modelSort() === 'time' ? (m) => timeValue(m, modelProv) : null;
-    // A stable sort: models with the same figure keep the usual order.
-    const order = (items) => [...items.filter(has).map((m, i) => [m, i]).sort((a, b) => (sortKey ? sortKey(a[0]) - sortKey(b[0]) || a[1] - b[1] : a[1] - b[1])).map(([m]) => m), ...items.filter((m) => !has(m))];
-    const weights = modelWeights();
-    // Only the models scroll, on a slightly darker ground, between the header and the description line.
+        renderModels();
+        $('modelList').querySelector('.model-scroll').scrollTop = 0;
+      }, p === 'all' ? null : logo(p, shortName(p).slice(0, 2), 'small'));
+      if (!ok) {
+        b.classList.add('nokey');
+        b.title = t('noKeyTip').replace('{p}', shortName(p));
+      }
+      return b;
+    }));
     const scroller = document.createElement('div');
     scroller.className = 'model-scroll';
-    list.appendChild(scroller);
-    const groups = [
-      [t('openModels'), order(all.filter((m) => m.open)), 'open'],
-      [t('apiModels'), order(all.filter((m) => !m.open)), 'api'],
-    ].filter(([, , name]) => weights === 'all' || (weights === 'open') === (name === 'open'));
-    for (const [title, every, name] of groups) {
-      // The models this provider does not have are hidden, unless "Show all" is on.
-      const items = showUnavailable() ? every : every.filter(has);
-      if (!items.length) continue;
-      const grid = document.createElement('div');
-      grid.className = 'tiles models';
-      for (const m of items) grid.appendChild(modelTile(m, modelProv));
-      const box = document.createElement('details');
-      box.className = 'model-fold';
-      const key = `kara-fold-${name}`;
-      const kept = read(key);
-      box.open = kept === null || kept === '' ? true : kept === '1';
-      const head = document.createElement('summary');
-      head.className = 'mono';
-      head.textContent = `// ${title} (${showUnavailable() ? `${items.filter(has).length}/${items.length}` : items.length})`;
-      box.addEventListener('toggle', () => store(key, box.open ? '1' : '0'));
-      // Folding a group shrinks the window: it would leave the pointer and close. Keep its height until it is closed.
-      head.addEventListener('click', () => holdModelHeight());
-      box.append(head, grid);
-      scroller.appendChild(box);
-    }
+    const notice = document.createElement('div');
+    notice.className = 'key-notice';
+    notice.setAttribute('role', 'status');
+    notice.hidden = true;
+    const main = document.createElement('div');
+    main.className = 'model-main';
+    main.append(notice, scroller);
+    cols.append(side, main);
+    list.append(top, cols);
+    if (modelProv !== 'all' && !hasKeyFor(modelProv)) showKeyNotice(modelProv);
+    // One list. The ones you can run now come first.
+    const sortKey = modelSort() === 'price' ? (m) => priceValue(m, tileProvider(m)) : modelSort() === 'time' ? (m) => timeValue(m, tileProvider(m)) : () => 0;
+    const late = (m) => (readyProvidersOf(m).length ? 0 : 1);
+    // A stable sort: models with the same figure keep the usual order (two unknown figures: infinity minus infinity is not a number).
+    const order = (items) => items.map((m, i) => [m, i, late(m), sortKey(m)]).sort((a, b) => a[2] - b[2] || (a[3] === b[3] ? a[1] - b[1] : a[3] - b[3])).map(([m]) => m);
+    const grid = document.createElement('div');
+    grid.className = 'tiles models';
+    for (const m of order(all.filter((x) => inProv(x) && passesAll(x)))) grid.appendChild(modelTile(m, tileProvider(m)));
+    scroller.appendChild(grid);
     const none = document.createElement('p');
     none.className = 'menu-note model-none';
     none.hidden = true;
     none.textContent = t('noModelFound');
     scroller.appendChild(none);
     filterModels();
-    holdModelHeight();
-    if (modelProv === 'local') loadLocalInfo();
+    if ($('modelDlg').open && hasKeyFor('local')) loadLocalInfo();
     const infoLine = document.createElement('p');
     infoLine.className = 'menu-note model-info';
     infoLine.id = 'modelInfo';
@@ -4857,6 +5020,7 @@ function addFaceDownload(root) {
     $('modelLabel').textContent = userProvider ? `${t('model')} · ${shortName(userProvider)}` : t('model');
     syncGuideDock();
     if (current) infoLine.textContent = `${current.name}: ${label(current)}`;
+    scroller.scrollTop = at;
   }
 
   function textTile(text, on, onClick) {
@@ -5477,7 +5641,7 @@ function addFaceDownload(root) {
         return;
       }
       if (!document.body.classList.contains('layout-side') || e.ctrlKey) return;
-      if (!$('viewer').hidden || !$('gallery').hidden || $('about').open || $('mcp').open) return;
+      if (!$('viewer').hidden || !$('gallery').hidden || document.querySelector('dialog[open]')) return;
       // Places that scroll on their own keep the wheel.
       if (e.target.closest('.side, .pop-panel, .drop-panel, .card-info, textarea, select, .dock')) return;
       const side = document.querySelector('.side');
@@ -6059,13 +6223,8 @@ function addFaceDownload(root) {
 
   // A model whose providers have no key yet: open Keys on the first of them.
   function askKey(provider, modelId) {
-    $('modelPop').open = false;
-    pendingProvider = provider;
     store('kara-model', modelId);
-    renderSettings();
-    $('settingsMenu').open = true;
-    loadBalances();
-    $('settingsResult').textContent = t('needKeyFor').replace('{p}', STR[lang].providers[provider][0]);
+    openProviders(provider, t('needKeyFor').replace('{p}', STR[lang].providers[provider][0]));
     $('apiKey').focus();
   }
 
@@ -6084,33 +6243,131 @@ function addFaceDownload(root) {
     loadBalances();
   }
 
+  // ComfyUI on your own machine needs no key: it is ready when it answers.
+  let localUp = null;
+  async function checkLocal() {
+    if (!providersHere().includes('local')) return;
+    const up = await api('/api/status', { headers: providerHeaders('local') }).then((s) => !!s.ok).catch(() => false);
+    if (up === localUp) return;
+    localUp = up;
+    syncBalances();
+  }
+  const currentSettings = () => pendingProvider || userProvider || (state.cfg.settings || {}).provider;
+  const isReady = (p) => hasKeyFor(p) && !(p === 'local' && localUp === false);
+
+  // The rows of the providers window: the ready ones, then those that still need a key.
+  function renderProviderRows(provider) {
+    const list = $('providerList');
+    const at = list.scrollTop;
+    list.textContent = '';
+    const q = $('provFind').value.trim().toLowerCase();
+    const ids = SHOWN.filter((p) => providersHere().includes(p) && (!q || `${p} ${shortName(p)} ${STR[lang].providers[p].join(' ')}`.toLowerCase().includes(q)));
+    for (const [title, group] of [[t('provGroupReady'), ids.filter(isReady)], [t('provGroupAdd'), ids.filter((p) => !isReady(p))]]) {
+      if (!group.length) continue;
+      const h = document.createElement('p');
+      h.className = 'side-title';
+      h.textContent = title;
+      list.append(h);
+      for (const p of group) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'prov-card';
+        row.dataset.provider = p;
+        row.setAttribute('aria-pressed', p === provider ? 'true' : 'false');
+        const words = document.createElement('span');
+        words.className = 'prov-words';
+        const name = document.createElement('strong');
+        name.textContent = shortName(p);
+        const n = models().models.filter((m) => !m.soon && m.engines && m.engines[p]).length;
+        const count = document.createElement('small');
+        count.textContent = n === 1 ? t('provCount1') : t('provCount').replace('{n}', n);
+        words.append(name, count);
+        const value = document.createElement('span');
+        value.className = 'prov-balance';
+        const b = balances[p];
+        if (!isReady(p)) {
+          value.textContent = p === 'local' ? t('provSetUp') : t('keyMissing');
+          value.classList.add('add');
+        } else value.textContent = b && (b.free || Number.isFinite(b.amount)) ? formatBalance(b) : t('keySavedShort');
+        row.append(logo(p, shortName(p).slice(0, 2), 'big'), words, value);
+        row.addEventListener('click', () => {
+          // A key typed for one provider must never be saved for another.
+          if (currentSettings() !== p) $('apiKey').value = '';
+          pendingProvider = p;
+          $('settingsResult').textContent = '';
+          $('provDlg').classList.add('detail');
+          renderSettings();
+          $('provDetail').scrollTop = 0;
+        });
+        list.append(row);
+      }
+    }
+    if (!ids.length) {
+      const none = document.createElement('p');
+      none.className = 'menu-note';
+      none.textContent = t('provNone');
+      list.append(none);
+    }
+    list.scrollTop = at;
+  }
+
+  // The page of one provider: its name, what is left, and what can be done with it.
+  function renderProviderHead(provider) {
+    const head = $('provHead');
+    head.textContent = '';
+    const actions = $('provActions');
+    actions.textContent = '';
+    if (!STR[lang].providers[provider]) return;
+    const words = document.createElement('span');
+    words.className = 'prov-words';
+    const name = document.createElement('strong');
+    name.textContent = STR[lang].providers[provider][0];
+    words.append(name);
+    if (isReady(provider)) {
+      const left = document.createElement('small');
+      const b = balances[provider];
+      left.textContent = provider === 'local' ? t('free') : b ? `${t('balance')}${lang === 'fr' ? ' : ' : ': '}${formatBalance(b, true)}` : '';
+      left.classList.toggle('on', !!(b && (b.free || Number.isFinite(b.amount))));
+      words.append(left);
+    }
+    head.append(logo(provider, shortName(provider).slice(0, 2), 'big'), words);
+    $('providerDesc').textContent = STR[lang].providers[provider][1];
+    if (!isReady(provider)) return;
+    const button = (text, act) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ghost small';
+      b.textContent = text;
+      b.addEventListener('click', act);
+      actions.append(b);
+      return b;
+    };
+    const cur = modelById(state.model);
+    if (cur && cur.engines && cur.engines[provider]) {
+      const now = provider === userProvider;
+      const use = button(t(now ? 'provUsed' : 'provUse').replace('{m}', cur.name), () => {
+        useProvider(provider);
+        $('provDlg').close();
+      });
+      use.disabled = now;
+    }
+    button(t('provModels'), () => openModels(provider));
+    if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount))) {
+      const a = document.createElement('a');
+      a.className = 'key-link';
+      a.href = BALANCE_PAGES[provider];
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = `${t('viewBalance').replace('{p}', shortName(provider))} ↗`;
+      actions.append(a);
+    }
+  }
+
   function renderSettings() {
     const info = state.cfg.settings || { editable: false, byok: false, provider: state.cfg.mode };
     const provider = pendingProvider || userProvider || info.provider;
-    const list = $('providerList');
-    list.textContent = '';
-    for (const id of SHOWN.filter((p) => providersHere().includes(p))) {
-      const [name, desc] = STR[lang].providers[id];
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'provider';
-      b.disabled = !(info.editable || info.byok);
-      b.setAttribute('aria-pressed', id === provider ? 'true' : 'false');
-      const strong = document.createElement('strong');
-      strong.textContent = name;
-      const span = document.createElement('span');
-      span.textContent = desc;
-      const bal = document.createElement('em');
-      bal.className = 'balance';
-      b.dataset.provider = id;
-      b.append(logo(id, name.slice(0, 2), 'big'), strong, span, bal);
-      b.addEventListener('click', () => {
-        pendingProvider = id;
-        renderSettings();
-      });
-      list.appendChild(b);
-    }
-    $('providerDesc').textContent = STR[lang].providers[provider] ? STR[lang].providers[provider][1] : '';
+    renderProviderRows(provider);
+    renderProviderHead(provider);
     $('comfyUrlRow').hidden = !(info.editable && provider === 'local');
     $('localBox').hidden = !(info.editable && provider === 'local');
     if (!$('localBox').hidden) renderLocal();
@@ -6126,6 +6383,11 @@ function addFaceDownload(root) {
       cloud: 'https://platform.comfy.org',
       router: 'https://platform.comfy.org/profile/api-keys',
       fal: 'https://fal.ai/dashboard/keys',
+      wavespeed: 'https://wavespeed.ai/accesskey',
+      replicate: 'https://replicate.com/account/api-tokens',
+      bfl: 'https://dashboard.bfl.ai',
+      imagineart: 'https://platform.imagine.art',
+      toapis: 'https://toapis.com/dashboard/tokens',
     };
     $('keyLink').hidden = $('keyRow').hidden || !KEY_PAGES[provider];
     $('keyLink').href = KEY_PAGES[provider] || '#';
@@ -6146,7 +6408,7 @@ function addFaceDownload(root) {
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
     $('saveSettings').hidden = !(info.editable || info.byok);
-    syncBalances();
+    syncProvMenu();
   }
 
   async function saveSettings() {
@@ -6252,7 +6514,7 @@ function addFaceDownload(root) {
     $('localProgress').querySelector('i').style.width = `${p.state === 'done' ? 100 : pct}%`;
     $('localProgressText').textContent =
       p.state === 'error' ? `${t('installError')}${p.error}` : p.state === 'done' ? t('installDone') : running ? `${t('installing')} ${p.file || ''} · ${gb(p.done || 0)} / ${gb(p.total || 0)} ${lang === 'fr' ? 'Go' : 'GB'} (${pct} %)` : '';
-    if (running && $('settingsMenu').open) localTimer = setTimeout(renderLocal, 1000);
+    if (running && $('provDlg').open) localTimer = setTimeout(renderLocal, 1000);
   }
 
   async function installModel() {
@@ -6271,12 +6533,25 @@ function addFaceDownload(root) {
 
   const balances = {};
 
-  function formatBalance(b) {
+  function formatBalance(b, full = false) {
     if (!b) return '';
     if (b.free) return t('free');
     if (Number.isFinite(b.amount)) {
-      if (b.unit === 'credits') return `${b.amount.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('credits')}`;
-      return new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: b.unit || 'USD' }).format(b.amount);
+      if (b.unit === 'credits') {
+        const credits = `${b.amount.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('credits')}`;
+        // The switch: the real credits, or what they are worth in dollars when that is known (both on the provider's own page).
+        const rate = CREDIT_USD[Object.keys(balances).find((p) => balances[p] === b)];
+        if (!rate) return credits;
+        const usd = `≈ ${new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD' }).format(b.amount * rate)}`;
+        const [first, second] = moneyMode() === 'credits' ? [credits, usd] : [usd, credits];
+        return full ? `${first} (${second})` : first;
+      }
+      const cash = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: b.unit || 'USD' }).format(b.amount);
+      // A provider that gives both (ToAPIs, Comfy Router): the switch picks, and neither is an estimate.
+      if (!Number.isFinite(b.credits)) return cash;
+      const own = `${b.credits.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('credits')}`;
+      const [first, second] = moneyMode() === 'credits' ? [own, cash] : [cash, own];
+      return full ? `${first} (${second})` : first;
     }
     return t({ unsupported: 'balanceNone', noright: 'balanceNoRight', nokey: 'balanceNoKey' }[b.error] || 'balanceError');
   }
@@ -6289,10 +6564,15 @@ function addFaceDownload(root) {
     fal: 'https://fal.ai/dashboard/billing',
     router: 'https://platform.comfy.org',
     cloud: 'https://platform.comfy.org',
+    wavespeed: 'https://wavespeed.ai',
+    replicate: 'https://replicate.com/account/billing',
+    bfl: 'https://dashboard.bfl.ai',
+    imagineart: 'https://platform.imagine.art',
+    toapis: 'https://toapis.com/dashboard/billing',
   };
 
-  // Providers that never tell an app the balance: the page where you can read it.
-  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org' };
+  // Where to read the balance when the provider does not give it.
+  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing' };
 
   async function loadBalances() {
     const info = state.cfg.settings || {};
@@ -6312,19 +6592,14 @@ function addFaceDownload(root) {
   }
 
   function syncBalances() {
-    for (const card of document.querySelectorAll('.provider[data-provider]')) {
-      const line = card.querySelector('.balance');
-      const b = balances[card.dataset.provider];
-      const text = formatBalance(b);
-      line.classList.toggle('none', !(b && (b.free || Number.isFinite(b.amount))));
-      line.textContent = text ? `${t('balance')} : ${text}`.replace(' : ', lang === 'fr' ? ' : ' : ': ') : '';
+    if ($('provDlg').open) {
+      renderProviderRows(currentSettings());
+      renderProviderHead(currentSettings());
     }
-    labelWith($('settingsLabel'), 'key', t('settings'));
     syncProvMenu();
   }
 
-  // Top right: the provider that runs the current model, with its balance. A click lists every provider
-  // with its balance; picking one runs the model there, or opens the models it has.
+  // Top right: the provider that runs the current model, with its balance. A click opens the providers window.
   function syncProvMenu() {
     const b = balances[userProvider];
     const money = b && (b.free || Number.isFinite(b.amount)) ? formatBalance(b) : '';
@@ -6340,82 +6615,8 @@ function addFaceDownload(root) {
     // The tooltip in plain words: what the pill is, whether the provider answers, what is left (no technical details).
     const who = userProvider ? shortName(userProvider) : '';
     const specific = [who ? t(state.comfyOk ? 'provReady' : 'provDown').replace('{p}', who) : '', money ? (b && b.free ? t('provFree') : t('provBalance').replace('{m}', money)) : ''].filter(Boolean).join(' ');
-    $('status').title = specific ? `${t('budgetTip')}\n${specific}` : t('budgetTip');
-    const list = $('provList');
-    list.textContent = '';
-    const head = document.createElement('p');
-    head.className = 'mono';
-    head.textContent = `// ${t('budgetTitle')}`;
-    list.appendChild(head);
-    for (const p of SHOWN.filter((x) => providersHere().includes(x))) {
-      const ok = hasKeyFor(p);
-      const row = document.createElement('button');
-      row.type = 'button';
-      row.className = `prov-row${ok ? '' : ' nokey'}`;
-      row.setAttribute('aria-pressed', p === userProvider ? 'true' : 'false');
-      if (p === browsingProv && p !== userProvider) row.classList.add('browsing');
-      const name = document.createElement('span');
-      name.className = 'prov-name';
-      name.append(logo(p, shortName(p).slice(0, 2), 'small'), shortName(p));
-      const value = document.createElement('span');
-      value.className = 'prov-balance';
-      const bb = balances[p];
-      value.textContent = !ok ? (p === 'local' ? t('localOff') : t('keyMissing')) : bb && (bb.free || Number.isFinite(bb.amount)) ? formatBalance(bb) : bb ? t('balanceShort') : '';
-      if (!ok && p !== 'local') row.title = t('addKeyFor').replace('{p}', STR[lang].providers[p][0]);
-      row.append(name, value);
-      row.addEventListener('click', () => {
-        $('provMenu').open = false;
-        if (!ok) {
-          if (p !== 'local') askKey(p, state.model);
-          return;
-        }
-        modelProv = p;
-        store('kara-model-prov', p);
-        const cur = modelById(state.model);
-        if (cur && cur.engines && cur.engines[p]) {
-          if (p !== userProvider) useProvider(p);
-          else renderModels();
-        } else {
-          // The current model is not there: show the models this provider has, and keep its row lit meanwhile.
-          browsingProv = p;
-          renderModels();
-          $('modelPop').open = true;
-          syncProvMenu();
-        }
-      });
-      if (ok && TOPUP_PAGES[p]) {
-        const wrap = document.createElement('div');
-        wrap.className = 'prov-line';
-        const plus = document.createElement('a');
-        plus.className = 'prov-topup';
-        plus.href = TOPUP_PAGES[p];
-        plus.target = '_blank';
-        plus.rel = 'noopener';
-        plus.textContent = '+';
-        plus.title = `${t('topUp')} (${shortName(p)})`;
-        wrap.append(row, plus);
-        list.appendChild(wrap);
-      } else list.appendChild(row);
-    }
-    const blind = SHOWN.filter((x) => providersHere().includes(x) && hasKeyFor(x) && BALANCE_PAGES[x]);
-    if (blind.length) {
-      const note = document.createElement('div');
-      note.className = 'prov-nobal';
-      const msg = document.createElement('p');
-      msg.className = 'menu-note';
-      msg.textContent = t('noBalanceNote');
-      note.appendChild(msg);
-      for (const x of blind) {
-        const a = document.createElement('a');
-        a.className = 'key-link';
-        a.href = BALANCE_PAGES[x];
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = `${t('viewBalance').replace('{p}', shortName(x))} ↗`;
-        note.appendChild(a);
-      }
-      list.appendChild(note);
-    }
+    $('status').setAttribute('aria-label', t('budgetLabel'));
+    $('status').title = [t('budgetTip'), specific].filter(Boolean).join('\n');
   }
 
   /* ---------- Bottom bar: menus open on hover (mouse), one at a time ---------- */
@@ -6548,10 +6749,8 @@ function addFaceDownload(root) {
       state.comfyOk = s.ok;
       state.comfyUrl = s.url;
       $('dot').className = `dot ${s.ok ? 'on' : 'off'}`;
-      const remote = ['cloud', 'router', 'magnific', 'kie', 'fal'].includes(s.mode);
-      const prefix = remote ? s.mode : 'comfy';
-      // KIE, fal and Comfy Router messages come from the server as they are; the others have translated texts.
-      const help = s.mode === 'kie' || s.mode === 'fal' || s.mode === 'router' ? s.error : remote ? t(`${prefix}Help_${s.code || 'http'}`) : `${t('comfyHelp')} ${s.url}`;
+      // Comfy Cloud and Magnific have translated messages; the other providers' come from the server as they are.
+      const help = s.mode === 'cloud' || s.mode === 'magnific' ? t(`${s.mode}Help_${s.code || 'http'}`) : s.mode === 'local' ? `${t('comfyHelp')} ${s.url}` : s.error;
       if (Number.isFinite(s.credits)) state.credits = s.credits;
       syncProvMenu();
       if (!s.ok && !state.busy) showError(help);
@@ -6648,9 +6847,12 @@ function addFaceDownload(root) {
     $('refModeRow').querySelector('[data-mode="inspire"]').textContent = t('refInspire');
     $('refModeRow').querySelector('[data-mode="sheet"]').title = t('refSheetNote');
     $('refModeRow').querySelector('[data-mode="inspire"]').title = t('refInspireNote');
-    labelWith($('settingsLabel'), 'key', t('settings'));
     $('dockTitle').textContent = t('dockTitle');
-    $('providerTitle').textContent = t('providerTitle');
+    $('provDlgTitle').textContent = `// ${t('provWindow')}`;
+    $('provFind').placeholder = t('provFind');
+    $('provFind').setAttribute('aria-label', t('provFind'));
+    $('provClose').setAttribute('aria-label', t('close'));
+    $('provBack').textContent = `‹ ${t('provBack')}`;
     $('comfyUrlLabel').textContent = t('comfyUrlLabel');
     $('rememberLabel').textContent = t('remember');
     $('saveSettings').textContent = t('save');
@@ -6792,7 +6994,7 @@ function addFaceDownload(root) {
     },
   };
   // What each step points at (null: the middle of the screen).
-  const TOUR_TARGETS = [null, '#provMenu', '#controls', '#dock .dock-block', '#generate'];
+  const TOUR_TARGETS = [null, '#status', '#controls', '#dock .dock-block', '#generate'];
   let tourStep = 0;
 
   function tourText() {
@@ -6803,7 +7005,7 @@ function addFaceDownload(root) {
   function readyProviders() {
     const out = [];
     if (state.comfyOk && hasKeyFor('local')) out.push(inSentence('local'));
-    for (const p of ['router', 'kie', 'fal', 'magnific']) if (hasKeyFor(p) && (state.cfg.settings || {}).providers && state.cfg.settings.providers.includes(p)) out.push(shortName(p));
+    for (const p of SHOWN) if (p !== 'local' && hasKeyFor(p) && (state.cfg.settings || {}).providers && state.cfg.settings.providers.includes(p)) out.push(shortName(p));
     return out;
   }
 
@@ -6822,11 +7024,7 @@ function addFaceDownload(root) {
     const openKeysOn = (p) => {
       endTour(false);
       store('kara-tour-step', String(Math.min(tourStep + 1, TOUR_TARGETS.length - 1)));
-      pendingProvider = p;
-      renderSettings();
-      $('settingsMenu').open = true;
-      loadBalances();
-      $('settingsResult').textContent = tourText().paused;
+      openProviders(p, tourText().paused);
     };
     $('tourLocal').addEventListener('click', () => openKeysOn('local'));
     // Clicking Generate on the last step is the end of the guide.
@@ -7066,7 +7264,7 @@ function addFaceDownload(root) {
     if (['random', 'fixed', 'inc', 'dec'].includes(savedMode)) state.seedMode = savedMode;
     $('seedMode').value = state.seedMode;
     for (const [id, name] of [['modelPop', 'chip'], ['ratioPop', 'ratio'], ['resPop', 'grid'], ['guidePop', 'face'], ['extraPop', 'pencil'], ['seedPop', 'dice']]) {
-      const sum = $(id).querySelector('summary');
+      const sum = $(id).querySelector('.chipbtn');
       const words = document.createElement('span');
       words.className = 'words';
       words.append(...sum.childNodes);
@@ -7086,9 +7284,6 @@ function addFaceDownload(root) {
     if (state.cfg.settings && state.cfg.settings.editable) checkUpdate();
     syncCost();
     loadBalances();
-    $('settingsMenu').addEventListener('toggle', () => {
-      if ($('settingsMenu').open) loadBalances();
-    });
     // One open menu at a time on the left (also for browsers that ignore the shared name).
     let openMenu = null;
     $('controls').addEventListener('toggle', (e) => {
@@ -7109,7 +7304,7 @@ function addFaceDownload(root) {
     setupCardInfo();
     // Icon-only buttons and chips: their name (and value) as a tooltip, read when the pointer or focus arrives.
     const nameIt = (e) => {
-      const el = e.target.closest && e.target.closest('.top button, .top summary, .dock summary.chipbtn, .dock #advancedBtn, .dock .promptpop > summary');
+      const el = e.target.closest && e.target.closest('.top button, .top summary, .dock .chipbtn, .dock #advancedBtn, .dock .promptpop > summary');
       if (!el) return;
       const label = el.querySelector(':scope > .words, :scope > .lbl, :scope > .btn-text');
       const details = el.closest('details');
@@ -7307,7 +7502,7 @@ function addFaceDownload(root) {
       if (!$('gallery').hidden) return;
       if (e.key === 'Escape') closeImageMenu();
       if (e.key === 'Escape') {
-        $('inspirations').open = $('sessionMenu').open = $('historyMenu').open = $('settingsMenu').open = false;
+        $('inspirations').open = $('sessionMenu').open = $('historyMenu').open = false;
         for (const d of document.querySelectorAll('#dock details[open]')) d.open = false;
       }
       // Ctrl (or Cmd) + Enter generates, even while typing, like most AI tools.
@@ -7348,9 +7543,7 @@ function addFaceDownload(root) {
       }
       if (!e.target.closest('#inspirations')) $('inspirations').open = false;
       if (!e.target.closest('#historyMenu')) $('historyMenu').open = false;
-      if (!e.target.closest('#provMenu')) $('provMenu').open = false;
       if (!e.target.closest('#sessionMenu')) $('sessionMenu').open = false;
-      if (!e.target.closest('#settingsMenu')) $('settingsMenu').open = false;
     });
     $('extra').after(clearButton(() => {
       $('extra').value = '';
@@ -7377,11 +7570,29 @@ function addFaceDownload(root) {
     // Only a copy running on this computer can be driven by an agent: the online version has no MCP button.
     $('mcpBtn').hidden = !(state.cfg.settings && state.cfg.settings.editable && !state.cfg.settings.byok);
     $('mcpBtn').addEventListener('click', openMcp);
-    $('modelPop').addEventListener('toggle', () => {
-      if (!$('modelPop').open && browsingProv) {
-        browsingProv = '';
-        syncProvMenu();
-      }
+    $('modelBtn').addEventListener('click', () => openModels());
+    $('status').addEventListener('click', () => openProviders());
+    $('provClose').addEventListener('click', () => $('provDlg').close());
+    $('provBack').addEventListener('click', () => $('provDlg').classList.remove('detail'));
+    $('provFind').addEventListener('input', () => renderProviderRows(currentSettings()));
+    $('apiKey').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveSettings();
+    });
+    for (const id of ['modelDlg', 'provDlg']) {
+      // A click on the dimmed page closes the window (not the end of a text selection dragged out of it);
+      // the page's own shortcuts sleep while it is open.
+      let down = null;
+      $(id).addEventListener('pointerdown', (e) => {
+        down = e.target;
+      });
+      $(id).addEventListener('click', (e) => {
+        if (e.target === $(id) && down === $(id)) $(id).close();
+      });
+      $(id).addEventListener('keydown', (e) => e.stopPropagation());
+    }
+    $('provDlg').addEventListener('close', () => {
+      $('apiKey').value = '';
+      pendingProvider = null;
     });
     $('about').addEventListener('click', (e) => {
       if (e.target === $('about')) $('about').close();

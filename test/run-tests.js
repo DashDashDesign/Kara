@@ -631,6 +631,11 @@ async function main() {
       assert.doesNotMatch(raw, /test-key/);
     });
     let job;
+    await check('magnific: the credits left are read from the account', async () => {
+      const b = await (await fetch(APP + '/api/balance?provider=magnific')).json();
+      assert.equal(b.amount, 5000);
+      assert.equal(b.unit, 'credits');
+    });
     await check('magnific: generate sends prompt, seed and the closest size', async () => {
       const res = await post('/api/generate', { selection: { layout: 'fullbody' }, extra: 'a blue hat', seed: 99 });
       assert.equal(res.status, 200);
@@ -949,13 +954,13 @@ async function main() {
       assert.equal((await fetch(APP + r.images[0].url)).status, 200);
       assert.equal((await (await fetch(MOCK + '/__cloud')).json()).leakedKey, false);
     });
-    await check('balance: fal in dollars, Magnific has none, the page never sees a key', async () => {
+    await check('balance: fal in dollars, Magnific without a key says so, the page never sees a key', async () => {
       const text = await (await fetch(APP + '/api/balance?provider=fal')).text();
       const b = JSON.parse(text);
       assert.equal(b.amount, 24.5);
       assert.equal(b.unit, 'USD');
       assert.equal(text.includes('test-key'), false);
-      assert.equal((await (await fetch(APP + '/api/balance?provider=magnific')).json()).error, 'unsupported');
+      assert.equal((await (await fetch(APP + '/api/balance?provider=magnific')).json()).error, 'nokey');
       assert.equal((await (await fetch(APP + '/api/balance?provider=kie')).json()).amount, 1000);
     });
     await check('each request picks its provider: KIE through the header while the default is fal, image link carries it', async () => {
@@ -987,6 +992,146 @@ async function main() {
     await check('fal: wrong key is reported', async () => {
       const s = await (await fetch(APP + '/api/status')).json();
       assert.equal(s.code, 'badkey');
+    });
+  });
+
+  // WaveSpeed, Replicate, BFL, ImagineArt, ToAPIs (lib/providers.js)
+  const MORE = ['wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis'];
+  const SPECS = require('../lib/providers').SPECS;
+  const moreRound = async (label, key, body) => {
+    console.log(`  -- more providers: ${label}`);
+    const mock = start('test/mock-comfy.js', { MOCK_DELAY: '500' });
+    const env = { PORT: '3299', COMFY_MODE: 'local', COMFY_URL: MOCK, COMFY_CLOUD_API_KEY: '', MAGNIFIC_API_KEY: '', KIE_API_KEY: '', FAL_KEY: '' };
+    for (const p of MORE) Object.assign(env, { [SPECS[p].env]: key, [SPECS[p].urlEnv]: `${MOCK}/more/${p}` });
+    const app = start('server.js', env);
+    try {
+      await waitFor(MOCK + '/system_stats');
+      await waitFor(APP + '/api/status');
+      await body();
+    } finally {
+      mock.kill();
+      app.kill();
+      await sleep(300);
+    }
+  };
+  const as = (p) => ({ 'x-user-provider': p, 'content-type': 'application/json' });
+  await moreRound('good key', 'test-key', async () => {
+    const png = 'data:image/png;base64,iVBORw0KGgo=';
+    const make = async (p, body) => {
+      const res = await fetch(APP + '/api/generate', { method: 'POST', headers: as(p), body: JSON.stringify(body) });
+      const job = await res.json();
+      assert.equal(res.status, 200, job.error);
+      assert.ok(job.promptId.startsWith(`${p}:`));
+      const seen = await (await fetch(MOCK + '/__more')).json();
+      assert.equal(seen.who, p);
+      let r;
+      for (let i = 0; i < 20; i++) {
+        r = await (await fetch(`${APP}/api/job?id=${encodeURIComponent(job.promptId)}`, { headers: as(p) })).json();
+        if (r.status === 'done' || r.status === 'error') break;
+        await sleep(150);
+      }
+      assert.equal(r.status, 'done', r.error);
+      assert.equal((await fetch(APP + r.images[0].url)).status, 200);
+      return seen;
+    };
+    await check('more providers: the key test works for each, keys never reach the page', async () => {
+      for (const p of MORE) assert.equal((await (await fetch(APP + '/api/status', { headers: as(p) })).json()).ok, true, p);
+      const text = await (await fetch(APP + '/api/settings')).text();
+      for (const p of MORE) assert.equal(JSON.parse(text).hasKey[p], true);
+      assert.equal(text.includes('test-key'), false);
+      const bal = async (p) => (await (await fetch(`${APP}/api/balance?provider=${p}`)).json());
+      assert.equal((await bal('wavespeed')).amount, 12.5);
+      assert.equal((await bal('bfl')).amount, 2.5);
+      assert.equal((await bal('imagineart')).amount, 900);
+      assert.equal((await bal('replicate')).error, 'unsupported');
+    });
+    await check('wavespeed: Seedream 5.5 uploads the images, uses the edit route, and an Ideogram edit splits its images', async () => {
+      let s = await make('wavespeed', { selection: { layout: 'sheet' }, model: 'seedream-5-5', refs: [png, png], refMode: 'sheet', render: { ratio: 'auto', resolution: '3k' } });
+      assert.equal(s.route, '/bytedance/seedream-v5.5/edit');
+      assert.equal(s.body.resolution, '3k');
+      assert.equal(s.body.aspect_ratio, '16:9');
+      assert.equal(s.body.images.length, 2);
+      s = await make('wavespeed', { selection: {}, model: 'ideogram-4-6', refs: [png, png, png], refMode: 'sheet' });
+      assert.match(s.body.image, /^http/);
+      assert.equal(s.body.reference_images.length, 2);
+      assert.equal((await (await fetch(MOCK + '/__cloud')).json()).leakedKey, false, 'the key must not reach the upload or image link');
+    });
+    await check('replicate, bfl, imagineart: each gets its own request, and the image comes back', async () => {
+      let s = await make('replicate', { selection: {}, model: 'nano-banana-pro', refs: [png], refMode: 'sheet' });
+      assert.equal(s.route, '/models/google/nano-banana-pro/predictions');
+      assert.equal(s.body.input.image_input.length, 1);
+      assert.equal(s.body.input.resolution, '1K');
+      s = await make('bfl', { selection: {}, model: 'flux-2-pro', refs: [png, png], refMode: 'sheet', seed: 4 });
+      assert.equal(s.route, '/flux-2-pro');
+      assert.equal(s.body.input_image_2, 'iVBORw0KGgo=');
+      assert.equal(s.body.seed, 4);
+      s = await make('bfl', { selection: {}, model: 'flux-3-1' });
+      assert.equal(s.body.grounding, 'off');
+      s = await make('wavespeed', { selection: {}, model: 'gpt-image-2-6-flare', refs: [png], refMode: 'sheet' });
+      assert.equal(s.route, '/openai/gpt-image-2.6-flare/edit');
+      assert.equal(s.body.quality, 'high');
+      s = await make('imagineart', { selection: {}, model: 'imagineart-2' });
+      assert.deepEqual(Object.keys(s.body.input).sort(), ['aspect_ratio', 'prompt']);
+      assert.ok(s.body.input.prompt.length <= 2000);
+    });
+    await check('toapis: the model is named in the request, the size goes where each model wants it, images are uploaded', async () => {
+      let s = await make('toapis', { selection: { layout: 'sheet' }, model: 'nano-banana-pro', refs: [png], refMode: 'sheet', render: { ratio: 'auto', resolution: '2k' } });
+      assert.equal(s.route, '/images/generations');
+      assert.equal(s.body.model, 'gemini-3-pro-image-preview');
+      assert.equal(s.body.size, '16:9');
+      assert.deepEqual(s.body.metadata, { resolution: '2K' });
+      assert.match(s.body.image_urls[0], /^http/);
+      s = await make('toapis', { selection: {}, model: 'qwen-3', render: { ratio: 'auto', resolution: '2k' } });
+      assert.equal(s.body.resolution, '2K');
+      assert.deepEqual(s.body.metadata, { prompt_extend: false });
+      const left = await (await fetch(APP + '/api/balance?provider=toapis')).json();
+      assert.equal(left.amount, 5.05);
+      assert.equal(left.credits, 1010);
+    });
+    await check('bfl: a job id pointing to another host is refused (the key never leaves for it)', async () => {
+      for (const u of ['https://evil.example/x', 'https://bfl.ai.evil.example/x', 'http://api.bfl.ai/x']) {
+        const id = `bfl:u${Buffer.from(u).toString('base64url')}`;
+        const r = await (await fetch(`${APP}/api/job?id=${id}`, { headers: as('bfl') })).json();
+        assert.equal(r.status, 'error', u);
+      }
+    });
+    await check('magnific: Qwen 3 and FLUX 2 Pro name their images their own way, Mystic takes none', async () => {
+      const mag = require('../lib/magnific-api');
+      const ask = { prompt: 'x', seed: 1, width: 1600, height: 900, resolution: '1k', refs: [png, png] };
+      assert.equal(mag.request('qwen-3', ask).body.images.length, 2);
+      const flux = mag.request('flux-2-pro', ask).body;
+      assert.equal(flux.width, 1440);
+      const turbo = require('../lib/magnific-api').request('flux-2-turbo', { prompt: 'x', seed: 1, width: 4096, height: 1024 }).body;
+      assert.deepEqual(turbo.image_size, { width: 2048, height: 512 });
+      assert.equal(turbo.width, undefined);
+      assert.ok(flux.input_image && flux.input_image_2 && !flux.reference_images);
+      const mystic = mag.request('mystic', ask).body;
+      assert.equal(mystic.aspect_ratio, 'widescreen_16_9');
+      assert.equal(mystic.reference_images, undefined);
+    });
+    await check('models.json: every model a provider is said to offer is known by its client, with ratios the app has', async () => {
+      const all = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'models.json'), 'utf8'));
+      const known = { kie: require('../lib/kie').MODELS, fal: require('../lib/fal').MODELS, router: require('../lib/router').MODELS, magnific: require('../lib/magnific-api').MODELS };
+      for (const p of MORE) known[p] = SPECS[p].models;
+      const ratios = all.ratios.map((r) => r.id);
+      for (const m of all.models) {
+        for (const [p, engine] of Object.entries(m.engines)) {
+          if (engine.ratios !== 'all') for (const r of engine.ratios) assert.ok(ratios.includes(r), `${m.id} at ${p}: ratio ${r}`);
+          if (!known[p]) continue;
+          assert.ok(known[p][m.id], `${m.id} is not in the ${p} client`);
+          if (MORE.includes(p)) {
+            const refs = !m.refs ? 0 : engine.maxRefs !== undefined ? engine.maxRefs : m.maxRefs;
+            assert.equal(known[p][m.id].maxRefs, refs, `${m.id} at ${p}: reference images`);
+            for (const r of engine.resolutions) if (known[p][m.id].res) assert.ok(known[p][m.id].res[r.id], `${m.id} at ${p}: ${r.id}`);
+          }
+        }
+      }
+      for (const p of MORE) for (const id of Object.keys(SPECS[p].models)) assert.ok(all.models.find((m) => m.id === id).engines[p], `${id} at ${p} is not in models.json`);
+    });
+  });
+  await moreRound('wrong key', 'nope', async () => {
+    await check('more providers: a wrong key is reported', async () => {
+      for (const p of MORE) assert.equal((await (await fetch(APP + '/api/status', { headers: as(p) })).json()).code, 'badkey', p);
     });
   });
 
@@ -1058,6 +1203,30 @@ async function main() {
       assert.equal(r.status, 'done');
       assert.equal((await fetch(APP + r.images[0].url)).status, 200);
     });
+    await check('comfy router: Kling 4, MiniMax H3, Grok 2, FLUX 3.1, Seedream 5.5 and Recraft get their own bodies', async () => {
+      const png = 'data:image/png;base64,iVBORw0KGgo=';
+      const ask = async (model, refs) => {
+        const job = await (await post('/api/generate', { selection: { layout: 'sheet' }, model, ...(refs ? { refs, refMode: 'sheet' } : {}) })).json();
+        const seen = (await (await fetch(MOCK + '/__router')).json()).last;
+        assert.equal((await routerWait(job.promptId)).status, 'done', model);
+        return seen;
+      };
+      let s = await ask('kling-4', [png]);
+      assert.deepEqual(s.contents[1], { type: 'refer_image', url: 'iVBORw0KGgo=', id: 'image_1' });
+      assert.equal(s.settings.aspect_ratio, '16:9');
+      s = await ask('minimax-h3', [png]);
+      assert.deepEqual(s.images, [{ image_url: png }]);
+      assert.equal(s.disable_prompt_enhanced, true);
+      s = await ask('grok-imagine-2', [png]);
+      assert.equal(s.images[0].url, png);
+      s = await ask('flux-3-1');
+      assert.equal(s.grounding, 'off');
+      s = await ask('seedream-5-5');
+      const [w, h] = s.size.split('x').map(Number);
+      assert.ok(w * h >= 921600 && w * h <= 8294400, s.size);
+      s = await ask('recraft-4-1-pro');
+      assert.equal(s.size, '2688x1536');
+    });
     await check('comfy router: Qwen-Image 3, FLUX 2 and Krea 2 Turbo get their own bodies and their images come back', async () => {
       let job = await (await post('/api/generate', { selection: { layout: 'portrait' }, model: 'qwen-3-pro', seed: 5 })).json();
       let seen = await (await fetch(MOCK + '/__router')).json();
@@ -1084,6 +1253,11 @@ async function main() {
       r = await routerWait(job.promptId);
       assert.equal(r.status, 'done');
       assert.equal((await fetch(APP + r.images[0].url)).status, 200);
+    });
+    await check('comfy router: the balance is read in dollars and in credits', async () => {
+      const b = await (await fetch(APP + '/api/balance?provider=router')).json();
+      assert.equal(b.amount, 5);
+      assert.equal(b.credits, 1055);
     });
     await check('comfy router: a forged job id is refused', async () => {
       const r = await (await fetch(`${APP}/api/job?id=${encodeURIComponent('router:evil/../../x|12345678')}`)).json();

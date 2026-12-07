@@ -10,7 +10,7 @@
 //   add --local to use ComfyUI on this PC (COMFY_URL in .env) instead of fal
 //   node tools/previews.js --import   the thumbnails made on Magnific (tools/magnific-previews.json)
 //   node tools/previews.js --models   the base character once with each model (KIE or fal, whichever has a key), for the models panel
-//   node tools/previews.js --models --only hidream-i1   that model again (it costs: ask first)
+//   node tools/previews.js --models --only hidream-i1   that model again (it costs: ask first); add --fal for fal only
 // MOSS through fal: 0.05 $ per megapixel, so about 0.013 $ per 512 x 512 thumbnail.
 
 const fs = require('fs');
@@ -187,7 +187,7 @@ function shrink(file, size = 512) {
 // One model through KIE (first, cheapest) or fal: queue, wait, download a light file.
 // prompt and name: the base character and model-<id> unless given (menu thumbnails).
 async function makeModelPreview(model, prompt = basePrompt(), name = `model-${model.id}`) {
-  const kieKey = (process.env.KIE_API_KEY || '').trim();
+  const kieKey = process.argv.includes('--fal') ? '' : (process.env.KIE_API_KEY || '').trim(); // --fal: fal only
   const falKey = (process.env.FAL_KEY || '').trim();
   const engines = model.engines || {};
   let client;

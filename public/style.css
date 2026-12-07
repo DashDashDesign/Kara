@@ -252,8 +252,6 @@ body.tiles-none .side .tile[aria-pressed="true"],body.tiles-none .dock .tiles:no
 .advanced{display:flex;gap:8px}
 .ghost.toggle{height:48px;border-radius:12px;padding:0 14px;display:inline-flex;align-items:center;gap:8px}
 .ghost.toggle[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:rgba(62,207,96,.08)}
-.pop-panel.models{width:min(460px,calc(100vw - 32px));display:grid;gap:6px}
-.pop-panel.models .mono{margin:6px 4px 2px}
 .model{display:grid;gap:3px;text-align:left;background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:10px 14px;color:var(--txt-72);font:400 13px/1.4 var(--corps)}
 .model strong{font:600 15px var(--corps);color:var(--txt)}
 .model:hover:not(:disabled){border-color:rgba(255,255,255,.28)}
@@ -269,13 +267,13 @@ body.tiles-none .side .tile[aria-pressed="true"],body.tiles-none .dock .tiles:no
 .tile.picker{cursor:pointer}
 .tile.picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
 .pop{position:relative}
-.pop > summary.chipbtn{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:7px 28px 7px 11px;min-width:0;max-width:200px;height:48px;position:relative}
+.pop > .chipbtn{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;background:var(--carte);border:1px solid var(--bord);border-radius:12px;padding:7px 28px 7px 11px;min-width:0;max-width:200px;height:48px;position:relative}
 .chipbtn .words{display:grid;gap:1px;min-width:0}
 .chipbtn .ico{color:var(--gris)}
-.pop > summary.chipbtn::after{position:absolute;right:12px;top:50%;margin-top:-1px}
-.pop > summary.chipbtn .g-name{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
-.pop > summary.chipbtn .g-value{text-align:left;font-size:14px;color:var(--txt)}
-.pop[open] > summary.chipbtn{border-color:var(--accent)}
+.pop > .chipbtn::after{position:absolute;right:12px;top:50%;margin-top:-1px}
+.pop > .chipbtn .g-name{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.pop > .chipbtn .g-value{text-align:left;font-size:14px;color:var(--txt)}
+.pop[open] > .chipbtn{border-color:var(--accent)}
 .pop-panel{position:absolute;bottom:calc(100% + 8px);left:0;width:min(420px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:#141416;border:1px solid rgba(255,255,255,.12);
   border-radius:var(--r-carte);--pad:14px;padding:var(--pad);box-shadow:0 -20px 60px rgba(0,0,0,.6);z-index:40}
 .promptpop{position:static;margin-left:auto}
@@ -316,7 +314,7 @@ textarea:focus,input[type=number]:focus{border-color:rgba(62,207,96,.55);outline
   .top-right{margin-left:auto}
   .dock-row{flex-wrap:wrap}
   .dock-block{flex:1 1 100%}
-  .pop > summary.chipbtn{max-width:170px}
+  .pop > .chipbtn{max-width:170px}
   .app{--app-gap:16px;gap:10px var(--app-gap)}
   body.layout-side .app{--app-gap:32px;--side-col:minmax(300px,380px)}
 }
@@ -341,7 +339,7 @@ textarea:focus,input[type=number]:focus{border-color:rgba(62,207,96,.55);outline
   .top-left{flex:1;min-width:0}
   .dock-groups{flex-wrap:wrap;flex:1 1 100%}
   .dock-block{flex:1 1 100%}
-  .pop > summary.chipbtn{min-width:0;max-width:none}
+  .pop > .chipbtn{min-width:0;max-width:none}
   .dock-groups .pop{flex:1}
   .deck .mono-plain{margin-right:auto}
   .deck.empty{display:none}
@@ -471,15 +469,13 @@ textarea:focus,input[type=number]:focus{border-color:rgba(62,207,96,.55);outline
 #generate .gen-cost .logo{margin:0}
 
 /* Settings that only show with Advanced: dashed green outline and a faint tint, so they are easy to spot. */
-.advanced .pop > summary.chipbtn,.seedbox .seedrow{border-style:dashed;border-color:rgba(62,207,96,.45);background:rgba(62,207,96,.05)}
+.advanced .pop > .chipbtn,.seedbox .seedrow{border-style:dashed;border-color:rgba(62,207,96,.45);background:rgba(62,207,96,.05)}
 .advanced .chipbtn .ico,.seedbox .ico{color:var(--accent)}
 .seedbox > .mono{color:var(--accent)}
-.advanced:not([hidden]) .pop > summary.chipbtn,.seedbox:not([hidden]) .seedrow{animation:adv-in .35s ease-out}
+.advanced:not([hidden]) .pop > .chipbtn,.seedbox:not([hidden]) .seedrow{animation:adv-in .35s ease-out}
 @keyframes adv-in{from{opacity:0;transform:translateY(4px);box-shadow:0 0 0 3px rgba(62,207,96,.35)}to{opacity:1;transform:none;box-shadow:none}}
 
 /* Models as tiles */
-.pop-panel.models{width:min(560px,calc(100vw - 32px));display:block}
-.pop-panel.models .mono{margin:4px 2px 8px}
 .tiles.models{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));margin-bottom:12px}
 .tiles.models.elsewhere{opacity:.45}
 .model-tile .thumb{background-size:cover;background-position:center;background-repeat:no-repeat}
@@ -496,13 +492,6 @@ textarea:focus,input[type=number]:focus{border-color:rgba(62,207,96,.55);outline
 .tiles.models.elsewhere{opacity:1}
 .tiles.models.elsewhere .model-tile .thumb,.tiles.models.elsewhere .model-tile > span:not(.thumb){opacity:.5}
 .tiles.models.elsewhere .model-tile:hover .thumb{opacity:.85;border-color:rgba(62,207,96,.5)}
-
-/* Provider switch for the current model, at the top of the model panel */
-.prov-switch{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--bord)}
-.prov-switch .mono{margin:0 6px 0 2px}
-.prov-switch button{display:inline-flex;align-items:center;gap:6px;line-height:16px}
-.prov-switch button .logo.small{margin:0;vertical-align:0}
-.prov-switch button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:rgba(62,207,96,.08)}
 
 /* Free entries by kind: number (age), slider (height), reference images (outfit, accessories) */
 .own-number{max-width:160px}
@@ -665,19 +654,7 @@ body.viewer-open #result{visibility:hidden}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
 ::-webkit-scrollbar-corner{background:transparent}
 
-/* Models panel: API-only models and models missing a key fold away */
-.model-fold{margin-top:6px}
-.model-fold > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 0}
-.model-fold > summary::-webkit-details-marker{display:none}
-.model-fold > summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
-.model-fold[open] > summary::after{transform:rotate(-135deg);margin-top:3px}
-.model-fold > summary:hover{color:var(--txt)}
-.prov-switch .ghost.nokey{opacity:.45;border-style:dashed}
-.prov-switch .ghost.nokey:hover{opacity:.8}
-
-/* Models panel: the description under the grid keeps a fixed height (4 lines), so hovering never moves the panel */
-#modelList .model-info{min-height:calc(4 * 1.45em);max-height:calc(4 * 1.45em);line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-
+/* Models window: open weights, then API only */
 /* Model family badge, bottom left of each model tile (house monograms, one colour per family) */
 .model-tile .family{position:absolute;left:6px;bottom:6px;font:700 10px var(--mono);letter-spacing:.04em;color:#0a0a0a;background:var(--fam,#d9d9d9);border-radius:6px;padding:2px 5px;line-height:1.2}
 .model-tile .family[data-family="ZI"]{--fam:#ff9a62}
@@ -700,13 +677,6 @@ body.viewer-open #result{visibility:hidden}
 .model-tile .family{display:inline-flex;align-items:center;gap:0;padding:2px;background:#fff}
 .model-tile .family .logo{width:18px;height:18px;border-radius:4px;font-size:8px}
 .payee .logo{margin:0}
-/* Keys: providers as tiles, two per row, the chosen one's description underneath */
-.drop-panel.settings .providers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.drop-panel.settings .provider{min-width:0;aspect-ratio:auto;min-height:84px;align-content:center;justify-items:center;text-align:center;padding:8px 6px;gap:1px}
-.drop-panel.settings .provider > span:not(.logo){display:none}
-.drop-panel.settings .provider strong{font-size:12px;line-height:1.2}
-.drop-panel.settings .provider .balance{font-size:10px}
-#providerDesc{margin:0}
 /* About */
 .about-update{display:grid;gap:8px;justify-items:start;padding-top:12px;border-top:1px solid var(--bord)}
 .about-update p{margin:0}
@@ -851,7 +821,7 @@ body.fe-open{overflow:hidden}
 .fe-stage .fe-lines:hover{color:var(--txt)}
 .fe-stage .fe-tr{right:12px}
 .fe-side{overscroll-behavior:contain}
-.model-size{display:flex;width:max-content;margin:0 0 8px auto}
+.model-size{display:flex;width:max-content}
 #modelList[data-size="medium"] .tiles.models{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 #modelList[data-size="big"] .tiles.models{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .model-tile .m-price{padding:0 7px;border:1px dashed rgba(255,255,255,.28);border-radius:999px;font:500 10px var(--mono);letter-spacing:.02em;color:var(--txt-60)}
@@ -865,16 +835,7 @@ body.fe-open{overflow:hidden}
 .tiles.models .model-tile[aria-pressed="true"] .thumb{box-shadow:none}
 .tiles.models .model-tile > span:not(.thumb):not(.m-pills){display:flex;align-items:center;justify-content:center;min-height:2.5em;line-height:1.25;text-wrap:balance}
 .model-sort button{width:auto;padding:0 10px;font:500 11px var(--mono);letter-spacing:.02em}
-.ps-head{flex-wrap:wrap}
-/* Line 1: search and size. Line 3: dollars or credits, and the sort (small buttons of equal size). */
-.ps-head .ps-find{flex:1 1 auto;min-width:0;width:auto;margin:0;padding:8px 14px;border:1px solid var(--bord);border-radius:999px;background:var(--bg-2);color:var(--txt);font:400 13px var(--corps)}
-.ps-head .ps-find:focus{outline:2px solid var(--accent);outline-offset:1px}
-.ps-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.ps-tools:empty{display:none}
-.ps-tools .model-sort:only-child{margin-left:auto}
 .model-money button{min-width:56px;justify-content:center;text-align:center}
-.model-showall{width:auto;height:auto;padding:5px 12px;border:1px solid var(--bord);border-radius:999px;background:none;color:var(--txt-60);font:500 11px var(--mono);cursor:pointer}
-.model-showall[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);background:rgba(62,207,96,.12)}
 .model-tile .m-installed{font:500 10px var(--mono);letter-spacing:.02em;color:var(--accent);opacity:.85;text-align:center}
 /* The bin: top right of the picture in the grids, end of the line in the list; only under the pointer (or the keyboard). */
 .model-tile .m-trash{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;color:var(--txt);background:rgba(0,0,0,.6);cursor:pointer;opacity:0;transition:opacity .15s var(--ease),background .15s var(--ease)}
@@ -903,12 +864,10 @@ dialog.ask p.pack-note{margin:0 0 18px;font:400 12px/1.45 var(--corps);color:var
 .model-tile .m-install{padding:1px 4px;border:1px solid var(--accent);border-radius:999px;background:rgba(62,207,96,.1);color:var(--accent);font:600 10px var(--mono);letter-spacing:.02em;text-align:center;white-space:nowrap;cursor:pointer}
 .model-tile .m-install:hover{background:rgba(62,207,96,.22)}
 .model-tile .m-install.busy{cursor:default;opacity:.85}
-.ps-head .model-sort + .model-size{margin-left:0}
 .model-tile .m-pills{display:flex;flex-direction:column;align-items:stretch;gap:4px;margin-top:auto}
 .model-tile .m-pills small{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .model-tile .m-time.later{font-style:italic;opacity:.7}
 .model-tile .m-time{padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08);font:500 10px var(--mono);letter-spacing:.02em;color:var(--txt-72)}
-.prov-switch .pill-price{margin-left:6px;font:500 10px var(--mono);color:var(--txt-60)}
 .fe-words{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;padding:8px 12px;border-radius:12px;background:rgba(20,20,20,.82);backdrop-filter:blur(4px);max-height:7.5em;overflow-y:auto;scrollbar-width:thin}
 .fe-words .mono{display:block;margin-bottom:2px;font-size:10px;color:var(--accent)}
 .fe-words p{margin:0;font:400 12px/1.45 var(--corps);color:var(--txt-72)}
@@ -927,7 +886,6 @@ dialog.ask p.pack-note{margin:0 0 18px;font:400 12px/1.45 var(--corps);color:var
 .follow-hair{display:flex;align-items:center;gap:8px;margin:10px 0;font:500 13px var(--corps);color:var(--txt-72);cursor:pointer}
 .fe-block .follow-hair{margin:8px 0 0}
 .follow-on > .tiles,.follow-on > .tiles-bar,.follow-on > .hexrow,.follow-on > .fe-chips,.follow-on > .fe-well{display:none}
-.prov-switch .model-size{margin:0 0 0 auto}
 .model-tile:disabled{cursor:default}
 .model-tile:disabled .thumb,.model-tile:disabled > span:not(.thumb){opacity:.32}
 .model-tile:disabled .m-price{opacity:.6;font-style:italic}
@@ -948,11 +906,8 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 #modelList[data-size="list"] .model-tile .m-time{padding:0 7px}
 #modelList[data-size="list"] .model-tile:hover:not(:disabled){border-color:rgba(255,255,255,.28)}
 #modelList[data-size="list"] .model-tile[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-/* The description of the model under the pointer: always at the same place, at the bottom of the panel */
-#modelList .model-info{flex:none;margin:0 -14px -14px;padding:10px 14px 12px;background:#141416;border-top:1px solid var(--bord);min-height:calc(4 * 1.45em + 22px);max-height:calc(4 * 1.45em + 22px)}
-.prov-menu > summary{list-style:none;cursor:pointer;padding:8px 14px;border:1px solid var(--bord);border-radius:999px}
-.prov-menu > summary::-webkit-details-marker{display:none}
-.prov-menu > summary:hover,.prov-menu[open] > summary{border-color:rgba(255,255,255,.28)}
+.prov-menu > .status{background:none;color:inherit;font:inherit;cursor:pointer;padding:8px 14px;border:1px solid var(--bord);border-radius:999px}
+.prov-menu > .status:hover,.prov-menu[open] > summary{border-color:rgba(255,255,255,.28)}
 .prov-menu #statusText{display:inline}
 /* the logo of the provider, with the status dot as a badge on its corner */
 .status-wallet{display:inline-flex;flex:none;color:var(--txt-60)}
@@ -963,24 +918,11 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .status-mark .dot{position:absolute;right:-4px;bottom:-4px;width:10px;height:10px;border:2px solid #0b0b0c;box-sizing:border-box}
 .status-mark .dot.on{box-shadow:none}
 .status-label{display:none;font:500 12px var(--corps);color:var(--txt-60);white-space:nowrap}
-/* the small name only where the top bar has room (the provider text itself already needs 1600 px) */
-@media (min-width:1900px){.status-label:not(:empty){display:inline}}
-/* below 1800 px the provider name ran over Gallery and History (measured at 1700 px): the logo and its dot stay, the name is in the menu and on hover */
-@media (max-width:1800px){.prov-menu #statusText{display:none}}
-.prov-menu .drop-panel{min-width:300px}
-.prov-row{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
-.prov-row .prov-name{display:inline-flex;align-items:center;gap:8px}
-.prov-row .prov-balance{font:400 12px var(--mono);color:var(--txt-60)}
-.prov-row[aria-pressed="true"]{color:var(--accent)}
+/* the small name on a computer; the provider's name and balance only where the top bar has room */
+@media (min-width:1361px){.status-label:not(:empty){display:inline}}
+@media (max-width:1900px){.prov-menu #statusText{display:none}}
 @media (max-width:700px){#generate.hint::after{display:none}}
-.prov-row.browsing{color:var(--accent);box-shadow:inset 0 0 0 1px rgba(62,207,96,.45);border-radius:8px}
-.prov-row.nokey{opacity:.5}
-.prov-row.nokey .prov-balance{font-family:var(--corps)}
-@media (max-width:700px){.prov-menu #statusText{display:none}.prov-menu > summary{padding:10px}}
-.menu button.prov-row{display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap}
-.menu button.prov-row .prov-balance{white-space:nowrap}
-.prov-menu .drop-panel{overflow-x:hidden}
-.prov-row.nobalance .prov-balance{font-family:var(--corps)}
+@media (max-width:700px){.prov-menu #statusText{display:none}.prov-menu > .status{padding:10px}}
 
 /* ---------- Guide (first visit, then the ? button) ---------- */
 .guide-btn{width:38px;height:38px;padding:0;display:inline-grid;place-items:center;font:600 17px var(--corps)}
@@ -1017,7 +959,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .tip{white-space:pre-line;position:fixed;z-index:1000;max-width:320px;padding:7px 11px;border-radius:9px;background:#f5f5f0;color:#0a0a0a;font:500 13px/1.4 var(--corps);box-shadow:0 8px 24px rgba(0,0,0,.45);pointer-events:none}
 
 /* Face drawing chip: panel with the switch, the strength and what it does; the layouts it locks */
-.guide-pop.on > summary.chipbtn{border-color:rgba(62,207,96,.5)}
+.guide-pop.on > .chipbtn{border-color:rgba(62,207,96,.5)}
 .guide-pop.on > summary .g-value{color:var(--accent)}
 .guide-panel{width:min(340px,calc(100vw - 32px));padding:16px 16px 14px}
 .guide-switch{display:flex;align-items:center;gap:10px;font:600 15px var(--corps);color:var(--txt);cursor:pointer}
@@ -1033,7 +975,7 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .pop.guided .tiles .tile{opacity:.3;pointer-events:none;filter:grayscale(1)}
 
 /* Model chip: "MODEL · YOUR MACHINE" on one line when there is room (narrower screens keep the two-line label) */
-@media (min-width:901px){#modelPop > summary.chipbtn{max-width:240px}#modelLabel{white-space:nowrap}}
+@media (min-width:901px){#modelPop > .chipbtn{max-width:240px}#modelLabel{white-space:nowrap}}
 
 /* Bottom bar: the settings take the room left by Prompt, the count and Generate, and wrap onto a second row
    inside their own area when it is too narrow (one row from about 1700 px). The actions stay at the right. */
@@ -1052,16 +994,16 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .more-panel{width:min(340px,calc(100vw - 32px));padding:12px;display:grid;gap:8px}
 .more-panel .dock-more,.more-panel .dock-groups,.more-panel .advanced{display:grid;gap:8px;min-width:0}
 .more-panel .advanced[hidden]{display:none}
-.more-panel .pop > summary.chipbtn{max-width:none;width:100%}
+.more-panel .pop > .chipbtn{max-width:none;width:100%}
 .more-panel .pop-panel{position:static;width:auto;max-height:none;margin-top:8px;padding:12px;box-shadow:none;animation:none}
 .more-panel .ghost.toggle{width:100%;justify-content:center}
 /* Advanced stays in the bar, as an icon alone once the other chips have folded into Settings (its name shows on hover) */
 #dock.icons #advancedBtn .lbl,#dock.compact #advancedBtn .lbl{display:none}
 #dock.icons #advancedBtn,#dock.compact #advancedBtn{padding:0 14px}
 /* Narrower bar, first step: every chip but the model keeps only its icon (name and value show on hover) */
-#dock.icons #dockMore .pop > summary.chipbtn{width:48px;padding:0;justify-content:center;gap:0}
-#dock.icons #dockMore .pop > summary.chipbtn .words,#dock.icons #dockMore .pop > summary.chipbtn .g-name,#dock.icons #dockMore .pop > summary.chipbtn .g-value{display:none}
-#dock.icons #dockMore .pop > summary.chipbtn::after{display:none}
+#dock.icons #dockMore .pop > .chipbtn{width:48px;padding:0;justify-content:center;gap:0}
+#dock.icons #dockMore .pop > .chipbtn .words,#dock.icons #dockMore .pop > .chipbtn .g-name,#dock.icons #dockMore .pop > .chipbtn .g-value{display:none}
+#dock.icons #dockMore .pop > .chipbtn::after{display:none}
 .seed-panel{width:max-content;max-width:calc(100vw - 32px);display:grid;gap:8px;padding:12px}
 .more-panel .seedrow input[type=number]{width:96px}
 #morePop > summary .g-value{display:inline-flex;align-items:center;gap:8px;color:var(--txt)}
@@ -1075,27 +1017,13 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
   body.layout-side .group[open] > summary{top:calc(var(--tools-h) + 34px)}
 }
 
-/* Models window, provider row: title and size switch above, the providers together below */
-.prov-switch{display:grid;gap:10px}
-/* The models window: title and header on top, the models in their own scrolling area, the description line at the bottom */
-#modelList{display:flex;flex-direction:column;gap:0;overflow:hidden}
-#modelList::before{flex:none}
-#modelList > .prov-switch{flex:none;margin:-14px -14px 0;padding:14px 14px 12px;background:#141416}
-.model-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -14px;padding:4px 14px 10px;background:#0e0e10}
-/* under the panel title (16 px line and 6 px below it), which stays at the top too */
-#modelList[data-title] > .prov-switch{margin-top:-4px;padding-top:4px}
-.ps-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ps-head .model-size{margin:0}
-.ps-chips{display:flex;flex-wrap:wrap;gap:6px}
-.ps-chips > button{flex:1 1 auto;justify-content:center}
-
 /* Bottom bar as low as possible: no title lines (still read by screen readers), tighter padding */
 #dockTitle{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .dock{padding-top:8px;padding-bottom:10px}
 .dock-row{gap:8px 10px}
 
 /* Details chip: the field opens from it; green with the start of the text when something is written */
-.extra-pop.on > summary.chipbtn{border-color:rgba(62,207,96,.5)}
+.extra-pop.on > .chipbtn{border-color:rgba(62,207,96,.5)}
 .extra-pop.on > summary .g-value{color:var(--accent)}
 .extra-pop:not(.on) > summary .g-value{color:var(--gris)}
 .extra-panel{width:min(460px,calc(100vw - 32px));padding:14px}
@@ -1122,10 +1050,6 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .img-menu button{background:none;border:0;text-align:left;padding:9px 12px;border-radius:7px;font:500 13px var(--corps);color:var(--txt);cursor:pointer}
 .img-menu button:hover{background:rgba(62,207,96,.14);color:var(--accent)}
 
-.prov-line{display:flex;align-items:stretch;gap:6px}
-.prov-line .prov-row{flex:1}
-.prov-topup{display:grid;place-items:center;width:34px;border:1px dashed rgba(62,207,96,.6);border-radius:9px;color:var(--accent);font:600 18px var(--corps);text-decoration:none}
-.prov-topup:hover{background:rgba(62,207,96,.14)}
 /* One clean ring around the whole tile (picture and name), no second ring around the picture */
 .tile.found .thumb{animation:none}
 #result.stale{opacity:.55}
@@ -1136,11 +1060,6 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 #charName::placeholder{opacity:.9}
 #charName:hover{border-color:rgba(255,255,255,.3)}
 
-.prov-line{min-width:0}
-.prov-line .prov-row{min-width:0}
-.prov-topup{flex:none}
-.prov-row .prov-balance{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-
 /* Alert bar: floats just above the settings bar instead of pushing the page, and can be closed */
 .error{position:absolute;left:clamp(14px,2vw,28px);right:clamp(14px,2vw,28px);bottom:calc(100% + 8px);margin:0;display:flex;align-items:flex-start;gap:12px;background:#241a0c;box-shadow:0 10px 30px rgba(0,0,0,.55);z-index:30}
 .error[hidden]{display:none}
@@ -1150,12 +1069,10 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offse
 .error-x:hover{background:rgba(255,255,255,.22)}
 
 /* Top menus: a small icon before each name */
-#inspirations > summary,#historyMenu > summary,#sessionMenu > summary,#settingsMenu > summary,#aboutBtn,#mcpBtn,#langBtn{display:inline-flex;align-items:center;gap:7px}
+#inspirations > summary,#historyMenu > summary,#sessionMenu > summary,#aboutBtn,#mcpBtn,#langBtn{display:inline-flex;align-items:center;gap:7px}
 #mcpBtn[hidden]{display:none}
 @media (max-width:1640px){#mcpBtn .lbl{display:none}}
-#inspirations > summary .ico,#historyMenu > summary .ico,#sessionMenu > summary .ico,#settingsMenu > summary .ico,#aboutBtn .ico,#mcpBtn .ico,#langBtn .ico{width:16px;height:16px;color:inherit}
-.prov-nobal{display:grid;gap:6px;margin-top:8px;padding:10px 12px 4px;border-top:1px solid var(--bord)}
-.prov-nobal .menu-note{margin:0 0 2px}
+#inspirations > summary .ico,#historyMenu > summary .ico,#sessionMenu > summary .ico,#aboutBtn .ico,#mcpBtn .ico,#langBtn .ico{width:16px;height:16px;color:inherit}
 .promptpop > summary .ico{width:16px;height:16px;color:inherit;margin-right:7px}
 .batch-wrap{position:relative;display:inline-flex}
 .batch-wrap .ico{position:absolute;left:13px;top:50%;margin-top:-8px;width:16px;height:16px;pointer-events:none;color:var(--txt-60)}
@@ -1188,9 +1105,9 @@ body.layout-side .menu-tools{box-shadow:none;padding-bottom:16px}
   .toolbar{order:0;flex:1 1 auto;flex-basis:auto;min-width:0;gap:8px}
   .top-right{margin-left:auto;flex-wrap:nowrap;gap:8px;flex:none}
   .top .lbl,.top .btn-text,.top h1 .tagline{display:none}
-  .top .toolbar .ghost,.top .top-right .ghost,.top .prov-menu > summary,.top .history-tools .ghost{width:40px;height:40px;padding:0;gap:0;display:inline-flex;align-items:center;justify-content:center}
+  .top .toolbar .ghost,.top .top-right .ghost,.top .prov-menu > .status,.top .history-tools .ghost{width:40px;height:40px;padding:0;gap:0;display:inline-flex;align-items:center;justify-content:center}
   .top .toolbar > .drop > summary::after,.top .top-right > .drop:not(.prov-menu) > summary::after,.top .history-tools .drop > summary::after{display:none}
-  .top .prov-menu > summary{width:auto;padding:0 12px;gap:8px}
+  .top .prov-menu > .status{width:auto;padding:0 12px;gap:8px}
   .top .history-tools{gap:8px}
   .top .guide-btn{width:40px;height:40px}
 }
@@ -1201,15 +1118,15 @@ body.layout-side .menu-tools{box-shadow:none;padding-bottom:16px}
   .top-right{flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end;gap:6px}
   .toolbar{order:3;flex:1 1 100%;justify-content:space-between;gap:6px}
   .top .history-tools{display:contents}
-  .top .toolbar .ghost,.top .top-right .ghost,.top .prov-menu > summary,.top .history-tools .ghost,.top .guide-btn{width:38px;height:38px}
-  .top .prov-menu > summary{width:auto;padding:0 8px;height:38px}
+  .top .toolbar .ghost,.top .top-right .ghost,.top .prov-menu > .status,.top .history-tools .ghost,.top .guide-btn{width:38px;height:38px}
+  .top .prov-menu > .status{width:auto;padding:0 8px;height:38px}
 }
 /* Dock (the settings bar): the chips show their icon only, apart from the model which keeps its name */
 @media (max-width:900px){
-  .dock .pop:not(#modelPop) > summary.chipbtn .words{display:none}
-  .dock .pop:not(#modelPop) > summary.chipbtn{padding:0;justify-content:center;width:100%;min-width:48px;max-width:none}
-  .dock .pop:not(#modelPop) > summary.chipbtn::after{display:none}
-  .dock .pop:not(#modelPop) > summary.chipbtn .ico{color:var(--txt-72)}
+  .dock .pop:not(#modelPop) > .chipbtn .words{display:none}
+  .dock .pop:not(#modelPop) > .chipbtn{padding:0;justify-content:center;width:100%;min-width:48px;max-width:none}
+  .dock .pop:not(#modelPop) > .chipbtn::after{display:none}
+  .dock .pop:not(#modelPop) > .chipbtn .ico{color:var(--txt-72)}
   .dock #advancedBtn .lbl,.dock .promptpop > summary .lbl{display:none}
   .dock #advancedBtn,.dock .promptpop > summary{width:48px;height:48px;padding:0;display:inline-flex;align-items:center;justify-content:center}
   .dock .promptpop > summary::after{display:none}
@@ -1228,7 +1145,7 @@ body.layout-side .menu-tools{box-shadow:none;padding-bottom:16px}
 @media (max-width:420px){
   .top-right{flex:1 1 100%;flex-wrap:nowrap;justify-content:space-between;gap:4px}
   .top .toolbar .ghost,.top .top-right .ghost,.top .history-tools .ghost,.top .guide-btn{width:34px;height:34px}
-  .top .prov-menu > summary{height:34px;padding:0 8px;gap:6px}
+  .top .prov-menu > .status{height:34px;padding:0 8px;gap:6px}
   .top .status-wallet{display:none}
 }
 
@@ -1251,7 +1168,7 @@ body.layout-side .menu-tools{box-shadow:none;padding-bottom:16px}
 @media (max-width:420px){
   .dock{gap:6px}
   .dock .pop:not(#modelPop),.dock #advancedBtn,.dock .promptpop{min-width:40px}
-  .dock .pop:not(#modelPop) > summary.chipbtn{min-width:40px}
+  .dock .pop:not(#modelPop) > .chipbtn{min-width:40px}
 }
 
 /* Face editor: dynamic, non-collapsing PNG download button */
@@ -1283,4 +1200,150 @@ body.layout-side .menu-tools{box-shadow:none;padding-bottom:16px}
 .fe-download-btn:active {
   transform: translateY(0px);
   background: rgba(255, 255, 255, 0.05);
+}
+
+/* ---------- Models and providers: two large windows ---------- */
+dialog.sheet{width:min(1240px,calc(100vw - 64px));height:min(860px,calc(100dvh - 64px));max-width:none;max-height:none;padding:0;overflow:hidden;background:#141416;color:var(--txt);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-carte);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog.sheet::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
+dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc(100dvh - 64px))}
+.sheet-body{display:flex;flex-direction:column;width:100%;height:100%;min-height:0}
+.sheet-head{flex:none;display:flex;align-items:center;gap:12px 16px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--bord)}
+.sheet-head .mono{flex:none;min-width:190px}
+.sheet-find{flex:1 1 200px;min-width:0;height:46px;padding:0 16px 0 46px;border:1.5px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(255,255,255,.09) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") 16px 50%/20px no-repeat;color:var(--txt);font:500 16px var(--corps)}
+.sheet-find::placeholder{color:var(--txt-72);opacity:1}
+.sheet-find:hover{border-color:rgba(255,255,255,.6)}
+.sheet-find:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sheet-tools{display:flex;align-items:center;gap:8px;flex:none}
+.sheet-close{flex:none;width:40px;height:40px;padding:0;display:inline-grid;place-items:center}
+.sheet-cols{flex:1 1 auto;min-height:0;display:flex}
+.sheet-side{flex:none;width:224px;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px;border-right:1px solid var(--bord);display:grid;align-content:start;gap:20px}
+.side-block{display:grid;gap:2px}
+.side-title{margin:0;padding:4px 10px 6px;font:500 12px var(--corps);color:var(--txt-60)}
+.side-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:6px 10px;border:0;border-radius:9px;background:none;color:var(--txt-72);font:500 14px/1.25 var(--corps);text-align:left}
+.side-pick-name{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.side-pick .logo{margin:0}
+.side-pick small{font:400 11px var(--mono);color:var(--txt-60)}
+.side-pick:hover{background:rgba(255,255,255,.06);color:var(--txt)}
+.side-pick[aria-pressed="true"]{background:rgba(62,207,96,.12);color:var(--accent)}
+.side-pick[aria-pressed="true"] small{color:inherit}
+.side-check{cursor:pointer}
+.side-check:has(:checked){background:rgba(62,207,96,.12);color:var(--accent)}
+.side-check:has(:checked) small{color:inherit}
+.side-pick.nokey:not([aria-pressed="true"]){opacity:.55}
+.side-pick:focus-visible,.prov-card:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.model-scroll{flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 18px;background:#0e0e10}
+#modelList .model-info{flex:none;box-sizing:border-box;height:64px;min-height:0;max-height:none;margin:0;padding:11px 20px;line-height:21px;border-top:1px solid var(--bord);overflow:hidden}
+.model-main{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;min-height:0}
+.key-notice{display:flex;flex:none;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--bord);background:#1b1b1f;color:var(--txt)}
+.key-notice[hidden]{display:none}
+.key-notice > div{flex:1 1 auto;min-width:0}
+.key-notice strong{font:600 15px/1.3 var(--corps)}
+.key-notice p{margin:3px 0 0;color:var(--txt-72);font:400 14px/1.4 var(--corps)}
+.key-notice .logo{flex:none;margin:0}
+.key-go{flex:none;min-height:42px;padding:0 18px;border:1px solid var(--accent);border-radius:999px;background:none;color:var(--accent);font:600 14px var(--corps);white-space:nowrap;cursor:pointer}
+.key-go:hover{background:rgba(62,207,96,.12)}
+.key-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.key-notice.seen{animation:key-seen .9s ease-out}
+@keyframes key-seen{0%,40%{background:rgba(62,207,96,.22)}}
+@media (prefers-reduced-motion:reduce){.key-notice.seen{animation:none}}
+@media (max-width:760px){
+  .key-notice{flex-wrap:wrap;padding:12px}
+  .key-notice > div{flex:1 1 0}
+  .key-go{width:100%}
+}
+.model-tile.nokey > span:not(.thumb){opacity:.6}
+.model-tile.nokey .thumb{opacity:.45;filter:grayscale(1)}
+.model-tile.nokey:hover .thumb{opacity:.8}
+
+#modelBtn::after{content:"";position:absolute;right:12px;top:50%;margin-top:-1px;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-135deg)}
+#modelBtn:hover{border-color:rgba(255,255,255,.28)}
+/* All providers together: who has the model, top right of its picture */
+.tiles.models .model-tile{position:relative}
+.m-provs{position:absolute;right:13px;top:13px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:3px;max-width:92px;font-style:normal}
+.m-prov{display:grid;place-items:center;padding:1px;border-radius:6px;background:rgba(0,0,0,.6);cursor:pointer}
+.m-prov .logo{width:16px;height:16px}
+.m-prov:hover,.m-prov:focus-visible{outline:2px solid var(--txt)}
+.m-prov[aria-pressed="true"]:not(.off){outline:2px solid var(--accent)}
+.m-prov.off .logo{opacity:.4;filter:grayscale(1)}
+
+.model-tile.with-provs .m-trash.on-thumb{top:auto;bottom:6px;right:50%;transform:translateX(50%)}
+.model-tile .m-price:has(.logo){display:flex;align-items:center;justify-content:center;gap:4px}
+@media (max-width:760px){#modelList[data-size="list"] .m-prov.off{display:none}}
+#modelList[data-size="list"] .m-provs{position:static;flex-wrap:nowrap;max-width:none;flex:none}
+#modelList[data-size="list"] .tiles.models:has(.with-provs){grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr))}
+@media (pointer:coarse){
+  .m-provs{max-width:104px}
+  .m-prov .logo{width:20px;height:20px}
+}
+/* House models, at one platform only: its colour around the box, and a tag astride the top edge */
+.tiles.models .model-tile[data-only]{--only:#f2f2f2}
+.tiles.models .model-tile[data-only="imagineart"]{--only:#b08cff}
+.tiles.models .model-tile[data-only]:not([aria-pressed="true"]),.tiles.models .model-tile[data-only]:hover:not(:disabled):not([aria-pressed="true"]){border-color:var(--only);box-shadow:0 0 0 1px var(--only);background:color-mix(in srgb,var(--only) 6%,transparent)}
+.only-tag{position:absolute;left:50%;top:-10px;transform:translateX(-50%);z-index:1;display:inline-flex;align-items:center;gap:4px;height:19px;max-width:calc(100% - 12px);padding:0 8px 0 3px;border-radius:999px;background:var(--only);color:#0a0a0a;font:700 10px var(--mono);font-style:normal;white-space:nowrap}
+.only-tag i{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.only-tag .logo{flex:none}
+#modelList:not([data-size="list"]) .tiles.models{row-gap:16px}
+#modelList[data-size="small"] .only-tag i{display:none}
+#modelList[data-size="list"] .only-tag{position:static;transform:none;flex:none;max-width:none}
+/* Providers: the list on the left, the page of the chosen one on the right */
+.prov-side{flex:none;width:350px;overflow-y:auto;overscroll-behavior:contain;padding:12px;border-right:1px solid var(--bord);display:grid;align-content:start;gap:4px}
+.prov-side .side-title:not(:first-child){margin-top:12px}
+.prov-card{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid transparent;border-radius:12px;background:none;text-align:left}
+.prov-card:hover{background:rgba(255,255,255,.05)}
+.prov-card[aria-pressed="true"]{border-color:var(--accent);background:rgba(62,207,96,.06)}
+.prov-card .logo,.prov-head .logo{margin:0}
+.prov-words{flex:1 1 auto;display:grid;gap:1px;min-width:0}
+.prov-words strong{font:600 15px/1.25 var(--corps);color:var(--txt)}
+.prov-words small{font:400 12px/1.35 var(--corps);color:var(--txt-60)}
+.prov-words small.on{color:var(--accent)}
+.prov-balance{flex:none;font:500 12px var(--corps);color:var(--txt-72);white-space:nowrap}
+.prov-balance.add{color:var(--accent)}
+.prov-detail{flex:1 1 auto;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:22px 24px 0;display:flex;flex-direction:column;gap:14px;background:#0e0e10}
+.prov-detail > *{flex:none}
+.prov-detail .menu-note{margin:0}
+.prov-detail .menu-note:empty,.prov-actions:empty{display:none}
+.prov-detail .key-link{align-self:flex-start}
+.prov-head{display:flex;align-items:center;gap:14px}
+.prov-head .logo.big{width:44px;height:44px;border-radius:11px}
+.prov-head .prov-words strong{font-size:20px}
+.prov-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.prov-detail .settings-actions{margin:auto -24px 0;padding:14px 24px;background:#0e0e10}
+.prov-back{display:none;align-self:flex-start}
+/* iPad and phone: full screen, the filters move to the top */
+@media (max-width:1200px){
+  dialog.sheet,dialog.providers-sheet{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
+  .sheet-head .mono{min-width:0}
+  #modelDlg .sheet-cols{flex-direction:column}
+  .sheet-side{width:auto;display:block;padding:8px 14px;border-right:0;border-bottom:1px solid var(--bord);overflow:visible}
+  .side-block{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 0}
+  .side-block::-webkit-scrollbar{display:none}
+  .side-block .side-title{flex:none;min-width:92px;padding:0}
+  .side-pick{flex:none;min-height:38px;padding:6px 13px;border:1px solid var(--bord);border-radius:999px;white-space:nowrap}
+  .side-pick[aria-pressed="true"]{border-color:var(--accent)}
+}
+@media (min-width:761px) and (max-width:1000px){
+  #modelDlg .sheet-head{flex-wrap:wrap}
+  #modelDlg .sheet-head .mono{flex:none}
+  #modelDlg .sheet-close{order:1}
+  #modelDlg .sheet-tools{order:2;flex:1 1 100%}
+}
+@media (max-width:760px){
+  .sheet-tools .model-size{display:none}
+  .sheet-head{flex-wrap:wrap;padding:10px 12px;gap:8px}
+  .sheet-head .mono{flex:1 1 auto;padding-left:4px}
+  .sheet-close{order:1}
+  .sheet-find{order:2;flex:1 1 100%;font-size:16px}
+  .sheet-tools{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:space-between}
+  .side-block .side-title{display:none}
+  .model-scroll{padding:14px 12px 12px}
+  #modelList .model-info{display:none}
+  #modelList[data-size="medium"] .tiles.models{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* one thing at a time: the list, then the page of the provider */
+  .prov-side{width:100%;border-right:0}
+  .prov-detail{display:none;padding:14px 16px 0}
+  .prov-detail .settings-actions{margin:auto -16px 0;padding:12px 16px}
+  #provDlg.detail .prov-side{display:none}
+  #provDlg.detail .prov-detail{display:flex}
+  .prov-back{display:block}
+  .prov-detail .field-row input{font-size:16px}
 }

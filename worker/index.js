@@ -14,11 +14,12 @@ import api from '../lib/magnific-api.js';
 import kie from '../lib/kie.js';
 import fal from '../lib/fal.js';
 import router from '../lib/router.js';
+import more from '../lib/providers.js';
 import limits from '../lib/limits.js';
 
 const NIL_ID = '00000000-0000-0000-0000-000000000000';
 const DEFAULT_WORKFLOW = 'zimage_turbo_t2i.api.json';
-const NO_KEY = 'No Magnific API key. Add yours in Keys.';
+const NO_KEY = 'No Magnific API key. Add yours in Balance and keys.';
 
 
 const encoder = new TextEncoder();
@@ -159,26 +160,29 @@ async function handleApi(request, env, url) {
   // Their key wins over the Worker's secret, for this request only. It lives in this request's copy of env:
   // never stored, never logged, never sent back, never shared between requests.
   const wanted = request.headers.get('x-user-provider');
-  const provider = ['kie', 'fal', 'router'].includes(wanted) ? wanted : 'magnific';
-  const own = (request.headers.get('x-user-key') || request.headers.get('x-user-magnific-key') || '').trim().slice(0, 200);
+  const provider = ['kie', 'fal', 'router', ...more.IDS].includes(wanted) ? wanted : 'magnific';
+  const own = (request.headers.get('x-user-key') || request.headers.get('x-user-magnific-key') || '').trim().slice(0, 300);
   // Only the visitor's key is used: any provider key left in the Worker's secrets is ignored.
-  env = { ...env, MAGNIFIC_API_KEY: '', KIE_API_KEY: '', FAL_KEY: '', [{ kie: 'KIE_API_KEY', fal: 'FAL_KEY', magnific: 'MAGNIFIC_API_KEY' }[provider]]: own };
+  env = { ...env, MAGNIFIC_API_KEY: '', KIE_API_KEY: '', FAL_KEY: '', ...({ kie: { KIE_API_KEY: own }, fal: { FAL_KEY: own }, magnific: { MAGNIFIC_API_KEY: own } }[provider] || {}) };
   const fc = fal.client({ key: (env.FAL_KEY || '').trim(), queue: env.FAL_QUEUE_URL || fal.QUEUE, api: env.FAL_API_URL || fal.API });
   const rc = router.client({ key: provider === 'router' ? own : '', api: env.COMFY_ROUTER_URL || router.API });
   const kc = kie.client({ key: (env.KIE_API_KEY || '').trim(), api: env.KIE_URL || kie.API, upload: env.KIE_UPLOAD_URL || kie.UPLOAD });
+  // The client of each provider that has one; Magnific is handled in this file.
+  const pc = { kie: kc, fal: fc, router: rc };
+  if (more.has(provider)) pc[provider] = more.client(provider, { key: own, api: env[more.SPECS[provider].urlEnv] });
   const route = url.pathname;
   const method = request.method;
 
   if (method === 'GET' && route === '/api/config') {
-    const settings = { editable: false, byok: true, provider, providers: ['router', 'kie', 'fal', 'magnific'], hasServerKey: { router: false, magnific: !!(env.MAGNIFIC_API_KEY || '').trim(), kie: !!(env.KIE_API_KEY || '').trim(), fal: !!(env.FAL_KEY || '').trim() } };
+    const settings = { editable: false, byok: true, provider, providers: ['router', 'kie', 'fal', 'magnific', ...more.IDS], hasServerKey: { router: false, magnific: !!(env.MAGNIFIC_API_KEY || '').trim(), kie: !!(env.KIE_API_KEY || '').trim(), fal: !!(env.FAL_KEY || '').trim() } };
     return json(200, { options, presets, models, settings, workflows: [DEFAULT_WORKFLOW], defaultWorkflow: DEFAULT_WORKFLOW, comfyUrl: base(env), mode: provider, version: pkg.version });
   }
-  // Balance of the provider named in x-user-provider, with the visitor's key or the site key. Magnific's API has none.
+  // Balance of the provider named in x-user-provider, with the visitor's key or the site key.
   if (method === 'GET' && route === '/api/balance') {
-    const b = provider === 'kie' ? await kc.balance() : provider === 'fal' ? await fc.balance() : provider === 'router' ? await rc.balance() : { error: 'unsupported' };
+    const b = pc[provider] ? await pc[provider].balance() : await api.balance(base(env), apiKey(env));
     return json(200, { provider, ...b });
   }
-  if (method === 'GET' && route === '/api/status') return json(200, provider === 'kie' ? await kc.ping() : provider === 'fal' ? await fc.ping() : provider === 'router' ? await rc.ping() : await ping(env));
+  if (method === 'GET' && route === '/api/status') return json(200, pc[provider] ? await pc[provider].ping() : await ping(env));
 
   if (method === 'POST' && route === '/api/preview') {
     const body = await readBody(request);
@@ -194,15 +198,18 @@ async function handleApi(request, env, url) {
     const prompt = fitted.prompt;
     const seed = Number.isInteger(body.seed) && body.seed >= 0 ? body.seed : Math.floor(Math.random() * 2 ** 32);
     const ask = { prompt, seed, width, height, model, resolution, refs };
-    const promptId = provider === 'kie' ? await kc.queue(ask) : provider === 'fal' ? await fc.queue(ask) : provider === 'router' ? await rc.queue(ask) : await queue(env, ask);
+    const promptId = pc[provider] ? await pc[provider].queue(ask) : await queue(env, ask);
     return json(200, { promptId, seed, prompt, width, height, ...(fitted.cut ? { trimmed: { from: fitted.from, to: fitted.to, max: fitted.max } } : {}) });
   }
 
   if (method === 'GET' && route === '/api/job') {
     const id = url.searchParams.get('id') || '';
     if (!id) return json(400, { error: 'Missing id.' });
-    if (id.startsWith('kie:') || id.startsWith('fal:') || id.startsWith('router:')) {
-      const r = await (id.startsWith('fal:') ? fc : id.startsWith('router:') ? rc : kc).job(id);
+    const from = more.providerOf(id);
+    // Asked with another provider's key: refused, a key never goes to another provider.
+    if (from && from !== provider) return json(200, { status: 'error', images: [], error: 'Unknown request.' });
+    if (from || id.startsWith('kie:') || id.startsWith('fal:') || id.startsWith('router:')) {
+      const r = await (from ? pc[from] : id.startsWith('fal:') ? fc : id.startsWith('router:') ? rc : kc).job(id);
       if (r.status !== 'done') return json(200, { status: r.status, images: [], error: r.error });
       const images = [];
       for (const u of r.urls) {

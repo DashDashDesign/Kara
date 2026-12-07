@@ -16,6 +16,7 @@ env.load(); // reads .env (API key, mode) before anything else
 
 const comfy = require('./lib/comfy');
 const limits = require('./lib/limits');
+const more = require('./lib/providers');
 const install = require('./lib/install');
 const updater = require('./lib/update');
 const { buildPrompt, PACK_LAYOUT, packOptions, packCounts } = require('./lib/prompt');
@@ -93,6 +94,9 @@ function randomSeed() {
 }
 
 
+// The .env line that holds each provider's key. Comfy Cloud and Comfy Router take the same Comfy key (platform.comfy.org).
+const KEY_NAMES = { cloud: 'COMFY_CLOUD_API_KEY', router: 'COMFY_CLOUD_API_KEY', magnific: 'MAGNIFIC_API_KEY', kie: 'KIE_API_KEY', fal: 'FAL_KEY', ...Object.fromEntries(more.IDS.map((p) => [p, more.SPECS[p].env])) };
+
 // Provider settings as the page may see them: which provider, and whether a key is saved. Never the key itself.
 function settingsInfo() {
   return {
@@ -103,7 +107,7 @@ function settingsInfo() {
     comfyUrl: (process.env.COMFY_URL || 'http://127.0.0.1:8188').trim(),
     comfyDir: (process.env.COMFY_DIR || '').trim(),
     hasHfToken: !!(process.env.HF_TOKEN || '').trim(),
-    hasKey: { cloud: !!(process.env.COMFY_CLOUD_API_KEY || '').trim(), router: !!(process.env.COMFY_CLOUD_API_KEY || '').trim(), magnific: !!(process.env.MAGNIFIC_API_KEY || '').trim(), kie: !!(process.env.KIE_API_KEY || '').trim(), fal: !!(process.env.FAL_KEY || '').trim() },
+    hasKey: Object.fromEntries(Object.entries(KEY_NAMES).map(([p, name]) => [p, !!(process.env[name] || '').trim()])),
   };
 }
 
@@ -244,7 +248,7 @@ async function handleApi(req, res, url) {
 
   if (req.method === 'POST' && route === '/api/settings') {
     const body = await readBody(req);
-    const provider = ['local', 'cloud', 'router', 'magnific', 'kie', 'fal'].includes(body.provider) ? body.provider : null;
+    const provider = comfy.PROVIDERS.includes(body.provider) ? body.provider : null;
     if (!provider) return send(res, 400, { error: 'Unknown provider.' });
     // Saves the key (and the ComfyUI address); the provider itself is chosen for each generation by the page.
     const updates = {};
@@ -272,18 +276,11 @@ async function handleApi(req, res, url) {
     const key = typeof body.key === 'string' ? body.key.trim() : '';
     if (key) {
       if (key.length > 300 || /\s/.test(key)) return send(res, 400, { error: 'This key does not look right.' });
-      // Comfy Cloud and Comfy Router take the same Comfy key (platform.comfy.org).
-      if (provider === 'cloud' || provider === 'router') updates.COMFY_CLOUD_API_KEY = key;
-      if (provider === 'magnific') updates.MAGNIFIC_API_KEY = key;
-      if (provider === 'kie') updates.KIE_API_KEY = key;
-      if (provider === 'fal') updates.FAL_KEY = key;
+      if (KEY_NAMES[provider]) updates[KEY_NAMES[provider]] = key;
     }
     // "Forget my key": empties the key line, for example before lending the computer.
     if (body.forget === true && !key) {
-      if (provider === 'cloud' || provider === 'router') updates.COMFY_CLOUD_API_KEY = '';
-      if (provider === 'magnific') updates.MAGNIFIC_API_KEY = '';
-      if (provider === 'kie') updates.KIE_API_KEY = '';
-      if (provider === 'fal') updates.FAL_KEY = '';
+      if (KEY_NAMES[provider]) updates[KEY_NAMES[provider]] = '';
       if (provider === 'local') updates.HF_TOKEN = '';
     }
     env.save(updates);
@@ -428,7 +425,7 @@ const server = http.createServer(async (req, res) => {
     console.error(`[${new Date().toISOString()}] ${req.method} ${url.pathname}: ${err.message}`);
     // ComfyUI refuses a workflow whose model file it does not have: say what to do instead of its raw message.
     const missing = /Value not in list/.test(err.message || '') && /(unet_name|clip_name|vae_name|ckpt_name)/.test(err.message || '');
-    if (!res.headersSent) return send(res, 500, { error: missing ? 'The model is not installed in ComfyUI. Open Keys, choose "ComfyUI on your own machine", then "Install the model".' : err.message || 'Server error.', code: missing ? 'nomodel' : undefined });
+    if (!res.headersSent) return send(res, 500, { error: missing ? 'The model is not installed in ComfyUI. Open Balance and keys, choose "ComfyUI on your own machine", then "Install the model".' : err.message || 'Server error.', code: missing ? 'nomodel' : undefined });
     res.end();
   }
 });
@@ -451,9 +448,9 @@ server.listen(PORT, '127.0.0.1', () => {
   console.log('');
   console.log('  Kara (character designer)');
   console.log(`  Open:     http://localhost:${PORT}`);
-  console.log(`  ${{ cloud: 'Comfy Cloud:', router: 'Comfy Router:', magnific: 'Magnific:', kie: 'KIE:', fal: 'fal:', local: 'ComfyUI:' }[comfy.mode()]}  ${comfy.base()}`);
+  console.log(`  ${{ cloud: 'Comfy Cloud:', router: 'Comfy Router:', magnific: 'Magnific:', kie: 'KIE:', fal: 'fal:', local: 'ComfyUI:' }[comfy.mode()] || `${more.SPECS[comfy.mode()].name}:`}  ${comfy.base()}`);
   if (comfy.mode() !== 'local') {
-    const key = ((comfy.mode() === 'magnific' ? process.env.MAGNIFIC_API_KEY : comfy.mode() === 'kie' ? process.env.KIE_API_KEY : comfy.mode() === 'fal' ? process.env.FAL_KEY : process.env.COMFY_CLOUD_API_KEY) || '').trim();
+    const key = (process.env[KEY_NAMES[comfy.mode()]] || '').trim();
     console.log(`  API key:  ${key ? `${key.length} characters, starts with "${key.slice(0, 6)}"` : 'none found'}`);
   }
   console.log('  Stop:     press Ctrl+C');

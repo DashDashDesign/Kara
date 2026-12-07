@@ -134,7 +134,7 @@ const TOOLS = [
         selection: { type: 'object', description: SELECTION_HELP },
         extra: { type: 'string', description: 'Free extra details added to the prompt.' },
         model: { type: 'string', description: 'Model id (see kara_status).' },
-        provider: { type: 'string', enum: ['local', 'router', 'kie', 'fal', 'magnific'], description: 'Where the image will be made. Default local. Choosing it spends nothing.' },
+        provider: { type: 'string', enum: ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis'], description: 'Where the image will be made. Default local. Choosing it spends nothing.' },
       },
     },
   },
@@ -145,14 +145,14 @@ const TOOLS = [
   },
   {
     name: 'kara_generate',
-    description: 'Generates a character image and returns it. With provider "local" (the default, ComfyUI on this machine) it is free. Any other provider (kie, fal, magnific, router) spends the user\'s money, even when the user named it in their request: the first call only returns a quote (provider, model, price) and generates nothing. Give the quote to the user, wait for their yes in the chat, then call again with the same arguments and the quote_id. If a Kara window is open, the image is made in it (menus set, image in its history and gallery, shown large there); otherwise the server makes it. Takes from a few seconds to a few minutes: if the answer says STILL RUNNING, do not generate again, call kara_result with the job_id.',
+    description: 'Generates a character image and returns it. With provider "local" (the default, ComfyUI on this machine) it is free. Any other provider (kie, fal, magnific, router, wavespeed, replicate, bfl, imagineart, toapis) spends the user\'s money, even when the user named it in their request: the first call only returns a quote (provider, model, price) and generates nothing. Give the quote to the user, wait for their yes in the chat, then call again with the same arguments and the quote_id. If a Kara window is open, the image is made in it (menus set, image in its history and gallery, shown large there); otherwise the server makes it. Takes from a few seconds to a few minutes: if the answer says STILL RUNNING, do not generate again, call kara_result with the job_id.',
     inputSchema: {
       type: 'object',
       properties: {
         selection: { type: 'object', description: SELECTION_HELP },
         extra: { type: 'string', description: 'Free extra details added to the prompt.' },
         model: { type: 'string', description: 'Model id (see kara_status). Default: Z-Image Turbo.' },
-        provider: { type: 'string', enum: ['local', 'router', 'kie', 'fal', 'magnific'], description: 'Where the image is made. Default local.' },
+        provider: { type: 'string', enum: ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis'], description: 'Where the image is made. Default local.' },
         seed: { type: 'integer', description: 'Same seed and same choices give the same image. Default random. Only used when the image is made without the Kara window (in_app false or no window open).' },
         in_app: { type: 'boolean', description: 'Default true: use the open Kara window when there is one. False: make the image without it (then seed is used).' },
         quote_id: { type: 'string', description: 'For a paid provider only: the id given by the quote, to pass after the user has said yes to that quote.' },
@@ -195,7 +195,7 @@ async function toolPrompt(args) {
 
 // ---------- paid generations: a quote first, then the user's answer ----------
 
-const CREDIT_USD = { kie: 0.005, magnific: 0.0008 }; // same figures as the page
+const CREDIT_USD = { kie: 0.005, magnific: 0.0008, imagineart: 0.003 }; // same figures as the page
 const QUOTE_MIN_WAIT = 10 * 1000; // a quote cannot be used at once: the user must have had time to read it and answer
 const QUOTE_LIFE = 15 * 60 * 1000;
 const quotes = new Map();

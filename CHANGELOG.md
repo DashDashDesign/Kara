@@ -2,6 +2,16 @@
 
 Each version, newest first. The section of a version is also the text of its release on GitHub.
 
+## v1.5.0 (7 December 2026)
+
+### New
+- Five more providers, each with your own key: WaveSpeed, Replicate, Black Forest Labs, ImagineArt and ToAPIs. Kara now has 10 providers.
+- Twenty more models, 48 in all: Seedream 5.5, 4.5 and 4, FLUX 3.1, FLUX 2 Flex, FLUX 2 Turbo, FLUX 1.1 Pro, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0, Ideogram 4.6 and 4, Recraft 4.1 Pro and 4.1, MAI-Image 2.7, Magnific One, Mystic, ImagineArt 2.0, 1.5 Pro and 1.5. Many models already there can now run at more providers.
+- The balance can now be read for Comfy Router, and for Magnific when the key allows it.
+
+### Changed
+- Models and providers now open in two large windows. "Balance and keys" replaces "Keys".
+
 ## v1.4.3 (7 November 2026)
 
 ### New

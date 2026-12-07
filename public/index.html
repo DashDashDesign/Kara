@@ -60,10 +60,9 @@
       </div>
     </div>
     <div class="top-right">
-      <details class="drop end prov-menu" id="provMenu">
-        <summary class="status" id="status" role="status" aria-live="polite"><span class="status-wallet" id="statusWallet"></span><span class="status-mark"><span class="status-logo" id="statusLogo"></span><span class="dot" id="dot"></span></span><span class="status-label" id="statusLabel"></span><span id="statusText" class="mono-plain"></span></summary>
-        <div class="drop-panel menu" id="provList"></div>
-      </details>
+      <div class="prov-menu" id="provMenu">
+        <button type="button" class="status" id="status" aria-haspopup="dialog"><span class="status-wallet" id="statusWallet"></span><span class="status-mark"><span class="status-logo" id="statusLogo"></span><span class="dot" id="dot"></span></span><span class="status-label" id="statusLabel"></span><span id="statusText" class="mono-plain"></span></button>
+      </div>
       <details class="drop end" id="sessionMenu">
         <summary class="ghost" id="sessionLabel"></summary>
         <div class="drop-panel menu">
@@ -74,37 +73,6 @@
         </div>
       </details>
       <input type="file" id="importFile" accept=".html,text/html" hidden>
-      <details class="drop end" id="settingsMenu">
-        <summary class="ghost" id="settingsLabel"></summary>
-        <div class="drop-panel settings">
-          <p class="mono" id="providerTitle"></p>
-          <div class="providers" id="providerList"></div>
-          <p class="menu-note" id="providerDesc"></p>
-          <label class="field-row" id="comfyUrlRow"><span id="comfyUrlLabel"></span><input type="text" id="comfyUrl" spellcheck="false" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></label>
-          <div class="localbox" id="localBox" hidden>
-            <ol class="local-steps" id="localSteps"></ol>
-            <p class="menu-note" id="localState"></p>
-            <ul class="local-files" id="localFiles"></ul>
-            <label class="field-row" id="comfyDirRow" hidden><span id="comfyDirLabel"></span><input type="text" id="comfyDir" spellcheck="false" autocomplete="off"></label>
-            <div class="hfbox" id="hfBox" hidden>
-              <label class="field-row"><span id="hfLabel"></span><input type="text" class="secret" id="hfToken" spellcheck="false" autocomplete="off" autocapitalize="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></label>
-              <p class="menu-note" id="hfHelp"></p>
-              <a class="key-link" id="hfLink" href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank" rel="noopener"></a>
-            </div>
-            <div class="local-progress" id="localProgress" hidden><div class="bar"><i></i></div><p class="menu-note" id="localProgressText"></p></div>
-            <button class="ghost small" id="installModel" type="button" hidden></button>
-          </div>
-          <label class="field-row" id="keyRow"><span id="keyLabel"></span><input type="text" class="secret" id="apiKey" spellcheck="false" autocomplete="off" autocapitalize="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></label>
-          <a class="key-link" id="keyLink" target="_blank" rel="noopener"></a>
-          <label class="check" id="rememberRow"><input type="checkbox" id="rememberKey" checked><span id="rememberLabel"></span></label>
-          <p class="menu-note" id="settingsNote"></p>
-          <p class="menu-note" id="settingsResult" role="status"></p>
-          <div class="settings-actions">
-            <button class="ghost small" id="forgetKey" type="button"></button>
-            <button class="primary small" id="saveSettings" type="button"></button>
-          </div>
-        </div>
-      </details>
       <button class="ghost" id="mcpBtn" type="button" hidden></button>
       <button class="ghost icon guide-btn" id="guideBtn" type="button" aria-label="Guide">?</button>
       <button class="ghost" id="aboutBtn" type="button"></button>
@@ -167,10 +135,9 @@
         <div class="dock-block">
         <span class="mono" id="dockTitle"></span>
         <div class="dock-groups">
-          <details class="pop" id="modelPop">
-            <summary class="chipbtn"><span class="g-name" id="modelLabel"></span><span class="g-value" id="modelValue"></span></summary>
-            <div class="pop-panel models" id="modelList"></div>
-          </details>
+          <div class="pop" id="modelPop">
+            <button type="button" class="chipbtn" id="modelBtn" aria-haspopup="dialog"><span class="g-name" id="modelLabel"></span><span class="g-value" id="modelValue"></span></button>
+          </div>
           <details class="pop more-pop" id="morePop" hidden>
             <summary class="chipbtn"><span class="g-value" id="moreLabel"></span></summary>
             <div class="pop-panel more-panel" id="moreBody"></div>
@@ -246,6 +213,53 @@
     <div class="gallery-grid" id="galleryGrid"></div>
     <p class="gallery-empty mono" id="galleryEmpty" hidden></p>
   </div>
+
+  <dialog class="sheet" id="modelDlg" aria-labelledby="modelDlgTitle">
+    <div class="sheet-body" id="modelList"></div>
+  </dialog>
+
+  <dialog class="sheet providers-sheet" id="provDlg" aria-labelledby="provDlgTitle">
+    <div class="sheet-body">
+      <div class="sheet-head">
+        <p class="mono" id="provDlgTitle"></p>
+        <input type="search" class="sheet-find" id="provFind" autocomplete="off">
+        <div class="sheet-tools" id="provTools"></div>
+        <button type="button" class="ghost icon sheet-close" id="provClose">&#10005;</button>
+      </div>
+      <div class="sheet-cols">
+        <div class="prov-side" id="providerList"></div>
+        <div class="prov-detail" id="provDetail">
+          <button type="button" class="ghost small prov-back" id="provBack"></button>
+          <div class="prov-head" id="provHead"></div>
+          <p class="menu-note" id="providerDesc"></p>
+          <div class="prov-actions" id="provActions"></div>
+          <label class="field-row" id="comfyUrlRow"><span id="comfyUrlLabel"></span><input type="text" id="comfyUrl" spellcheck="false" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></label>
+          <div class="localbox" id="localBox" hidden>
+            <ol class="local-steps" id="localSteps"></ol>
+            <p class="menu-note" id="localState"></p>
+            <ul class="local-files" id="localFiles"></ul>
+            <label class="field-row" id="comfyDirRow" hidden><span id="comfyDirLabel"></span><input type="text" id="comfyDir" spellcheck="false" autocomplete="off"></label>
+            <div class="hfbox" id="hfBox" hidden>
+              <label class="field-row"><span id="hfLabel"></span><input type="text" class="secret" id="hfToken" spellcheck="false" autocomplete="off" autocapitalize="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></label>
+              <p class="menu-note" id="hfHelp"></p>
+              <a class="key-link" id="hfLink" href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank" rel="noopener"></a>
+            </div>
+            <div class="local-progress" id="localProgress" hidden><div class="bar"><i></i></div><p class="menu-note" id="localProgressText"></p></div>
+            <button class="ghost small" id="installModel" type="button" hidden></button>
+          </div>
+          <label class="field-row" id="keyRow"><span id="keyLabel"></span><input type="text" class="secret" id="apiKey" spellcheck="false" autocomplete="off" autocapitalize="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></label>
+          <a class="key-link" id="keyLink" target="_blank" rel="noopener"></a>
+          <label class="check" id="rememberRow"><input type="checkbox" id="rememberKey" checked><span id="rememberLabel"></span></label>
+          <p class="menu-note" id="settingsNote"></p>
+          <p class="menu-note" id="settingsResult" role="status"></p>
+          <div class="settings-actions">
+            <button class="ghost small" id="forgetKey" type="button"></button>
+            <button class="primary small" id="saveSettings" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <dialog class="about" id="mcp">
     <div class="about-body" id="mcpBody"></div>

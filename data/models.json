@@ -197,6 +197,63 @@
             "usdPerMp": 0.005
           },
           "secs": 3
+        },
+        "wavespeed": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "1.5mp",
+              "en": "1.5 MP",
+              "fr": "1,5 MP",
+              "mp": 1.5
+            }
+          ]
+        },
+        "replicate": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ]
+        },
+        "imagineart": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.015
+          }
         }
       },
       "family": "ZI"
@@ -207,8 +264,8 @@
       "open": true,
       "license": "Apache 2.0",
       "refs": false,
-      "en": "Open 5B model by OpenMOSS, strong on detail and text in the image. On your own machine through ComfyUI, or through fal. Text only.",
-      "fr": "Modèle libre de 5 milliards de paramètres (OpenMOSS), fort sur le détail et le texte dans l'image. Sur votre machine via ComfyUI, ou via fal. Texte seulement.",
+      "en": "Open 5B model by OpenMOSS, strong on detail and text in the image. Text only.",
+      "fr": "Modèle libre de 5 milliards de paramètres (OpenMOSS), fort sur le détail et le texte dans l'image. Texte seulement.",
       "engines": {
         "local": {
           "workflow": "moss_image_t2i.api.json",
@@ -267,6 +324,50 @@
             "usdPerMp": 0.05
           },
           "secs": 11
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.02,
+              "1.5k": 0.04,
+              "2k": 0.08
+            }
+          }
         }
       },
       "family": "MO"
@@ -277,8 +378,8 @@
       "open": true,
       "license": "Apache 2.0",
       "refs": false,
-      "en": "Z-Image before it was distilled: slower than Turbo, more varied and easier to steer. Open 6B model by Alibaba, through fal. Text only.",
-      "fr": "Z-Image avant la distillation : plus lent que Turbo, plus varié et plus facile à orienter. Modèle libre de 6 milliards de paramètres (Alibaba), via fal. Texte seulement.",
+      "en": "Z-Image before it was distilled: slower than Turbo, more varied and easier to steer. Open 6B model by Alibaba. Text only.",
+      "fr": "Z-Image avant la distillation : plus lent que Turbo, plus varié et plus facile à orienter. Modèle libre de 6 milliards de paramètres (Alibaba). Texte seulement.",
       "engines": {
         "fal": {
           "ratios": "all",
@@ -325,6 +426,43 @@
             }
           ],
           "price": "free"
+        },
+        "wavespeed": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "1.5mp",
+              "en": "1.5 MP",
+              "fr": "1,5 MP",
+              "mp": 1.5
+            }
+          ],
+          "price": {
+            "usd": 0.01
+          }
+        },
+        "replicate": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ]
         }
       },
       "family": "ZI"
@@ -335,8 +473,8 @@
       "open": true,
       "license": "MIT",
       "refs": false,
-      "en": "Open 17B model, very good at following long descriptions. On your own machine through ComfyUI, or through fal. Text only.",
-      "fr": "Modèle libre de 17 milliards de paramètres, très bon pour suivre de longues descriptions. Sur votre machine via ComfyUI, ou via fal. Texte seulement.",
+      "en": "Open 17B model, very good at following long descriptions. Text only.",
+      "fr": "Modèle libre de 17 milliards de paramètres, très bon pour suivre de longues descriptions. Texte seulement.",
       "engines": {
         "fal": {
           "ratios": "all",
@@ -377,6 +515,26 @@
             }
           ],
           "price": "free"
+        },
+        "wavespeed": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "1.5mp",
+              "en": "1.5 MP",
+              "fr": "1,5 MP",
+              "mp": 1.5
+            }
+          ],
+          "price": {
+            "usd": 0.024
+          }
         }
       },
       "family": "HD"
@@ -387,8 +545,8 @@
       "open": true,
       "license": "FLUX Non-Commercial",
       "refs": false,
-      "en": "Black Forest Labs' open 32B FLUX.2: the weights are free to download but only for non-commercial use. Through fal only: it is too heavy for most machines. Text only.",
-      "fr": "Le FLUX.2 libre de Black Forest Labs (32 milliards de paramètres) : les poids sont téléchargeables, mais pour un usage non commercial seulement. Via fal seulement : trop lourd pour la plupart des machines. Texte seulement.",
+      "en": "Black Forest Labs' open 32B FLUX.2: the weights are free to download but only for non-commercial use. Too heavy for most machines. Text only.",
+      "fr": "Le FLUX.2 libre de Black Forest Labs (32 milliards de paramètres) : les poids sont téléchargeables, mais pour un usage non commercial seulement. Trop lourd pour la plupart des machines. Texte seulement.",
       "engines": {
         "fal": {
           "ratios": "all",
@@ -410,6 +568,47 @@
             "usdPerMp": 0.012
           },
           "secs": 17
+        },
+        "wavespeed": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "price": {
+            "usd": 0.012
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
         }
       },
       "family": "FX"
@@ -420,8 +619,8 @@
       "open": true,
       "refs": true,
       "maxRefs": 10,
-      "en": "Text, or up to 10 reference images. Through KIE, or on your own machine through ComfyUI.",
-      "fr": "Texte, ou jusqu'à 10 images de référence. Via KIE, ou sur votre machine via ComfyUI.",
+      "en": "Text, or up to 10 reference images.",
+      "fr": "Texte, ou jusqu'à 10 images de référence.",
       "engines": {
         "kie": {
           "ratios": [
@@ -479,6 +678,50 @@
           ],
           "price": "free",
           "editWorkflow": "qwen_image_2_1_edit.api.json"
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.02,
+              "1.5k": 0.04,
+              "2k": 0.08
+            }
+          }
         }
       },
       "family": "QW"
@@ -489,8 +732,8 @@
       "open": false,
       "refs": true,
       "maxRefs": 10,
-      "en": "Black Forest Labs' full FLUX 3: more detail than Klein, up to 10 reference images. Through fal.",
-      "fr": "Le FLUX 3 complet de Black Forest Labs : plus de détail que Klein, jusqu'à 10 images de référence. Via fal.",
+      "en": "Black Forest Labs' full FLUX 3: more detail than Klein, up to 10 reference images.",
+      "fr": "Le FLUX 3 complet de Black Forest Labs : plus de détail que Klein, jusqu'à 10 images de référence.",
       "engines": {
         "fal": {
           "ratios": [
@@ -580,6 +823,133 @@
             "usd": 0.043,
             "est": "gpu"
           }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "bfl": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.048,
+              "2k": 0.1,
+              "4k": 0.607
+            }
+          }
         }
       },
       "family": "FX"
@@ -590,8 +960,8 @@
       "open": false,
       "refs": true,
       "maxRefs": 9,
-      "en": "Black Forest Labs' FLUX 2 Pro, up to 9 reference images. Through fal or Comfy Router.",
-      "fr": "Le FLUX 2 Pro de Black Forest Labs, jusqu'à 9 images de référence. Via fal ou Comfy Router.",
+      "en": "Black Forest Labs' FLUX 2 Pro, up to 9 reference images.",
+      "fr": "Le FLUX 2 Pro de Black Forest Labs, jusqu'à 9 images de référence.",
       "engines": {
         "router": {
           "ratios": "all",
@@ -638,6 +1008,258 @@
             }
           },
           "secs": 8
+        },
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 8
+        },
+        "wavespeed": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 3,
+          "price": {
+            "usd": 0.03
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 8
+        },
+        "kie": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 8
+        },
+        "magnific": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ],
+          "maxRefs": 4
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 8
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "flux-2-flex",
+      "name": "FLUX 2 Flex",
+      "open": false,
+      "refs": true,
+      "maxRefs": 4,
+      "en": "Black Forest Labs' FLUX 2 Flex, up to 4 reference images.",
+      "fr": "Le FLUX 2 Flex de Black Forest Labs, jusqu'à 4 images de référence.",
+      "engines": {
+        "magnific": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "1mp": 40
+          },
+          "secs": 15
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "flux-2-turbo",
+      "name": "FLUX 2 Turbo",
+      "open": false,
+      "refs": false,
+      "en": "A fast FLUX 2. Text only.",
+      "fr": "Un FLUX 2 rapide. Texte seulement.",
+      "engines": {
+        "magnific": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "price": {
+            "1mp": 15
+          },
+          "secs": 12
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "flux-1-1-pro",
+      "name": "FLUX 1.1 Pro",
+      "open": false,
+      "refs": false,
+      "en": "Black Forest Labs' previous FLUX generation. Text only.",
+      "fr": "La génération précédente de FLUX, de Black Forest Labs. Texte seulement.",
+      "engines": {
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "1k": 50
+          },
+          "secs": 11
         }
       },
       "family": "FX"
@@ -648,8 +1270,8 @@
       "open": false,
       "refs": true,
       "maxRefs": 9,
-      "en": "Black Forest Labs' top FLUX 2, up to 9 reference images. Through fal or Comfy Router.",
-      "fr": "Le plus abouti des FLUX 2 de Black Forest Labs, jusqu'à 9 images de référence. Via fal ou Comfy Router.",
+      "en": "Black Forest Labs' top FLUX 2, up to 9 reference images.",
+      "fr": "Le plus abouti des FLUX 2 de Black Forest Labs, jusqu'à 9 images de référence.",
       "engines": {
         "router": {
           "ratios": "all",
@@ -696,6 +1318,73 @@
             }
           },
           "secs": 23
+        },
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 8
+        },
+        "wavespeed": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 3,
+          "price": {
+            "usd": 0.07
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 8
         }
       },
       "family": "FX"
@@ -706,8 +1395,8 @@
       "open": true,
       "refs": true,
       "maxRefs": 10,
-      "en": "Black Forest Labs, fast and cheap. Up to 10 reference images. Weights published under the FLUX Community License (free for non-commercial use, commercial use only for qualifying users). Through KIE or fal, or on your own machine through ComfyUI.",
-      "fr": "Black Forest Labs, rapide et pas cher. Jusqu'à 10 images de référence. Poids publiés sous FLUX Community License (gratuit hors usage commercial, usage commercial réservé à certains utilisateurs). Via KIE ou fal, ou sur votre machine via ComfyUI.",
+      "en": "Black Forest Labs, fast and cheap. Up to 10 reference images. Weights published under the FLUX Community License (free for non-commercial use, commercial use only for qualifying users).",
+      "fr": "Black Forest Labs, rapide et pas cher. Jusqu'à 10 images de référence. Poids publiés sous FLUX Community License (gratuit hors usage commercial, usage commercial réservé à certains utilisateurs).",
       "engines": {
         "kie": {
           "ratios": [
@@ -802,6 +1491,87 @@
           ],
           "price": "free",
           "editWorkflow": "flux3_klein_edit.api.json"
+        },
+        "bfl": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 3,
+          "price": {
+            "usdByRes": {
+              "1k": 0.01,
+              "1.5k": 0.02,
+              "2k": 0.04
+            }
+          }
         }
       },
       "license": "FLUX Community License",
@@ -813,8 +1583,8 @@
       "open": false,
       "refs": true,
       "maxRefs": 3,
-      "en": "Alibaba's Qwen image model, third generation. Text, or up to 3 reference images. Through KIE, fal or Comfy Router.",
-      "fr": "Le modèle d'image Qwen d'Alibaba, troisième génération. Texte, ou jusqu'à 3 images de référence. Via KIE, fal ou Comfy Router.",
+      "en": "Alibaba's Qwen image model, third generation. Text, or up to 3 reference images.",
+      "fr": "Le modèle d'image Qwen d'Alibaba, troisième génération. Texte, ou jusqu'à 3 images de référence.",
       "engines": {
         "kie": {
           "ratios": [
@@ -893,6 +1663,85 @@
             }
           },
           "secs": 11
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usd": 0.03
+          }
+        },
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "1k": 60
+          }
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
         }
       },
       "family": "QW"
@@ -903,8 +1752,8 @@
       "open": false,
       "refs": true,
       "maxRefs": 3,
-      "en": "The Pro version of Qwen-Image 3. Text, or up to 3 reference images. Through KIE or Comfy Router.",
-      "fr": "La version Pro de Qwen-Image 3. Texte, ou jusqu'à 3 images de référence. Via KIE ou Comfy Router.",
+      "en": "The Pro version of Qwen-Image 3. Text, or up to 3 reference images.",
+      "fr": "La version Pro de Qwen-Image 3. Texte, ou jusqu'à 3 images de référence.",
       "engines": {
         "kie": {
           "ratios": [
@@ -959,6 +1808,88 @@
               "2k": 0.10725
             }
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.04,
+              "2k": 0.075
+            }
+          }
+        },
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "1k": 80
+          }
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
         }
       },
       "family": "QW"
@@ -1127,6 +2058,115 @@
           "price": {
             "usd": 0.15
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.126,
+              "2k": 0.126,
+              "4k": 0.216
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
         }
       },
       "family": "NB"
@@ -1296,6 +2336,115 @@
             "usd": 0.048,
             "est": "token"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.036,
+              "2k": 0.054,
+              "4k": 0.1215
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
         }
       },
       "family": "NB"
@@ -1464,6 +2613,108 @@
           "price": {
             "usd": 0.08
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
         }
       },
       "family": "NB"
@@ -1557,6 +2808,53 @@
             "usd": 0.04,
             "est": "token"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.04
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
         }
       },
       "family": "NB"
@@ -1667,6 +2965,76 @@
             "usd": 0.039,
             "est": "token"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.038
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "maxRefs": 3
         }
       },
       "family": "NB"
@@ -1818,6 +3186,106 @@
             "usd": 0.22,
             "est": "list"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.209,
+              "2k": 0.38,
+              "4k": 0.684
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
         }
       },
       "family": "GPT"
@@ -1958,6 +3426,111 @@
           "price": {
             "usd": 0.09,
             "est": "list"
+          }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.09,
+              "2k": 0.15,
+              "4k": 0.27
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "maxRefs": 10,
+          "price": {
+            "usdByRes": {
+              "1k": 0.015,
+              "2k": 0.02,
+              "4k": 0.025
+            }
           }
         }
       },
@@ -2100,6 +3673,111 @@
             "usd": 0.09,
             "est": "list"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.09,
+              "2k": 0.15,
+              "4k": 0.27
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "maxRefs": 10,
+          "price": {
+            "usdByRes": {
+              "1k": 0.015,
+              "2k": 0.02,
+              "4k": 0.025
+            }
+          }
         }
       },
       "family": "GPT"
@@ -2179,6 +3857,115 @@
             },
             "est": "token"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.054,
+              "2k": 0.108,
+              "4k": 0.189
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "router": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "maxRefs": 10
         }
       },
       "family": "GPT"
@@ -2258,6 +4045,115 @@
             },
             "est": "token"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.054,
+              "2k": 0.108,
+              "4k": 0.189
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "router": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "maxRefs": 10
         }
       },
       "family": "GPT"
@@ -2395,6 +4291,103 @@
             },
             "est": "list"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.0405,
+              "1.5k": 0.0405,
+              "2k": 0.081
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "9:21",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
         }
       },
       "family": "SD"
@@ -2532,6 +4525,211 @@
           "price": {
             "usd": 0.035
           }
+        },
+        "wavespeed": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "4mp",
+              "en": "4 MP",
+              "fr": "4 MP",
+              "mp": 4
+            },
+            {
+              "id": "9mp",
+              "en": "9 MP",
+              "fr": "9 MP",
+              "mp": 9
+            }
+          ],
+          "maxRefs": 10,
+          "price": {
+            "usd": 0.035
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "3k",
+              "en": "3K",
+              "fr": "3K",
+              "mp": 9
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "9:21",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "3k",
+              "en": "3K",
+              "fr": "3K",
+              "mp": 9
+            }
+          ]
+        }
+      },
+      "family": "SD"
+    },
+    {
+      "id": "seedream-4-5",
+      "name": "Seedream 4.5",
+      "open": false,
+      "refs": true,
+      "maxRefs": 5,
+      "en": "ByteDance's model before Seedream 5, up to 5 reference images.",
+      "fr": "Le modèle de ByteDance avant Seedream 5, jusqu'à 5 images de référence.",
+      "engines": {
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "2:3",
+            "3:4",
+            "3:2",
+            "4:3",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "2k": 50
+          },
+          "secs": 17
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "9:21",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        }
+      },
+      "family": "SD"
+    },
+    {
+      "id": "seedream-4",
+      "name": "Seedream 4",
+      "open": false,
+      "refs": true,
+      "maxRefs": 5,
+      "en": "An older ByteDance model, up to 5 reference images.",
+      "fr": "Un modèle plus ancien de ByteDance, jusqu'à 5 images de référence.",
+      "engines": {
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "2:3",
+            "3:4",
+            "3:2",
+            "4:3"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "1k": 50
+          },
+          "secs": 17
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "9:21",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
         }
       },
       "family": "SD"
@@ -2643,6 +4841,46 @@
           "price": {
             "usd": 0.02574
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usd": 0.0243
+          }
         }
       },
       "family": "SD"
@@ -2708,6 +4946,60 @@
             },
             "est": "list"
           }
+        },
+        "wavespeed": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            },
+            {
+              "id": "4mp",
+              "en": "4 MP",
+              "fr": "4 MP",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdPerMp": 0.03
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
         }
       },
       "family": "KR"
@@ -2718,8 +5010,8 @@
       "open": false,
       "refs": false,
       "maxRefs": 0,
-      "en": "Krea's fast model, text only, 1K. Through fal or Comfy Router.",
-      "fr": "Le modèle rapide de Krea, texte seul, en 1K. Via fal ou Comfy Router.",
+      "en": "Krea's fast model, text only, 1K.",
+      "fr": "Le modèle rapide de Krea, texte seul, en 1K.",
       "engines": {
         "router": {
           "ratios": [
@@ -2758,6 +5050,34 @@
             "usdPerMp": 0.008
           },
           "secs": 3
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.012
+          }
         }
       },
       "family": "KR"
@@ -2833,9 +5153,1505 @@
             "usd": 0.286,
             "est": "list"
           }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usd": 0.06
+          }
         }
       },
       "family": "ID"
+    },
+    {
+      "id": "ideogram-4",
+      "name": "Ideogram 4",
+      "open": false,
+      "refs": false,
+      "en": "The previous Ideogram, in large images (2K). Text only.",
+      "fr": "L'Ideogram précédent, en grandes images (2K). Texte seulement.",
+      "engines": {
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "5:4",
+            "3:4",
+            "4:3",
+            "2:3",
+            "3:2",
+            "9:16",
+            "16:9",
+            "1:2",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "2k": 120
+          },
+          "secs": 17
+        }
+      },
+      "family": "ID"
+    },
+    {
+      "id": "seedream-5-5",
+      "name": "Seedream 5.5",
+      "open": false,
+      "refs": true,
+      "maxRefs": 10,
+      "en": "ByteDance's newest image model, up to 10 reference images.",
+      "fr": "Le dernier modèle d'image de ByteDance, jusqu'à 10 images de référence.",
+      "engines": {
+        "kie": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "3k",
+              "en": "3K",
+              "fr": "3K",
+              "mp": 8
+            }
+          ]
+        },
+        "fal": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            },
+            {
+              "id": "4mp",
+              "en": "4 MP",
+              "fr": "4 MP",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1mp": 0.03,
+              "2mp": 0.03,
+              "4mp": 0.0525
+            }
+          }
+        },
+        "router": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "3k",
+              "en": "3K",
+              "fr": "3K",
+              "mp": 8
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.019,
+              "1.5k": 0.019,
+              "2k": 0.03325,
+              "3k": 0.07505
+            }
+          }
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "3k",
+              "en": "3K",
+              "fr": "3K",
+              "mp": 8
+            }
+          ]
+        }
+      },
+      "family": "SD"
+    },
+    {
+      "id": "flux-3-1",
+      "name": "FLUX 3.1",
+      "open": false,
+      "refs": true,
+      "maxRefs": 10,
+      "en": "Black Forest Labs' newest model, up to 10 reference images.",
+      "fr": "Le dernier modèle de Black Forest Labs, jusqu'à 10 images de référence.",
+      "engines": {
+        "fal": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.03,
+              "2k": 0.06,
+              "4k": 0.28
+            }
+          }
+        },
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.03,
+              "2k": 0.06,
+              "4k": 0.28
+            }
+          }
+        },
+        "bfl": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "kling-4",
+      "name": "Kling Image 4.0",
+      "open": false,
+      "refs": true,
+      "maxRefs": 10,
+      "en": "Kling's image model, from 2K to 8K, up to 10 reference images.",
+      "fr": "Le modèle d'image de Kling, de 2K à 8K, jusqu'à 10 images de référence.",
+      "engines": {
+        "kie": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ]
+        },
+        "fal": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "2k": 0.063,
+              "4k": 0.094,
+              "8k": 0.157
+            }
+          }
+        },
+        "router": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ]
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "2k": 0.063,
+              "4k": 0.094,
+              "8k": 0.157
+            }
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ]
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ]
+        }
+      },
+      "family": "KL"
+    },
+    {
+      "id": "minimax-h3",
+      "name": "MiniMax H3 Image",
+      "open": false,
+      "refs": true,
+      "maxRefs": 16,
+      "en": "MiniMax's image model, up to 16 reference images.",
+      "fr": "Le modèle d'image de MiniMax, jusqu'à 16 images de référence.",
+      "engines": {
+        "kie": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "fal": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            },
+            {
+              "id": "4mp",
+              "en": "4 MP",
+              "fr": "4 MP",
+              "mp": 4
+            }
+          ]
+        },
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.026,
+              "2k": 0.027,
+              "4k": 0.069
+            }
+          }
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "9:21",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        }
+      },
+      "family": "MM"
+    },
+    {
+      "id": "ideogram-4-6",
+      "name": "Ideogram 4.6",
+      "open": false,
+      "refs": true,
+      "maxRefs": 5,
+      "en": "Strong on graphic styles and text in the image. The first reference image is the one it edits, 4 more guide it.",
+      "fr": "Fort sur les styles graphiques et le texte dans l'image. La première image de référence est celle qu'il retouche, 4 autres le guident.",
+      "engines": {
+        "fal": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "price": {
+            "usd": 0.06
+          }
+        },
+        "router": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.06,
+              "2k": 0.06,
+              "4k": 0.12
+            }
+          }
+        }
+      },
+      "family": "ID"
+    },
+    {
+      "id": "grok-imagine-2",
+      "name": "Grok Imagine 2.0",
+      "open": false,
+      "refs": true,
+      "maxRefs": 10,
+      "en": "xAI's image model, with reference images (3 to 10 depending on the provider, 1 at Replicate).",
+      "fr": "Le modèle d'image de xAI, avec images de référence (3 à 10 selon le fournisseur, 1 chez Replicate).",
+      "engines": {
+        "kie": {
+          "ratios": [
+            "1:1",
+            "2:3",
+            "9:16",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "maxRefs": 5
+        },
+        "fal": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.06,
+              "2k": 0.08
+            }
+          },
+          "maxRefs": 5
+        },
+        "router": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 5
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.06,
+              "2k": 0.08
+            }
+          },
+          "maxRefs": 3
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 1
+        },
+        "toapis": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "maxRefs": 5
+        }
+      },
+      "family": "GK"
+    },
+    {
+      "id": "recraft-4-1-pro",
+      "name": "Recraft 4.1 Pro",
+      "open": false,
+      "refs": false,
+      "en": "A designer's model: graphic, clean, with its own art direction. Text only.",
+      "fr": "Un modèle de graphiste : net, dessiné, avec sa propre direction artistique. Texte seulement.",
+      "engines": {
+        "fal": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "4mp",
+              "en": "4 MP",
+              "fr": "4 MP",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usd": 0.21
+          }
+        },
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
+        },
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "9:16",
+            "4:3",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usd": 0.27
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "recraft-4-1",
+      "name": "Recraft 4.1",
+      "open": false,
+      "refs": false,
+      "en": "The lighter, cheaper Recraft 4.1. Text only.",
+      "fr": "Le Recraft 4.1 plus léger et moins cher. Texte seulement.",
+      "engines": {
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "1k": 60
+          },
+          "secs": 9
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "magnific-one",
+      "name": "Magnific One",
+      "open": false,
+      "refs": false,
+      "en": "Magnific's own model. Text only.",
+      "fr": "Le modèle maison de Magnific. Texte seulement.",
+      "engines": {
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        }
+      },
+      "family": "MG"
+    },
+    {
+      "id": "mai-image-2-7",
+      "name": "MAI-Image 2.7",
+      "open": false,
+      "refs": true,
+      "maxRefs": 5,
+      "en": "Microsoft's image model, up to 5 reference images.",
+      "fr": "Le modèle d'image de Microsoft, jusqu'à 5 images de référence.",
+      "engines": {
+        "fal": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            },
+            {
+              "id": "4mp",
+              "en": "4 MP",
+              "fr": "4 MP",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdPerMp": 0.035
+          }
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "9:21",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.07,
+              "2k": 0.14
+            }
+          }
+        }
+      },
+      "family": "MS"
+    },
+    {
+      "id": "imagineart-2",
+      "name": "ImagineArt 2.0",
+      "open": false,
+      "refs": false,
+      "en": "ImagineArt's own model. Text only.",
+      "fr": "Le modèle maison d'ImagineArt. Texte seulement.",
+      "engines": {
+        "imagineart": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.045
+          },
+          "secs": 60
+        }
+      },
+      "family": "IA"
+    },
+    {
+      "id": "imagineart-1-5-pro",
+      "name": "ImagineArt 1.5 Pro",
+      "open": false,
+      "refs": false,
+      "en": "ImagineArt's own model, the Pro version of 1.5. Text only.",
+      "fr": "Le modèle maison d'ImagineArt, version Pro de la 1.5. Texte seulement.",
+      "engines": {
+        "imagineart": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.075
+          },
+          "secs": 30
+        }
+      },
+      "family": "IA"
+    },
+    {
+      "id": "imagineart-1-5",
+      "name": "ImagineArt 1.5",
+      "open": false,
+      "refs": false,
+      "en": "ImagineArt's own model, the previous generation. Text only.",
+      "fr": "Le modèle maison d'ImagineArt, génération précédente. Texte seulement.",
+      "engines": {
+        "imagineart": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.03
+          }
+        }
+      },
+      "family": "IA"
+    },
+    {
+      "id": "mystic",
+      "name": "Mystic",
+      "open": false,
+      "refs": false,
+      "en": "Magnific's own model for realistic images. Text only.",
+      "fr": "Le modèle maison de Magnific pour des images réalistes. Texte seulement.",
+      "engines": {
+        "magnific": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ]
+        }
+      },
+      "family": "MG"
     }
   ],
   "default": "z-image-turbo",
