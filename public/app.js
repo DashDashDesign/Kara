@@ -375,6 +375,7 @@
       keyNone: 'Paste your key here',
       keyOwn: 'Your {p} key',
       getKey: 'Create a key',
+      referral: 'referral link',
       remember: 'Remember on this device',
       byokNote: 'Your key is sent with each generation over an encrypted connection, used for that call only, never stored on the server.',
       localNote: 'Saved in the .env file on your own machine. The key is never shown again.',
@@ -801,6 +802,7 @@
       keyNone: 'Collez votre clé ici',
       keyOwn: 'Votre clé {p}',
       getKey: 'Créer une clé',
+      referral: 'lien affilié',
       remember: 'Retenir sur cet appareil',
       byokNote: "Votre clé part avec chaque génération sur une connexion chiffrée, sert pour cet appel seulement et n'est jamais stockée sur le serveur.",
       localNote: "Enregistrée dans le fichier .env de votre machine. La clé n'est plus jamais affichée.",
@@ -6909,7 +6911,8 @@ function addFaceDownload(root) {
     };
     $('keyLink').hidden = $('keyRow').hidden || !KEY_PAGES[provider];
     $('keyLink').href = KEY_PAGES[provider] || '#';
-    $('keyLink').textContent = `${t('getKey')} ↗`;
+    // A referral link says so.
+    $('keyLink').textContent = `${t('getKey')}${provider === 'acedata' ? ` (${t('referral')})` : ''} ↗`;
     let top = $('topUpLink');
     if (!top) {
       top = document.createElement('a');
