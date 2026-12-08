@@ -7,6 +7,7 @@ Each version, newest first. The section of a version is also the text of its rel
 ### New
 - Export or import your keys: in "Balance and keys", a file locked with a password (AES-256, the key drawn from the password with PBKDF2, 600,000 rounds) to take your keys to another computer or give them to a colleague. Online, the page locks and opens the file itself: neither the keys nor the password reach the server. A file made online opens in the installed app, and the other way round.
 - The total balance is back, at the top of "Balance and keys": every balance in dollars, credits turned into dollars at their known rate. A provider whose balance cannot be read is named, not counted. A click on a provider's name takes it out of the total, or puts it back.
+- A provider that does not give its balance (Replicate) can have one typed by hand: Kara then takes off the price of each image made there, and shows it with ≈.
 - A short safety tip under the key field: spending limits at each provider, and what to do on a shared computer.
 
 ### Changed
