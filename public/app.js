@@ -6904,7 +6904,8 @@ function addFaceDownload(root) {
       bfl: 'https://dashboard.bfl.ai',
       imagineart: 'https://platform.imagine.art',
       toapis: 'https://toapis.com/dashboard/tokens',
-      acedata: 'https://platform.acedata.cloud',
+      // Greg's referral link: leads to platform.acedata.cloud.
+      acedata: 'https://share.acedata.cloud/1uNnVPU0Yq',
     };
     $('keyLink').hidden = $('keyRow').hidden || !KEY_PAGES[provider];
     $('keyLink').href = KEY_PAGES[provider] || '#';
@@ -7326,7 +7327,7 @@ function addFaceDownload(root) {
   };
 
   // Where to read the balance when the provider does not give it.
-  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing' };
+  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing', acedata: 'https://platform.acedata.cloud/console/applications' };
 
   async function loadBalances() {
     const info = state.cfg.settings || {};
