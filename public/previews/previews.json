@@ -243,5 +243,8 @@
   "model/recraft-2": "previews/model-recraft-2.jpg",
   "model/grok-imagine-pro": "previews/model-grok-imagine-pro.jpg",
   "model/midjourney": "previews/model-midjourney.jpg",
-  "model/imagineart-1-5": "previews/model-imagineart-1-5.jpg"
+  "model/imagineart-1-5": "previews/model-imagineart-1-5.jpg",
+  "model/soul-2": "previews/model-soul-2.jpg",
+  "model/soul-cinema": "previews/model-soul-cinema.jpg",
+  "model/soul": "previews/model-soul.jpg"
 }

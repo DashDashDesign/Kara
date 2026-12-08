@@ -279,7 +279,10 @@
               "fr": "2K",
               "mp": 4
             }
-          ]
+          ],
+          "price": {
+            "usd": 0.015
+          }
         }
       },
       "family": "ZI"
@@ -2133,7 +2136,13 @@
               "mp": 4
             }
           ],
-          "maxRefs": 3
+          "maxRefs": 3,
+          "price": {
+            "usdByRes": {
+              "1k": 0.04,
+              "2k": 0.075
+            }
+          }
         }
       },
       "family": "QW"
@@ -5547,6 +5556,46 @@
               "2k": 0.09
             }
           }
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "1.5k",
+              "en": "1.5K",
+              "fr": "1,5K",
+              "mp": 2.25
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 10,
+          "price": {
+            "usdByRes": {
+              "1k": 0.054,
+              "1.5k": 0.054,
+              "2k": 0.108
+            }
+          }
         }
       },
       "family": "SD"
@@ -6690,6 +6739,32 @@
               "mp": 4
             }
           ]
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "price": {
+            "usd": 0.06
+          }
         }
       },
       "family": "ID"
@@ -7393,6 +7468,46 @@
               "mp": 64
             }
           ]
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ],
+          "maxRefs": 10,
+          "price": {
+            "usdByRes": {
+              "2k": 0.063,
+              "4k": 0.094,
+              "8k": 0.157
+            }
+          }
         }
       },
       "family": "KL"
@@ -7934,7 +8049,13 @@
               "mp": 4
             }
           ],
-          "maxRefs": 10
+          "maxRefs": 10,
+          "price": {
+            "usdByRes": {
+              "1k": 0.06,
+              "2k": 0.08
+            }
+          }
         }
       },
       "family": "GK"
@@ -8097,7 +8218,10 @@
               "fr": "2K",
               "mp": 4
             }
-          ]
+          ],
+          "price": {
+            "usd": 0.21
+          }
         }
       },
       "family": "RC"
@@ -8161,6 +8285,32 @@
           ]
         },
         "openrouter": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.035
+          }
+        },
+        "higgsfield": {
           "ratios": [
             "1:1",
             "4:5",
@@ -9250,6 +9400,32 @@
           "price": {
             "usd": 0.035
           }
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.035
+          }
         }
       },
       "family": "RC"
@@ -9332,6 +9508,32 @@
               "en": "1K",
               "fr": "1K",
               "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.21
+          }
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
             }
           ],
           "price": {
@@ -9853,9 +10055,9 @@
       "id": "soul-2",
       "name": "Soul 2",
       "open": false,
-      "refs": false,
-      "en": "Higgsfield's own model, for realistic, fashion-like portraits. Text only.",
-      "fr": "Le modèle maison de Higgsfield, pour des portraits réalistes, esprit mode. Texte seulement.",
+      "refs": true,
+      "en": "Higgsfield's own model, for realistic, fashion-like portraits. Takes one reference image.",
+      "fr": "Le modèle maison de Higgsfield, pour des portraits réalistes, esprit mode. Accepte une image de référence.",
       "engines": {
         "higgsfield": {
           "ratios": [
@@ -9880,10 +10082,18 @@
               "fr": "1080p",
               "mp": 2
             }
-          ]
+          ],
+          "price": {
+            "usdByRes": {
+              "720p": 0.004,
+              "1080p": 0.006
+            }
+          },
+          "secs": 15
         }
       },
-      "family": "HF"
+      "family": "HF",
+      "maxRefs": 1
     },
     {
       "id": "soul-cinema",
@@ -9916,7 +10126,14 @@
               "fr": "1080p",
               "mp": 2
             }
-          ]
+          ],
+          "price": {
+            "usdByRes": {
+              "720p": 0.004,
+              "1080p": 0.006
+            }
+          },
+          "secs": 15
         }
       },
       "family": "HF"
@@ -9952,7 +10169,14 @@
               "fr": "1080p",
               "mp": 2
             }
-          ]
+          ],
+          "price": {
+            "usdByRes": {
+              "720p": 0.094,
+              "1080p": 0.188
+            }
+          },
+          "secs": 15
         }
       },
       "family": "HF"

@@ -1260,6 +1260,12 @@ async function main() {
       assert.deepEqual(s.body.input_references, [{ type: 'image_url', image_url: { url: png } }]);
       assert.equal((await (await fetch(APP + '/api/balance?provider=openrouter')).json()).error, 'unsupported');
     });
+    await check('higgsfield: Soul Cinema is not told "olive skin" (it paints the face green)', async () => {
+      const { inputOf } = require('../lib/providers');
+      const asked = { prompt: 'A woman with light olive skin.', seed: 1, width: 1024, height: 1024, resolution: '720p' };
+      assert.strictEqual(inputOf('higgsfield', 'soul-cinema', asked, []).prompt, 'A woman with light tan skin.');
+      assert.strictEqual(inputOf('higgsfield', 'soul-2', asked, []).prompt, asked.prompt);
+    });
     await check('models.json: every model a provider is said to offer is known by its client, with ratios the app has', async () => {
       const all = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'models.json'), 'utf8'));
       const known = { kie: require('../lib/kie').MODELS, fal: require('../lib/fal').MODELS, router: require('../lib/router').MODELS, magnific: require('../lib/magnific-api').MODELS };
