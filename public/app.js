@@ -132,8 +132,6 @@
       provFind: 'Search a provider...',
       provCount: '{n} models',
       provCount1: '1 model',
-      provUse: 'Make {m} (the chosen model) with {p}',
-      provUsed: '{m} (the chosen model) is made with {p}',
       provModels: 'See its models',
       provBack: 'All providers',
       provNone: 'No provider matches.',
@@ -553,8 +551,6 @@
       provFind: 'Chercher un fournisseur...',
       provCount: '{n} modèles',
       provCount1: '1 modèle',
-      provUse: 'Faire {m} (le modèle choisi) avec {p}',
-      provUsed: '{m} (le modèle choisi) est fait avec {p}',
       provModels: 'Voir ses modèles',
       provBack: 'Tous les fournisseurs',
       provNone: 'Aucun fournisseur ne correspond.',
@@ -6513,20 +6509,8 @@ function addFaceDownload(root) {
       return b;
     };
     // Its models can be looked at before any key is saved.
-    if (!isReady(provider)) {
-      button(t('provModels'), () => openModels(provider));
-      return;
-    }
-    const cur = modelById(state.model);
-    if (cur && cur.engines && cur.engines[provider]) {
-      const now = provider === userProvider;
-      const use = button(t(now ? 'provUsed' : 'provUse').replace('{m}', cur.name).replace('{p}', shortName(provider)), () => {
-        useProvider(provider);
-        $('provDlg').close();
-      });
-      use.disabled = now;
-    }
     button(t('provModels'), () => openModels(provider));
+    if (!isReady(provider)) return;
     if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount))) {
       const a = document.createElement('a');
       a.className = 'ghost small key-btn';
