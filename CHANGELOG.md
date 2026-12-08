@@ -2,18 +2,27 @@
 
 Each version, newest first. The section of a version is also the text of its release on GitHub.
 
-## Not released yet
+## v1.6.0 (8 December 2026)
 
 ### New
-- Export or import your keys: in "Balance and keys", a file locked with a password (AES-256, the key drawn from the password with PBKDF2, 600,000 rounds) to take your keys to another computer or give them to a colleague. Online, the page locks and opens the file itself: neither the keys nor the password reach the server. A file made online opens in the installed app, and the other way round.
-- The total balance is back, at the top of "Balance and keys": every balance in dollars, credits turned into dollars at their known rate. A provider whose balance cannot be read is named, not counted. A click on a provider's name takes it out of the total, or puts it back.
+- Two more providers, each with your own key: OpenRouter (39 of Kara's models) and Higgsfield, with its own models Soul 2, Soul Cinema and Soul. Kara now has 13 providers.
+- Twenty-three more models, 72 in all: Muse Image, Krea 2, Krea 2 Large and Medium, Recraft V2, V3, V4, V4 Pro, 4.1 Flash, 4.1 Utility and Utility Pro, Grok Imagine, Grok Imagine Pro and Quality, FLUX 1 dev, FLUX 1.1 Pro Ultra, FLUX Kontext Pro and Max, FLUX 2 Klein 9B and 4B, Soul 2, Soul Cinema and Soul. Many models already there can now run at more providers.
+- Installed version: add your own models by pasting the address of a fal, Replicate, WaveSpeed, Black Forest Labs or Comfy Router model page. A test image becomes its preview, with its time and price.
+- Models window: a menu by maker, with logos, next to the provider menu.
+- Export or import your keys: in "Balance and keys", a file locked with a password, to take your keys to another computer. Online, the page locks and opens the file itself: neither the keys nor the password reach the server.
+- The total balance is back, at the top of "Balance and keys": every balance in dollars. You choose which providers it counts.
 - A short safety tip under the key field: spending limits at each provider, and what to do on a shared computer.
+- Some providers have a "Create an account" button. It says "referral link": Kara's author may earn a commission.
 
 ### Changed
-- ComfyUI on your own machine: the panel no longer singles out Z-Image Turbo (every model installs from the Model window), and the Hugging Face steps are one per line.
+- Models window: the filters stay in place and only the models scroll.
+- ComfyUI on your own machine: the panel no longer singles out Z-Image Turbo, and the Hugging Face steps are one per line.
+- The online version also counts clicks on referral links, with the provider's name and nothing else about you.
 
 ### Fixed
 - A Hugging Face token containing the letter "s" was refused as "does not look right".
+- Gallery, grouped by batch: single images are no longer squashed into thin strips.
+- ImagineArt: valid API keys are accepted.
 
 ## v1.5.0 (7 December 2026)
 

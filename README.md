@@ -14,7 +14,7 @@ It runs on **your own ComfyUI** for free, on **Comfy Router** with your Comfy ke
 - **A real face editor.** A live drawing of the face, front or profile, as an anatomy plate or a flat avatar. Drag the points (face width and length, jaw, forehead, brows, eye spacing, size and tilt, nose, mouth and lips, ears, chin): the sliders and the prompt follow, and the sentences sent to the model are shown under the drawing.
 - **10 sheet layouts, 8 looks.** Front, back and face; three-quarter portrait plus full body; turnaround; face from three angles; portrait or full body alone, front, three-quarter or profile. Photoreal, cinematic, illustration, stylized 3D, anime, comics, oil painting or watercolor.
 - **Your references.** Drop one or several pictures of a character to get its sheet, or use pictures only for the outfit, the accessories or the visual style. Kara counts every image it will send and greys out the ones a model cannot take.
-- **49 models, 11 providers, prices and times up front.** The model window shows every model at once, or those of one provider, with the price and the usual render time of each model, sorts by price or time, filters open weights or API only, and finds a model by name. On your own machine, a model's files install with one click (its size shown first, pausable), and delete just as easily. The menu at the top right shows the balance of each provider you have a key for.
+- **72 models, 13 providers, prices and times up front.** The model window shows every model at once, or those of one provider, with the price and the usual render time of each model, sorts by price or time, filters by maker, open weights or reference images, and finds a model by name. In the installed app you can add models of your own from a fal, Replicate, WaveSpeed, Black Forest Labs or Comfy Router page. On your own machine, a model's files install with one click (its size shown first, pausable), and delete just as easily. The menu at the top right shows the balance of each provider you have a key for.
 - **Made for iteration.** Named history with undo and redo, batches of up to 4 images, seed control, a gallery with favourites and batches, a full screen viewer with zoom and minimap, and a one-file export of the whole session (images included).
 - **Bilingual** (English and French), works on desktop, tablet and phone.
 
@@ -74,22 +74,26 @@ Open **Balance and keys** at the top right of the app. Each provider has its pag
 | Provider | What you need | Models |
 | --- | --- | --- |
 | **Your own machine** (ComfyUI) | ComfyUI running on `http://127.0.0.1:8188` (the address can be changed there) and an NVIDIA GPU. The **Install the model** button downloads the Z-Image Turbo files (and its ControlNet) into your ComfyUI folders. | Z-Image Turbo, FLUX 3 Klein, Qwen-Image 2.1, MOSS-Image. Free. |
-| **Comfy Router** | A Comfy API key (platform.comfy.org) and Comfy credits, no subscription | Nano Banana (Pro, 2.1, 2, 2 Lite, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5 and 5 (Pro, Lite, Flash), FLUX 3.1 and 3, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0, Recraft 4.1 Pro, Krea 3, Ideogram 4.6 and 4.5 |
+| **Comfy Router** | A Comfy API key (platform.comfy.org) and Comfy credits, no subscription | Nano Banana (Pro, 2.1, 2, 2 Lite, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5 and 5 (Pro, Lite, Flash), FLUX 3.1 and 3, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0, Recraft 4.1 Pro, Krea 3, Ideogram 4.6 and 4.5, Seedream 4.5 and 4, Ideogram 4, Recraft V2, V3, V4, V4 Pro and 4.1 (all kinds), Krea 2 (three sizes), Grok Imagine (Pro, Quality) |
 | **KIE** (kie.ai) | An API key | Nano Banana (Pro, 2.1, 2, 2 Lite, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5 and 5 (Pro, Lite, Flash), Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0, Qwen-Image 3, 3 Pro and 2.1, FLUX 3 Klein, FLUX 2 Pro, Z-Image Turbo |
-| **fal** (fal.ai) | An API key | Nano Banana (all five), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5 and 5 (all three), FLUX 3.1, 3 and 3 Klein, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0, Recraft 4.1 Pro, MAI-Image 2.7, Krea 3, Ideogram 4.6 and 4.5, MOSS-Image, Z-Image Turbo |
+| **fal** (fal.ai) | An API key | Nano Banana (all five), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5 and 5 (all three), FLUX 3.1, 3 and 3 Klein, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0, Recraft 4.1 Pro, MAI-Image 2.7, Krea 3, Ideogram 4.6 and 4.5, MOSS-Image, Z-Image Turbo, Muse Image, Krea 2 Large and Medium, Recraft V3, V4, V4 Pro, 4.1 Flash and Utility, Grok Imagine, FLUX 1 dev, 1.1 Pro Ultra, Kontext Pro and Max, FLUX 2 Klein 9B and 4B |
 | **Magnific** | An API key | Nano Banana (Pro, 2.1, 2, first version), GPT Image 2, 2.5 Flare and 2.5 Sunburst, Seedream 5 Pro and Lite, Magnific One, Mystic, Qwen-Image 3 and 3 Pro, FLUX 2 Pro, Flex and Turbo, FLUX 1.1 Pro, Seedream 4.5 and 4, Recraft 4.1 and 4.1 Pro, Ideogram 4.5 and 4, Z-Image Turbo |
-| **WaveSpeed** | An API key | Z-Image Turbo, MOSS-Image, Z-Image Base, HiDream-I1, FLUX.2 dev, Qwen-Image 2.1, FLUX 3, FLUX 2 Pro, FLUX 2 Max, FLUX 3 Klein, Qwen-Image 3, Qwen-Image 3 Pro, Nano Banana Pro, Nano Banana 2.1, Nano Banana 2, Nano Banana 2 Lite, Nano Banana, GPT Image 2, GPT Image 2.5 Flare, GPT Image 2.5 Sunburst, GPT Image 2.6 Flare, GPT Image 2.6 Sunburst, Seedream 5 Pro, Seedream 5 Lite, Seedream 5 Flash, Krea 3, Krea 2 Turbo, Ideogram 4.5, Seedream 5.5, FLUX 3.1, Kling Image 4.0, MiniMax H3 Image, Ideogram 4.6, Grok Imagine 2.0, Recraft 4.1 Pro, MAI-Image 2.7 |
+| **WaveSpeed** | An API key | Z-Image Turbo, MOSS-Image, Z-Image Base, HiDream-I1, FLUX.2 dev, Qwen-Image 2.1, FLUX 3, FLUX 2 Pro, FLUX 2 Max, FLUX 3 Klein, Qwen-Image 3, Qwen-Image 3 Pro, Nano Banana Pro, Nano Banana 2.1, Nano Banana 2, Nano Banana 2 Lite, Nano Banana, GPT Image 2, GPT Image 2.5 Flare, GPT Image 2.5 Sunburst, GPT Image 2.6 Flare, GPT Image 2.6 Sunburst, Seedream 5 Pro, Seedream 5 Lite, Seedream 5 Flash, Krea 3, Krea 2 Turbo, Ideogram 4.5, Seedream 5.5, FLUX 3.1, Kling Image 4.0, MiniMax H3 Image, Ideogram 4.6, Grok Imagine 2.0, Recraft 4.1 Pro, MAI-Image 2.7, Muse Image |
 | **Replicate** | An API token | Z-Image Turbo, Z-Image Base, FLUX.2 dev, FLUX 3, FLUX 2 Pro, FLUX 2 Max, Nano Banana Pro, Nano Banana 2.1, Nano Banana 2, Nano Banana 2 Lite, Nano Banana, GPT Image 2, GPT Image 2.5 Flare, GPT Image 2.5 Sunburst, GPT Image 2.6 Flare, GPT Image 2.6 Sunburst, Seedream 5 Pro, Seedream 5 Lite, Krea 3, Kling Image 4.0, Grok Imagine 2.0, Recraft 4.1 Pro |
-| **Black Forest Labs** | An API key | FLUX 3.1, 3, 3 Klein, 2 Pro and 2 Max |
+| **Black Forest Labs** | An API key | FLUX 3.1, 3, 3 Klein, 2 Pro and 2 Max, 2 Flex, 2 Klein 9B and 4B, FLUX 1 dev, 1.1 Pro, 1.1 Pro Ultra, Kontext Pro and Max |
 | **ImagineArt** | An API key | Z-Image Turbo, ImagineArt 2.0, ImagineArt 1.5 Pro, ImagineArt 1.5 (text only) |
 | **ToAPIs** | An API key | Nano Banana (Pro, 2.1, 2, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Qwen-Image 3 and 3 Pro, FLUX 2 Pro and Flex, Seedream 5.5, 5 Pro, 5 Lite, 4.5 and 4, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0 |
 | **AceDataCloud** | An API key | Midjourney V8.2 (unofficial access, see below), Nano Banana (Pro, 2.1, 2, 2 Lite, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5, 5 Pro, 5 Flash, 5 Lite, 4.5 and 4, FLUX 2 Pro, Flex and Max (text only), Qwen-Image 3 and 3 Pro (text only) |
+| **OpenRouter** | An API key | 39 of Kara's models: Nano Banana, GPT Image, Seedream, FLUX, Qwen-Image 3, Recraft, Krea 2, Grok Imagine 2.0, MiniMax H3 Image, MAI-Image 2.7, Muse Image |
+| **Higgsfield** | An API key (id and secret) | Soul 2 (one reference image), Soul Cinema, Soul, Seedream 5 Pro, Kling Image 4.0, Ideogram 4, Grok Imagine 2.0, Recraft 4.1, Qwen-Image 3, Z-Image Turbo |
 
 When a model exists at several providers, Kara uses the first one you have a key for and remembers your choice per model. Every image keeps the name of the provider that made it.
 
 **About Midjourney:** Midjourney has no official API, and its terms of service forbid automated tools and reselling access. AceDataCloud offers it anyway, through its own accounts. Kara lists it as unofficial: use it at your own risk, the rights on its images are uncertain, and it can stop working at any time. Kara is not affiliated with Midjourney.
 
 Models with open weights are marked **Open** in the model window, the others **API**. Each model keeps its own license; this repository contains no model.
+
+**Referral links:** in "Balance and keys", a "Create an account" button marked as a referral link may earn Kara's author a commission. It changes nothing in how Kara works.
 
 ## Online version
 
@@ -109,7 +113,7 @@ page (public/)  ->  server.js  ->  ComfyUI on your own machine, Comfy Router, or
 - `data/presets.json`: the starting characters (Inspirations).
 - `data/models.json`: the models, what each provider offers (sizes, ratios, reference images, price).
 - `lib/prompt.js`: builds the prompt from the choices, numbers the reference images in the order they are sent.
-- `lib/comfy.js`: talks to ComfyUI and Comfy Cloud, fills the workflow, uploads images. `lib/router.js`: Comfy Router. `lib/kie.js`, `lib/fal.js`, `lib/magnific.js`, `lib/providers.js` (the five others): the API providers.
+- `lib/comfy.js`: talks to ComfyUI and Comfy Cloud, fills the workflow, uploads images. `lib/router.js`: Comfy Router. `lib/kie.js`, `lib/fal.js`, `lib/magnific.js`, `lib/providers.js` (the others): the API providers.
 - `worker/index.js`: the same API for Cloudflare.
 - `public/`: the interface. The thumbnails were made once with image models, so the menus show a picture of each choice (grey mannequins, so the pictures never suggest a gender or a face).
 
@@ -139,7 +143,7 @@ To build the extension yourself: `npm run mcpb` (writes `dist/Kara.mcpb`).
 npm test
 ```
 
-Runs the whole app against fake ComfyUI and API servers (68 checks): no key and no GPU needed. `npm run mock` starts only the fake ComfyUI, to try the interface without a GPU.
+Runs the whole app against fake ComfyUI and API servers (about 90 checks): no key and no GPU needed. `npm run mock` starts only the fake ComfyUI, to try the interface without a GPU.
 
 ## License
 
