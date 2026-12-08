@@ -7334,7 +7334,7 @@ function addFaceDownload(root) {
   };
 
   // Where to read the balance when the provider does not give it.
-  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing', acedata: 'https://platform.acedata.cloud/console/applications', openrouter: 'https://openrouter.ai/settings/credits' };
+  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing', acedata: 'https://platform.acedata.cloud/console/applications', openrouter: 'https://openrouter.ai/settings/credits', imagineart: 'https://platform.imagine.art' };
 
   async function loadBalances() {
     const info = state.cfg.settings || {};

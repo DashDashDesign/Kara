@@ -1097,7 +1097,7 @@ async function main() {
       const bal = async (p) => (await (await fetch(`${APP}/api/balance?provider=${p}`)).json());
       assert.equal((await bal('wavespeed')).amount, 12.5);
       assert.equal((await bal('bfl')).amount, 2.5);
-      assert.equal((await bal('imagineart')).amount, 900);
+      assert.equal((await bal('imagineart')).error, 'unsupported');
       assert.equal((await bal('replicate')).error, 'unsupported');
     });
     await check('wavespeed: Seedream 5.5 uploads the images, uses the edit route, and an Ideogram edit splits its images', async () => {

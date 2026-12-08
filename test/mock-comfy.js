@@ -247,7 +247,8 @@ const server = http.createServer((req, res) => {
     }
     if (who === 'wavespeed' && route === '/balance') return json(res, 200, { code: 200, data: { balance: 12.5 } });
     if (who === 'bfl' && route === '/credits') return json(res, 200, { credits: 250 });
-    if (who === 'imagineart' && route === '/usage/balance') return json(res, 200, { data: { balance: 900 } });
+    if (who === 'imagineart' && route === '/usage/balance') return json(res, 403, { code: 1209, message: "this endpoint requires a signed-in user; API keys can't be used here" });
+    if (who === 'imagineart' && route === '/cost') return json(res, 200, { status: 'success', data: {} });
     if (who === 'toapis' && route === '/user/balance') return json(res, 200, { credits_per_usd: 200, remain_balance: 5.05, remain_credits: 1010, unlimited_quota: false });
     if (who === 'toapis' && route === '/models') return json(res, 200, { data: [] });
     if (who === 'replicate' && route === '/account') return json(res, 200, { username: 'test' });
