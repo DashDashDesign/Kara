@@ -6924,7 +6924,7 @@ function addFaceDownload(root) {
     $('keyLink').textContent = `${t('getKey')}${provider === 'acedata' ? ` (${t('referral')})` : ''} ↗`;
     // Greg's referral links to open an account (the key page above stays direct).
     const comfy = 'https://www.comfy.org/?via=gregoire';
-    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748' };
+    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ' };
     let join = $('joinLink');
     if (!join) {
       join = document.createElement('a');
@@ -6937,6 +6937,10 @@ function addFaceDownload(root) {
     join.hidden = $('keyRow').hidden || !JOIN_PAGES[provider];
     join.href = JOIN_PAGES[provider] || '#';
     join.textContent = `${t('join')} (${t('referral')}) ↗`;
+    // Clicks on referral links are counted (online only), to see which ones are used.
+    const counted = () => trackUsage('clic-affilie', { provider });
+    join.onclick = counted;
+    $('keyLink').onclick = provider === 'acedata' ? counted : null;
     let top = $('topUpLink');
     if (!top) {
       top = document.createElement('a');
@@ -8004,7 +8008,7 @@ function addFaceDownload(root) {
 
   /* ---------- Usage counter shared by the Dash Dash tools (api.dashdash.design) ---------- */
 
-  // Online version only: one visit per tab and one line per image, with its provider.
+  // Online version only: one visit per tab, one line per image and per referral link clicked, with its provider.
   // No cookie, no identifier, no key, no prompt, no image. Copies on your own machine never count.
   const STATS_URL = 'https://api.dashdash.design/e';
 
