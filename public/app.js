@@ -5333,6 +5333,14 @@ function addFaceDownload(root) {
               $('modelList').querySelector('.model-scroll').scrollTop = 0;
             }, r.mark);
             row.disabled = !!r.disabled;
+            // Your own machine costs nothing: tagged "free", and set apart from the paid providers by a line.
+            if (r.free) {
+              const tag = document.createElement('em');
+              tag.className = 'free-tag';
+              tag.textContent = t('free');
+              row.querySelector('.side-pick-name').appendChild(tag);
+              row.classList.add('side-free');
+            }
             if (r.nokey) {
               row.classList.add('nokey');
               row.title = r.nokey;
@@ -5362,12 +5370,15 @@ function addFaceDownload(root) {
       const n = (p) => all.filter((m) => (p === 'all' || m.engines[p]) && inMaker(m) && passesAll(m)).length;
       const provMark = (p) => (p === 'all' ? allMark() : logo(p, shortName(p).slice(0, 2), 'small'));
       // The providers with a key first.
-      const ordered = [...provs.filter((p) => hasKeyFor(p)), ...provs.filter((p) => !hasKeyFor(p))];
+      // Your own machine (free) always comes first, right after "All".
+      const rest = provs.filter((p) => p !== 'local');
+      const ordered = [...provs.filter((p) => p === 'local'), ...rest.filter((p) => hasKeyFor(p)), ...rest.filter((p) => !hasKeyFor(p))];
       dropdown('prov', 'modelProvider', t('provider'), provMark(modelProv),
         modelProv === 'all' ? `${t('provAll')} (${n('all')})` : `${shortName(modelProv)} (${n(modelProv)})`, modelProv !== 'all',
         ['all', ...ordered].map((p) => ({
           name: p === 'all' ? t('provAll') : shortName(p), mark: provMark(p), count: n(p), on: !modelMine && p === modelProv,
           // Without a key yet: its models show dimmed, under a message that leads to the providers window.
+          free: p === 'local',
           nokey: p === 'all' || hasKeyFor(p) ? '' : t('noKeyTip').replace('{p}', shortName(p)), act: () => { modelProv = p; },
         })));
       modelFacets = [
