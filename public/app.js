@@ -4442,7 +4442,8 @@ function addFaceDownload(root) {
   // KIE first: it is the cheapest almost every time. Then fal (prices known in advance), Comfy Router, Magnific, Comfy Cloud, this PC.
   const ORDER = ['kie', 'fal', 'router', 'magnific', 'wavespeed', 'bfl', 'replicate', 'imagineart', 'toapis', 'acedata', 'openrouter', 'higgsfield', 'cloud', 'local'];
   // How providers are listed on screen: the three Comfy ways first, then the other APIs.
-  const SHOWN = ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata', 'openrouter', 'higgsfield'];
+  // Shown first: this computer, then the providers with a referral link, then the others.
+  const SHOWN = ['local', 'router', 'kie', 'magnific', 'toapis', 'acedata', 'higgsfield', 'fal', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'openrouter'];
 
   // Comfy Cloud is not offered (30/10, Greg: same key as Comfy Router, only Z-Image Turbo, a subscription, never tested):
   // its code stays in the server, it just does not appear.
