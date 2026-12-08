@@ -1326,6 +1326,7 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 /* House models, at one platform only: its colour around the box, and a tag astride the top edge */
 .tiles.models .model-tile[data-only]{--only:#f2f2f2}
 .tiles.models .model-tile[data-only="imagineart"]{--only:#b08cff}
+.tiles.models .model-tile[data-only="higgsfield"]{--only:#d1fe17}
 .tiles.models .model-tile[data-only]:not([aria-pressed="true"]),.tiles.models .model-tile[data-only]:hover:not(:disabled):not([aria-pressed="true"]){border-color:var(--only);box-shadow:0 0 0 1px var(--only);background:color-mix(in srgb,var(--only) 6%,transparent)}
 .only-tag{position:absolute;left:50%;top:-10px;transform:translateX(-50%);z-index:1;display:inline-flex;align-items:center;gap:4px;height:19px;max-width:calc(100% - 12px);padding:0 8px 0 3px;border-radius:999px;background:var(--only);color:#0a0a0a;font:700 10px var(--mono);font-style:normal;white-space:nowrap}
 .only-tag i{font-style:normal;overflow:hidden;text-overflow:ellipsis}

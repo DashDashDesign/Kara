@@ -254,6 +254,32 @@
           "price": {
             "usd": 0.015
           }
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
         }
       },
       "family": "ZI"
@@ -2081,6 +2107,33 @@
           "price": {
             "usd": 0.03
           }
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 3
         }
       },
       "family": "QW"
@@ -7854,6 +7907,34 @@
               "2k": 0.08
             }
           }
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 10
         }
       },
       "family": "GK"
@@ -7994,6 +8075,29 @@
           "price": {
             "usd": 0.21
           }
+        },
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
         }
       },
       "family": "RC"
@@ -9744,6 +9848,114 @@
         }
       },
       "family": "FX"
+    },
+    {
+      "id": "soul-2",
+      "name": "Soul 2",
+      "open": false,
+      "refs": false,
+      "en": "Higgsfield's own model, for realistic, fashion-like portraits. Text only.",
+      "fr": "Le modèle maison de Higgsfield, pour des portraits réalistes, esprit mode. Texte seulement.",
+      "engines": {
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "720p",
+              "en": "720p",
+              "fr": "720p",
+              "mp": 1
+            },
+            {
+              "id": "1080p",
+              "en": "1080p",
+              "fr": "1080p",
+              "mp": 2
+            }
+          ]
+        }
+      },
+      "family": "HF"
+    },
+    {
+      "id": "soul-cinema",
+      "name": "Soul Cinema",
+      "open": false,
+      "refs": false,
+      "en": "Higgsfield's own model with a film look. Text only.",
+      "fr": "Le modèle maison de Higgsfield au rendu cinéma. Texte seulement.",
+      "engines": {
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "720p",
+              "en": "720p",
+              "fr": "720p",
+              "mp": 1
+            },
+            {
+              "id": "1080p",
+              "en": "1080p",
+              "fr": "1080p",
+              "mp": 2
+            }
+          ]
+        }
+      },
+      "family": "HF"
+    },
+    {
+      "id": "soul",
+      "name": "Soul",
+      "open": false,
+      "refs": false,
+      "en": "Higgsfield's first own model. Text only.",
+      "fr": "Le premier modèle maison de Higgsfield. Texte seulement.",
+      "engines": {
+        "higgsfield": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9"
+          ],
+          "resolutions": [
+            {
+              "id": "720p",
+              "en": "720p",
+              "fr": "720p",
+              "mp": 1
+            },
+            {
+              "id": "1080p",
+              "en": "1080p",
+              "fr": "1080p",
+              "mp": 2
+            }
+          ]
+        }
+      },
+      "family": "HF"
     }
   ],
   "default": "z-image-turbo",

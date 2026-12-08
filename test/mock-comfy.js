@@ -211,7 +211,7 @@ const server = http.createServer((req, res) => {
       req.resume();
       return req.on('end', () => { res.writeHead(200); res.end(); });
     }
-    const wants = { bfl: ['x-key', CLOUD_KEY] }[who] || ['authorization', `Bearer ${CLOUD_KEY}`];
+    const wants = { bfl: ['x-key', CLOUD_KEY], higgsfield: ['authorization', `Key ${CLOUD_KEY}`] }[who] || ['authorization', `Bearer ${CLOUD_KEY}`];
     if (req.headers[wants[0]] !== wants[1]) return json(res, 401, { detail: 'Unauthorized' });
     if (req.method === 'POST') {
       const chunks = [];
@@ -219,6 +219,7 @@ const server = http.createServer((req, res) => {
       req.on('end', () => {
         const text = Buffer.concat(chunks).toString('utf8');
         if (route === '/media/uploads') return json(res, 200, { code: 200, data: { upload: { url: `${self}/more/${who}/put`, headers: { 'content-type': 'image/png' } }, download_url: `${self}/in.png` } });
+        if (route === '/files/generate-upload-url') return json(res, 200, { upload_url: `${self}/more/${who}/put`, upload_headers: { 'content-type': 'image/png' }, public_url: `${self}/in.png` });
         if (route === '/uploads/images') return json(res, 200, { success: true, data: { url: `${self}/in.png` } });
         if (route === '/files') return json(res, 201, { id: 'f', urls: { get: `${self}/in.png` } });
         // AceDataCloud reads a task with a POST: unknown ids (the key check) get a 404, like a missing task.
@@ -237,6 +238,7 @@ const server = http.createServer((req, res) => {
         moreLast = { who, route, body: form ? { form: true, images: (text.match(/name="image"/g) || []).length, model: (text.match(/name="model"\r\n\r\n([^\r]+)/) || [])[1], async: /name="async"\r\n\r\ntrue/.test(text) } : JSON.parse(text), idem: req.headers['idempotency-key'] || null };
         moreJobs.set(id, Date.now());
         if (who === 'wavespeed' || who === 'imagineart') return json(res, 200, { code: 200, data: { id, status: 'pending' } });
+        if (who === 'higgsfield') return json(res, 200, { request_id: id, status: 'queued' });
         if (who === 'bfl') return json(res, 200, { id, polling_url: `${self}/more/bfl/poll/${id}` });
         if (who === 'toapis') return json(res, 200, { id, object: 'generation.task', status: 'queued' });
         if (who === 'acedata') return json(res, 200, { task_id: id });
@@ -260,6 +262,7 @@ const server = http.createServer((req, res) => {
     if (who === 'imagineart') return json(res, 200, { data: { status: ready ? 'completed' : 'processing', images: ready ? [{ url: img }] : [] } });
     if (who === 'toapis') return json(res, 200, ready ? { status: 'completed', result: { type: 'image', data: [{ url: img }] } } : { status: 'in_progress' });
     if (who === 'bfl') return json(res, 200, ready ? { status: 'Ready', result: { sample: img } } : { status: 'Pending', result: null });
+    if (who === 'higgsfield') return json(res, 200, ready ? { status: 'completed', images: [{ url: img }] } : { status: 'in_progress' });
     if (who === 'openrouter') return json(res, 200, ready ? { id, status: 'completed', urls: [img] } : { id, status: 'in_progress' });
     return json(res, 200, { status: ready ? 'succeeded' : 'processing', output: ready ? img : null });
   }

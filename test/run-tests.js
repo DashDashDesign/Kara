@@ -1051,7 +1051,7 @@ async function main() {
   });
 
   // WaveSpeed, Replicate, BFL, ImagineArt, ToAPIs, AceDataCloud (lib/providers.js)
-  const MORE = ['wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata', 'openrouter'];
+  const MORE = ['wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata', 'openrouter', 'higgsfield'];
   const SPECS = require('../lib/providers').SPECS;
   const moreRound = async (label, key, body) => {
     console.log(`  -- more providers: ${label}`);
@@ -1242,6 +1242,15 @@ async function main() {
         names.forEach((n, i) => { if (before[i] === undefined) delete process.env[n]; else process.env[n] = before[i]; });
         fs.rmSync(file, { force: true });
       }
+    });
+    await check('higgsfield: Soul gets its own address and a seed it accepts, a Qwen edit uploads the image', async () => {
+      let s = await make('higgsfield', { selection: {}, model: 'soul-2', seed: 3000000 });
+      assert.equal(s.route, '/higgsfield-ai/soul/v2/standard');
+      assert.ok(s.body.seed >= 1 && s.body.seed <= 1000000, String(s.body.seed));
+      assert.ok(s.idem);
+      s = await make('higgsfield', { selection: { layout: 'sheet' }, model: 'qwen-3', refs: [png], refMode: 'sheet' });
+      assert.equal(s.route, '/alibaba/qwen-image-3/edit');
+      assert.equal(s.body.image_urls.length, 1);
     });
     await check('openrouter: a job is asked for, images go as data URLs, no balance is read', async () => {
       const s = await make('openrouter', { selection: { layout: 'sheet' }, model: 'nano-banana-pro', refs: [png], refMode: 'sheet', render: { ratio: 'auto', resolution: '2k' } });
