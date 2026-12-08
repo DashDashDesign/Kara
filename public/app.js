@@ -5310,6 +5310,7 @@ function addFaceDownload(root) {
       }
       return b;
     }));
+    side.lastElementChild.classList.add('side-provs');
     const scroller = document.createElement('div');
     scroller.className = 'model-scroll';
     scroller.addEventListener('scroll', closeProvPick, { passive: true });
