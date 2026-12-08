@@ -6830,7 +6830,8 @@ function addFaceDownload(root) {
       chips.append(b);
     }
     card.append(chips);
-    card.title = [t('totalPick'), t('totalCounted').replace('{list}', counted.map(shortName).join(', ')), estimated ? t('totalEstimated').replace('{list}', converted.join(', ')) : t('totalExact'), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
+    // On the label and the amount only: on the whole card, this long text popped up between two logos.
+    label.title = value.title = [t('totalPick'), t('totalCounted').replace('{list}', counted.map(shortName).join(', ')), estimated ? t('totalEstimated').replace('{list}', converted.join(', ')) : t('totalExact'), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
     if (missing.length) {
       const note = document.createElement('small');
       note.textContent = t('totalMissing').replace('{list}', missing.join(', '));

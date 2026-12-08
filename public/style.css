@@ -1420,6 +1420,9 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .prov-total-chips button{display:grid;place-items:center;padding:3px;border:2px solid transparent;border-radius:11px;background:none;cursor:pointer;opacity:.35;filter:grayscale(1);transition:opacity .15s,filter .15s,border-color .15s}
 .prov-total-chips button[aria-pressed="true"]{opacity:1;filter:none;border-color:rgba(62,207,96,.7)}
 .prov-total-chips button:hover{opacity:1}
+/* The hover areas meet halfway across the 6px gap, so the name goes from one logo to the next without blinking. */
+.prov-total-chips button{position:relative}
+.prov-total-chips button::after{content:"";position:absolute;inset:-5px}
 .prov-total-chips .logo{margin:0}
 
 .key-buttons{display:flex;flex-wrap:wrap;gap:10px}
