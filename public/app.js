@@ -122,6 +122,9 @@
       provAll: 'All',
       provWindow: 'Providers',
       provGroupReady: 'Ready',
+      totalLabel: 'Total balance',
+      totalSome: 'Across {n} providers, credits turned into dollars at their known rate.',
+      totalMissing: 'Not counted (balance unknown): {list}.',
       provGroupAdd: 'To add',
       provFind: 'Search a provider...',
       provCount: '{n} models',
@@ -394,6 +397,8 @@
       keyBadPass: 'Wrong password, or the file was changed.',
       keyBadFile: 'This is not a Kara key file.',
       keyNoFile: 'Choose the file first.',
+      keyPickFile: 'Choose a file',
+      keyNoFileYet: 'No file chosen',
       keyWorking: 'One moment...',
       keyShareNote: 'Giving your keys to a colleague means they spend on your account. Send the file and the password by two different means (email for one, a text message for the other). To cut them off, create a new key at the provider.',
       model: 'Model',
@@ -535,6 +540,9 @@
       provAll: 'Tous',
       provWindow: 'Fournisseurs',
       provGroupReady: 'Prêts',
+      totalLabel: 'Solde total',
+      totalSome: 'Sur {n} fournisseurs, les crédits convertis en dollars à leur taux connu.',
+      totalMissing: 'Non compté (solde inconnu) : {list}.',
       provGroupAdd: 'À ajouter',
       provFind: 'Chercher un fournisseur...',
       provCount: '{n} modèles',
@@ -807,6 +815,8 @@
       keyBadPass: 'Mauvais mot de passe, ou le fichier a été modifié.',
       keyBadFile: "Ce n'est pas un fichier de clés Kara.",
       keyNoFile: "Choisissez d'abord le fichier.",
+      keyPickFile: 'Choisir un fichier',
+      keyNoFileYet: 'Aucun fichier choisi',
       keyWorking: 'Un instant...',
       keyShareNote: "Donner vos clés à un collègue, c'est le laisser dépenser sur votre compte. Envoyez le fichier et le mot de passe par deux moyens différents (l'un par mail, l'autre par SMS). Pour lui couper l'accès, créez une nouvelle clé chez le fournisseur.",
       model: 'Modèle',
@@ -6323,6 +6333,10 @@ function addFaceDownload(root) {
     list.textContent = '';
     const q = $('provFind').value.trim().toLowerCase();
     const ids = SHOWN.filter((p) => providersHere().includes(p) && (!q || `${p} ${shortName(p)} ${STR[lang].providers[p].join(' ')}`.toLowerCase().includes(q)));
+    if (!q) {
+      const total = totalCard();
+      if (total) list.append(total);
+    }
     for (const [title, group] of [[t('provGroupReady'), ids.filter(isReady)], [t('provGroupAdd'), ids.filter((p) => !isReady(p))]]) {
       if (!group.length) continue;
       const h = document.createElement('p');
@@ -6370,6 +6384,53 @@ function addFaceDownload(root) {
       list.append(none);
     }
     list.scrollTop = at;
+  }
+
+  // What is left in all, in dollars: dollar balances as they are, credits at their known rate (CREDIT_USD, or the
+  // provider's own dollar figure). A provider whose balance cannot be read is named, not guessed.
+  function totalBalance() {
+    let usd = 0;
+    const counted = [];
+    const missing = [];
+    for (const p of SHOWN.filter((x) => x !== 'local' && providersHere().includes(x) && isReady(x))) {
+      const b = balances[p];
+      if (!b || !Number.isFinite(b.amount)) {
+        if (b) missing.push(shortName(p));
+        continue;
+      }
+      if (b.unit === 'credits') {
+        if (!CREDIT_USD[p]) {
+          missing.push(shortName(p));
+          continue;
+        }
+        usd += b.amount * CREDIT_USD[p];
+      } else if (!b.unit || b.unit === 'USD') usd += b.amount;
+      else {
+        missing.push(shortName(p));
+        continue;
+      }
+      counted.push(p);
+    }
+    return { usd, counted, missing };
+  }
+
+  function totalCard() {
+    const { usd, counted, missing } = totalBalance();
+    if (counted.length < 2) return null;
+    const card = document.createElement('div');
+    card.className = 'prov-total';
+    const label = document.createElement('span');
+    label.textContent = t('totalLabel');
+    const value = document.createElement('strong');
+    value.textContent = `≈ ${new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD' }).format(usd)}`;
+    card.append(label, value);
+    card.title = [t('totalSome').replace('{n}', counted.length), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
+    if (missing.length) {
+      const note = document.createElement('small');
+      note.textContent = t('totalMissing').replace('{list}', missing.join(', '));
+      card.append(note);
+    }
+    return card;
   }
 
   // The page of one provider: its name, what is left, and what can be done with it.
@@ -6671,8 +6732,24 @@ function addFaceDownload(root) {
     // Import: the file, its password, and online whether to remember the keys on this device.
     const im = el('section', 'keyfile-part');
     im.append(el('h3', '', t('keyImportHead')));
-    const [fr, picker] = field(t('keyImportFile'), 'file');
+    // The browser's own file button speaks the system's language and ignores the page's style: a button of ours opens it.
+    const fr = el('div', 'field-row');
+    const picker = document.createElement('input');
+    picker.type = 'file';
     picker.accept = '.json,application/json';
+    picker.hidden = true;
+    const pickRow = el('div', 'keyfile-pick');
+    const pick = el('button', 'ghost small', t('keyPickFile'));
+    pick.type = 'button';
+    const picked = el('span', 'keyfile-picked', t('keyNoFileYet'));
+    pick.addEventListener('click', () => picker.click());
+    picker.addEventListener('change', () => {
+      const f = picker.files && picker.files[0];
+      picked.textContent = f ? f.name : t('keyNoFileYet');
+      picked.classList.toggle('on', !!f);
+    });
+    pickRow.append(pick, picked, picker);
+    fr.append(el('span', '', t('keyImportFile')), pickRow);
     const [pr, pass] = field(t('keyImportPassword'), 'password');
     pass.autocomplete = 'current-password';
     im.append(fr, pr);
@@ -6720,6 +6797,8 @@ function addFaceDownload(root) {
         }
         pass.value = '';
         picker.value = '';
+        picked.textContent = t('keyNoFileYet');
+        picked.classList.remove('on');
         said.textContent = names.length ? t('keyImportOk').replace('{list}', names.map(providerName).join(', ')) : t('keyImportEmpty');
         if (names.length) {
           renderSettings();
