@@ -219,15 +219,17 @@ async function main() {
 
     await check('key file: a file locked by the website (Web Crypto) opens in the app, and the other way round', async () => {
       const keyfile = require('../lib/keyfile');
-      const { subtle } = globalThis.crypto;
+      // Node 18 has no global crypto: the same Web Crypto lives in node:crypto.
+      const web = require('node:crypto').webcrypto;
+      const { subtle } = web;
       const derive = async (password, salt, iterations) => {
         const base = await subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
         return subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
       };
       // The page's way (public/app.js lockKeys), with accents in the password.
       const password = 'mot de passe très long';
-      const salt = globalThis.crypto.getRandomValues(new Uint8Array(16));
-      const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
+      const salt = web.getRandomValues(new Uint8Array(16));
+      const iv = web.getRandomValues(new Uint8Array(12));
       const data = await subtle.encrypt({ name: 'AES-GCM', iv }, await derive(password, salt, 600000), new TextEncoder().encode(JSON.stringify({ keys: { fal: 'fal-1', bad: 'has space', replicate: 'r8_x' }, made: 'now' })));
       const b64 = (b) => Buffer.from(b).toString('base64');
       const webFile = { kara: 'keys', v: 1, kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: 600000, salt: b64(salt) }, cipher: { name: 'AES-GCM', iv: b64(iv) }, data: b64(data) };
