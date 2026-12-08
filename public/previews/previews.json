@@ -222,5 +222,21 @@
   "model/seedream-4": "previews/model-seedream-4.jpg",
   "model/recraft-4-1": "previews/model-recraft-4-1.jpg",
   "model/imagineart-2": "previews/model-imagineart-2.jpg",
-  "model/imagineart-1-5-pro": "previews/model-imagineart-1-5-pro.jpg"
+  "model/imagineart-1-5-pro": "previews/model-imagineart-1-5-pro.jpg",
+  "model/recraft-3": "previews/model-recraft-3.jpg",
+  "model/recraft-4": "previews/model-recraft-4.jpg",
+  "model/recraft-4-pro": "previews/model-recraft-4-pro.jpg",
+  "model/recraft-4-1-flash": "previews/model-recraft-4-1-flash.jpg",
+  "model/recraft-4-1-utility": "previews/model-recraft-4-1-utility.jpg",
+  "model/recraft-4-1-utility-pro": "previews/model-recraft-4-1-utility-pro.jpg",
+  "model/grok-imagine": "previews/model-grok-imagine.jpg",
+  "model/grok-imagine-quality": "previews/model-grok-imagine-quality.jpg",
+  "model/krea-2-large": "previews/model-krea-2-large.jpg",
+  "model/krea-2-medium": "previews/model-krea-2-medium.jpg",
+  "model/flux-1-dev": "previews/model-flux-1-dev.jpg",
+  "model/flux-1-1-pro-ultra": "previews/model-flux-1-1-pro-ultra.jpg",
+  "model/flux-kontext-pro": "previews/model-flux-kontext-pro.jpg",
+  "model/flux-kontext-max": "previews/model-flux-kontext-max.jpg",
+  "model/flux-2-klein-9b": "previews/model-flux-2-klein-9b.jpg",
+  "model/flux-2-klein-4b": "previews/model-flux-2-klein-4b.jpg"
 }
