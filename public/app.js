@@ -6924,7 +6924,7 @@ function addFaceDownload(root) {
     $('keyLink').textContent = `${t('getKey')}${provider === 'acedata' ? ` (${t('referral')})` : ''} ↗`;
     // Greg's referral links to open an account (the key page above stays direct).
     const comfy = 'https://www.comfy.org/?via=gregoire';
-    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ' };
+    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ', kie: 'https://kie.ai/?ref=8e17eca13aea7bb298d93472c28f288f' };
     let join = $('joinLink');
     if (!join) {
       join = document.createElement('a');
