@@ -435,7 +435,7 @@ textarea:focus,input[type=number]:focus{border-color:rgba(62,207,96,.55);outline
 .gallery-head .seg{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--bord);border-radius:999px;padding:3px}
 .gallery-head .seg button{background:none;border:0;border-radius:999px;padding:5px 12px;font:500 13px var(--corps);color:var(--txt-60)}
 .gallery-head .seg button[aria-pressed="true"]{background:rgba(62,207,96,.12);color:var(--accent)}
-.gallery-grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:16px 2px;align-content:start}
+.gallery-grid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:16px 2px;align-content:start;grid-auto-rows:max-content}
 .g-item{position:relative;border:1px solid var(--bord);border-radius:14px;overflow:hidden;background:#0c0c0e;transition:border-color var(--dur) var(--ease),opacity .2s}
 .g-item.current{border-color:rgba(62,207,96,.6)}
 .g-item.over{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
