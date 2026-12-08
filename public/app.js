@@ -132,8 +132,8 @@
       provFind: 'Search a provider...',
       provCount: '{n} models',
       provCount1: '1 model',
-      provUse: 'Run {m} here',
-      provUsed: 'Runs {m} now',
+      provUse: 'Make {m} (the chosen model) with {p}',
+      provUsed: '{m} (the chosen model) is made with {p}',
       provModels: 'See its models',
       provBack: 'All providers',
       provNone: 'No provider matches.',
@@ -553,8 +553,8 @@
       provFind: 'Chercher un fournisseur...',
       provCount: '{n} modèles',
       provCount1: '1 modèle',
-      provUse: 'Utiliser pour {m}',
-      provUsed: 'Utilisé pour {m}',
+      provUse: 'Faire {m} (le modèle choisi) avec {p}',
+      provUsed: '{m} (le modèle choisi) est fait avec {p}',
       provModels: 'Voir ses modèles',
       provBack: 'Tous les fournisseurs',
       provNone: 'Aucun fournisseur ne correspond.',
@@ -6503,7 +6503,6 @@ function addFaceDownload(root) {
     }
     head.append(logo(provider, shortName(provider).slice(0, 2), 'big'), words);
     $('providerDesc').textContent = STR[lang].providers[provider][1];
-    if (!isReady(provider)) return;
     const button = (text, act) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -6513,10 +6512,15 @@ function addFaceDownload(root) {
       actions.append(b);
       return b;
     };
+    // Its models can be looked at before any key is saved.
+    if (!isReady(provider)) {
+      button(t('provModels'), () => openModels(provider));
+      return;
+    }
     const cur = modelById(state.model);
     if (cur && cur.engines && cur.engines[provider]) {
       const now = provider === userProvider;
-      const use = button(t(now ? 'provUsed' : 'provUse').replace('{m}', cur.name), () => {
+      const use = button(t(now ? 'provUsed' : 'provUse').replace('{m}', cur.name).replace('{p}', shortName(provider)), () => {
         useProvider(provider);
         $('provDlg').close();
       });
