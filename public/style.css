@@ -1378,5 +1378,3 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .key-btn{text-decoration:none;justify-self:start;align-self:flex-start}
 .key-btn:hover{color:var(--txt);border-color:rgba(62,207,96,.55)}
 #hfLink{margin-top:8px}
-.manual-line{display:flex;gap:10px;align-items:center}
-.manual-line input{max-width:160px}

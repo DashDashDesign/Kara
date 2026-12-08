@@ -244,12 +244,6 @@
       hairLink: 'Choose the hair colour',
       topUp: 'Add credits',
       viewBalance: 'View my {p} balance',
-      manualLabel: 'My current {p} balance, in dollars (Kara then takes off the price of each image made here)',
-      manualSave: 'Save the balance',
-      manualSaved: 'Balance saved. It is an estimate: what you spend outside Kara is not seen, type it again from time to time.',
-      manualCleared: 'Estimated balance removed.',
-      manualNote: 'estimated',
-      totalManual: 'The balance of {list} is an estimate (typed in, then the price of each image taken off).',
       guide: 'Guide the image with this drawing',
       guideShort: 'Face drawing',
       layoutGuided: 'Portrait (locked)',
@@ -669,12 +663,6 @@
       hairLink: 'Choisir la couleur des cheveux',
       topUp: 'Recharger des crédits',
       viewBalance: 'Voir mon solde {p}',
-      manualLabel: 'Mon solde {p} actuel, en dollars (Kara retire ensuite le prix de chaque image faite ici)',
-      manualSave: 'Enregistrer le solde',
-      manualSaved: "Solde enregistré. C'est une estimation : ce que vous dépensez hors de Kara n'est pas vu, retapez-le de temps en temps.",
-      manualCleared: 'Solde estimé retiré.',
-      manualNote: 'estimé',
-      totalManual: "Le solde de {list} est estimé (saisi, puis le prix de chaque image retiré).",
       guide: "Guider l'image avec ce dessin",
       guideShort: 'Dessin du visage',
       layoutGuided: 'Portrait (verrouillé)',
@@ -3927,8 +3915,6 @@ function addFaceDownload(root) {
       }
       showProgress('');
       if (made) {
-        // A balance typed by hand goes down by the price of the images just made.
-        if (manualBalance(prov) !== null) spendManual(prov, priceValue(modelById(state.model), prov) * made);
         measureCost(creditsBefore, engineUsed, prov, made);
         loadBalances();
       }
@@ -6417,7 +6403,6 @@ function addFaceDownload(root) {
   function totalBalance() {
     let usd = 0;
     const converted = []; // providers whose credits were turned into dollars
-    const manual = []; // providers whose balance was typed by hand
     const skipped = totalSkipped();
     const counted = [];
     const left = [];
@@ -6440,21 +6425,18 @@ function addFaceDownload(root) {
         }
       } else if (!b.unit || b.unit === 'USD') {
         if (skipped.includes(p)) left.push(p);
-        else {
-          usd += b.amount;
-          if (b.manual) manual.push(shortName(p));
-        }
+        else usd += b.amount;
       } else {
         missing.push(shortName(p));
         continue;
       }
       if (!skipped.includes(p)) counted.push(p);
     }
-    return { usd, estimated: converted.length > 0 || manual.length > 0, converted, manual, counted, left, missing };
+    return { usd, estimated: converted.length > 0, converted, counted, left, missing };
   }
 
   function totalCard() {
-    const { usd, estimated, converted, manual, counted, left, missing } = totalBalance();
+    const { usd, estimated, converted, counted, left, missing } = totalBalance();
     if (counted.length + left.length < 2) return null;
     const card = document.createElement('div');
     card.className = 'prov-total';
@@ -6487,7 +6469,7 @@ function addFaceDownload(root) {
       chips.append(b);
     }
     card.append(chips);
-    card.title = [t('totalPick'), t('totalCounted').replace('{list}', counted.map(shortName).join(', ')), converted.length ? t('totalEstimated').replace('{list}', converted.join(', ')) : '', manual.length ? t('totalManual').replace('{list}', manual.join(', ')) : '', estimated ? '' : t('totalExact'), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
+    card.title = [t('totalPick'), t('totalCounted').replace('{list}', counted.map(shortName).join(', ')), estimated ? t('totalEstimated').replace('{list}', converted.join(', ')) : t('totalExact'), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
     if (missing.length) {
       const note = document.createElement('small');
       note.textContent = t('totalMissing').replace('{list}', missing.join(', '));
@@ -6502,7 +6484,6 @@ function addFaceDownload(root) {
     head.textContent = '';
     const actions = $('provActions');
     actions.textContent = '';
-    for (const old of document.querySelectorAll('.manual-balance')) old.remove();
     if (!STR[lang].providers[provider]) return;
     const words = document.createElement('span');
     words.className = 'prov-words';
@@ -6530,8 +6511,7 @@ function addFaceDownload(root) {
     // Its models can be looked at before any key is saved.
     button(t('provModels'), () => openModels(provider));
     if (!isReady(provider)) return;
-    // The provider's own page when its balance is not read (or only typed by hand, to check it there).
-    if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount) && !balances[provider].manual)) {
+    if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount))) {
       const a = document.createElement('a');
       a.className = 'ghost small key-btn';
       a.href = BALANCE_PAGES[provider];
@@ -6539,44 +6519,6 @@ function addFaceDownload(root) {
       a.rel = 'noopener';
       a.textContent = `${t('viewBalance').replace('{p}', shortName(provider))} ↗`;
       actions.append(a);
-    }
-    // No balance from the API: it can be typed by hand, then Kara counts down.
-    const b = balances[provider];
-    if (provider !== 'local' && b && (b.manual || (b.error && !Number.isFinite(b.amount)))) {
-      const row = document.createElement('label');
-      row.className = 'field-row manual-balance';
-      const words = document.createElement('span');
-      words.textContent = t('manualLabel').replace('{p}', shortName(provider));
-      const line = document.createElement('span');
-      line.className = 'manual-line';
-      const input = document.createElement('input');
-      input.type = 'number';
-      input.min = '0';
-      input.step = '0.01';
-      input.inputMode = 'decimal';
-      input.placeholder = b.manual ? String(Math.round(b.amount * 100) / 100) : '20';
-      const save = document.createElement('button');
-      save.type = 'button';
-      save.className = 'ghost small';
-      save.textContent = t('manualSave');
-      save.addEventListener('click', (e) => {
-        e.preventDefault();
-        const raw = input.value.trim().replace(',', '.');
-        if (raw === '') {
-          store(manualKey(provider), '');
-          $('settingsResult').textContent = t('manualCleared');
-        } else {
-          const n = Number(raw);
-          if (!Number.isFinite(n) || n < 0) return;
-          store(manualKey(provider), String(n));
-          $('settingsResult').textContent = t('manualSaved');
-        }
-        loadBalances();
-      });
-      line.append(input, save);
-      row.append(words, line);
-      $('provActions').after(row);
-      row.dataset.for = provider;
     }
   }
 
@@ -7001,7 +6943,6 @@ function addFaceDownload(root) {
         return full ? `${first} (${second})` : first;
       }
       const cash = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: b.unit || 'USD' }).format(b.amount);
-      if (b.manual) return full ? `≈ ${cash} (${t('manualNote')})` : `≈ ${cash}`;
       // A provider that gives both (ToAPIs, Comfy Router): the switch picks, and neither is an estimate.
       if (!Number.isFinite(b.credits)) return cash;
       const own = `${b.credits.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('credits')}`;
@@ -7030,19 +6971,6 @@ function addFaceDownload(root) {
   // Where to read the balance when the provider does not give it.
   const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing' };
 
-  // A balance typed by hand, for a provider whose API does not give it (Replicate): kept on this device,
-  // and the price of each image made there is taken off. Always shown with ≈.
-  const manualKey = (p) => `kara-manual-balance-${p}`;
-  function manualBalance(p) {
-    const n = Number(read(manualKey(p)));
-    return read(manualKey(p)) !== null && read(manualKey(p)) !== '' && Number.isFinite(n) ? n : null;
-  }
-  function spendManual(p, usd) {
-    const left = manualBalance(p);
-    if (left === null || !(usd > 0) || !Number.isFinite(usd)) return;
-    store(manualKey(p), String(Math.max(0, Math.round((left - usd) * 10000) / 10000)));
-  }
-
   async function loadBalances() {
     const info = state.cfg.settings || {};
     const ids = providersHere();
@@ -7055,8 +6983,6 @@ function addFaceDownload(root) {
         } catch (err) {
           balances[id] = { error: 'http' };
         }
-        const typed = manualBalance(id);
-        if (typed !== null && !Number.isFinite(balances[id].amount)) balances[id] = { amount: typed, unit: 'USD', manual: true };
       })
     );
     syncBalances();
