@@ -1444,3 +1444,6 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
   .maker-menu .side-pick{border:0;border-radius:9px;min-height:36px}
   .sheet-side > .side-mine{display:inline-flex;width:auto;margin:6px 0 2px;gap:10px}
 }
+/* The left column never scrolls sideways */
+.sheet-side,.side-block{grid-template-columns:minmax(0,1fr)}
+.maker-select{min-width:0}
