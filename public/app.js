@@ -8057,9 +8057,9 @@ function addFaceDownload(root) {
     await loadPreviews();
     state.selection = { ...state.cfg.options.defaults };
     const savedModel = modelById(read('kara-model'));
-    // First visit: Nano Banana 3 (the model window then opens in the middle of the list, not at its end), except on a ComfyUI-only install where no key can run it: there, the default model.
+    // First visit: Nano Banana 3 everywhere, even with no key yet (the model window then opens in the middle of the list, not at its end).
     const starter = modelById('nano-banana-3');
-    useModel(savedModel && readyProvidersOf(savedModel).length ? savedModel.id : (starter && (readyProvidersOf(starter).length || state.cfg.mode !== 'local') ? starter.id : state.cfg.models.default));
+    useModel(savedModel && readyProvidersOf(savedModel).length ? savedModel.id : (starter ? starter.id : state.cfg.models.default));
     try {
       const r = JSON.parse(read('kara-render') || 'null');
       if (r && typeof r === 'object') state.render = { ...state.render, ...r };
