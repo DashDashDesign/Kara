@@ -19,7 +19,7 @@
       seed: ', seed', refs: ', up to {n} reference image(s)', noRefs: ', text only',
       priceNote: 'Its price and its time are not known: they show once you have made images.',
       save: 'Add to my models', cancel: 'Close',
-      saved: 'Added. Find it in the list, with the "added by you" badge.',
+      saved: 'Added. It is under "Imported", on the left.',
       badge: 'Added by you', price: 'price unknown',
       test: 'Test', testing: 'Testing…', testTip: 'Makes one small image (it costs what one image costs)',
       testOk: 'It works: an image came back.',
@@ -62,7 +62,7 @@
       seed: ', graine', refs: ', jusqu’à {n} image(s) de référence', noRefs: ', texte seulement',
       priceNote: 'Son prix et sa durée ne sont pas connus : ils s’afficheront après vos premières images.',
       save: 'Ajouter à mes modèles', cancel: 'Fermer',
-      saved: 'Ajouté. Il est dans la liste, avec le badge « ajouté par vous ».',
+      saved: 'Ajouté. Il est dans « Importés », à gauche.',
       badge: 'Ajouté par vous', price: 'prix inconnu',
       test: 'Tester', testing: 'Test en cours…', testTip: 'Fait une petite image (elle coûte le prix d’une image)',
       testOk: 'Ça marche : une image est revenue.',
@@ -205,7 +205,7 @@
         const r = await post('/api/custom-models', { url, name: q('.c-name').value, creator: q('.c-maker').value });
         if (r.error) return msg(say(r.error, r.detail), 'bad');
         await refreshMine();
-        if (window.KaraApp) await window.KaraApp.reloadModels();
+        if (window.KaraApp) await window.KaraApp.reloadModels(true);
         msg(L.saved, 'good');
         q('.c-save').hidden = true;
         q('.c-read').hidden = true;

@@ -117,6 +117,7 @@
       modelsTitle: 'Models',
       filterType: 'Show only',
       filterMaker: 'Maker',
+      mine: 'Imported',
       makerAll: 'All makers',
       makerClear: 'Show all makers',
       weightsRefs: 'With reference images',
@@ -542,6 +543,7 @@
       modelsTitle: 'Modèles',
       filterType: 'Afficher seulement',
       filterMaker: 'Créateur',
+      mine: 'Importés',
       makerAll: 'Tous les créateurs',
       makerClear: 'Afficher tous les créateurs',
       weightsRefs: 'Avec images de référence',
@@ -1039,7 +1041,7 @@
   const LOGO_DOMAINS = {
     kie: 'kie.ai', fal: 'fal.ai', magnific: 'magnific.com', cloud: 'comfy.org', router: 'comfy.org', local: 'comfy.org',
     wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com', acedata: 'acedata.cloud',
-    KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
+    Meta: 'meta.com', KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
     ZI: 'tongyi.aliyun.com', QW: 'qwen.ai', FX: 'bfl.ai', NB: 'gemini.google.com', GPT: 'openai.com', SD: 'seed.bytedance.com', KR: 'krea.ai', ID: 'ideogram.ai', HD: 'hidream.ai',
   };
   function logo(id, text, cls = '') {
@@ -4408,7 +4410,21 @@ function addFaceDownload(root) {
 
   const models = () => state.cfg.models;
   // For public/custom-models.js (models you add yourself): reload the list after an add or a removal.
-  window.KaraApp = { async reloadModels() { state.cfg = await api('/api/config'); renderModels(); } };
+  // After adding or removing a model: only the model list is read again (the rest keeps its pictures),
+  // and the pictures of the models are put back. "show" opens the Imported list.
+  window.KaraApp = {
+    async reloadModels(show) {
+      state.cfg.models = (await api('/api/config')).models;
+      await loadPreviews();
+      if (show) {
+        modelMine = true;
+        modelProv = 'all';
+        modelMaker = 'all';
+        modelQuery = '';
+      }
+      renderModels();
+    },
+  };
   const modelById = (id) => models().models.find((m) => m.id === id);
   const engineFor = (m) => (m && m.engines ? m.engines[m.id === state.model ? userProvider : pickProvider(m)] : null);
 
@@ -4484,6 +4500,17 @@ function addFaceDownload(root) {
     KR: 'Krea', RC: 'Recraft', MG: 'Magnific', MO: 'MOSS (OpenMOSS)', HD: 'HiDream', MJ: 'Midjourney', KL: 'Kling', MM: 'MiniMax', GK: 'xAI', MS: 'Microsoft',
   };
   const makerName = (f) => MAKERS[f] || f;
+  // The maker of an added model is a name typed by hand: matched to a known maker when it is one, else listed as it is.
+  function makerKey(m) {
+    if (m.family) return m.family;
+    const name = (m.creator || '').trim();
+    if (!name || /^fal(-ai)?$/i.test(name)) return ''; // "fal-ai" is the host, not the maker
+    const known = Object.keys(MAKERS).find((f) => MAKERS[f].toLowerCase().split(' (')[0] === name.toLowerCase());
+    return known || name.charAt(0).toUpperCase() + name.slice(1);
+  }
+  let makerOpen = false;
+  // "Imported": only the models added by hand.
+  let modelMine = false;
 
   // Two boxes to tick, together or not: open weights, models that take reference images.
   const MODEL_FILTERS = ['open', 'refs'];
@@ -4500,6 +4527,15 @@ function addFaceDownload(root) {
     box.className = 'logo small logo-all';
     box.setAttribute('aria-hidden', 'true');
     box.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>';
+    return box;
+  }
+
+  // The mark of "Imported": an arrow coming into a tray.
+  function mineMark() {
+    const box = document.createElement('span');
+    box.className = 'logo small logo-all';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v7M5 6.5 8 9.5l3-3M3 11v2.5h10V11"/></svg>';
     return box;
   }
 
@@ -4938,6 +4974,7 @@ function addFaceDownload(root) {
       thumb.style.backgroundImage = `url("${m.img}")`;
     } else {
       const initial = document.createElement('span');
+      thumb.classList.add('no-pic');
       initial.className = 'initial';
       initial.textContent = m.name.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 3);
       thumb.appendChild(initial);
@@ -5190,40 +5227,78 @@ function addFaceDownload(root) {
       box.append(h, ...buttons);
       side.append(box);
     };
-    const inMaker = (m) => modelMaker === 'all' || m.family === modelMaker;
+    const inMaker = (m) => modelMaker === 'all' || makerKey(m) === modelMaker;
     const inProv = (m) => (modelProv === 'all' || !!m.engines[modelProv]) && inMaker(m);
     // A maker with nothing left (a family that vanished): back to all.
-    if (modelMaker !== 'all' && !all.some((m) => m.family === modelMaker)) modelMaker = 'all';
-    block(t('filterType'), MODEL_FILTERS.map((id) => sideCheck(t(id === 'open' ? 'weightsOpen' : 'weightsRefs'), id, all.filter((m) => inProv(m) && passes(m, id)).length)));
-    {
-      const pick = document.createElement('select');
-      pick.className = 'maker-select';
-      pick.id = 'modelMaker';
-      pick.setAttribute('aria-label', t('filterMaker'));
-      const inProvOnly = (m) => modelProv === 'all' || !!m.engines[modelProv];
-      const count = (f) => all.filter((m) => (f === 'all' || m.family === f) && inProvOnly(m) && passesAll(m)).length;
-      const makers = [...new Set(all.map((m) => m.family).filter(Boolean))].sort((a, b) => makerName(a).localeCompare(makerName(b), undefined, { sensitivity: 'base' }));
-      for (const f of ['all', ...makers]) {
-        const o = document.createElement('option');
-        o.value = f;
-        o.textContent = f === 'all' ? `${t('makerAll')} (${count('all')})` : `${makerName(f)} (${count(f)})`;
-        if (f !== 'all' && !count(f)) o.disabled = f !== modelMaker;
-        pick.appendChild(o);
-      }
-      pick.value = modelMaker;
-      pick.classList.toggle('on', modelMaker !== 'all');
-      pick.addEventListener('change', () => {
-        modelMaker = pick.value;
+    if (modelMaker !== 'all' && !all.some((m) => makerKey(m) === modelMaker)) modelMaker = 'all';
+    const imported = all.filter((m) => m.custom);
+    if (!imported.length) modelMine = false;
+    if (imported.length) {
+      const b = sideButton(t('mine'), modelMine, imported.length, () => {
+        modelMine = true;
+        modelProv = 'all';
+        modelMaker = 'all';
         renderModels();
         $('modelList').querySelector('.model-scroll').scrollTop = 0;
+      }, mineMark());
+      b.classList.add('side-mine');
+      side.append(b);
+    }
+    block(t('filterType'), MODEL_FILTERS.map((id) => sideCheck(t(id === 'open' ? 'weightsOpen' : 'weightsRefs'), id, all.filter((m) => inProv(m) && passes(m, id)).length)));
+    {
+      const inProvOnly = (m) => modelProv === 'all' || !!m.engines[modelProv];
+      const count = (f) => all.filter((m) => (f === 'all' || makerKey(m) === f) && inProvOnly(m) && passesAll(m)).length;
+      const makers = [...new Set(all.map(makerKey).filter(Boolean))].sort((a, b) => makerName(a).localeCompare(makerName(b), undefined, { sensitivity: 'base' }));
+      const mark = (f) => (f === 'all' ? allMark() : logo(f, makerName(f).slice(0, 1), 'small'));
+      const shut = () => {
+        makerOpen = false;
+        renderModels();
+        $('modelMaker').focus({ preventScroll: true });
+      };
+      // A menu of our own: the one of the browser cannot show logos.
+      const pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = `maker-select${modelMaker !== 'all' ? ' on' : ''}`;
+      pick.id = 'modelMaker';
+      pick.setAttribute('aria-label', t('filterMaker'));
+      pick.setAttribute('aria-expanded', makerOpen ? 'true' : 'false');
+      const words = document.createElement('span');
+      words.textContent = modelMaker === 'all' ? `${t('makerAll')} (${count('all')})` : `${makerName(modelMaker)} (${count(modelMaker)})`;
+      pick.append(mark(modelMaker), words);
+      pick.addEventListener('click', () => {
+        makerOpen = !makerOpen;
+        renderModels();
         $('modelMaker').focus({ preventScroll: true });
       });
-      block(t('filterMaker'), [pick]);
+      const items = [pick];
+      if (makerOpen) {
+        const menu = document.createElement('div');
+        menu.className = 'maker-menu';
+        for (const f of ['all', ...makers]) {
+          const row = sideButton(f === 'all' ? t('makerAll') : makerName(f), f === modelMaker, count(f), () => {
+            modelMaker = f;
+            modelMine = false;
+            shut();
+            $('modelList').querySelector('.model-scroll').scrollTop = 0;
+          }, mark(f));
+          row.disabled = f !== 'all' && f !== modelMaker && !count(f);
+          menu.appendChild(row);
+        }
+        menu.addEventListener('keydown', (e) => {
+          if (e.key !== 'Escape') return;
+          e.preventDefault();
+          e.stopPropagation();
+          shut();
+        });
+        items.push(menu);
+      }
+      block(t('filterMaker'), items);
     }
     block(t('provider'), ['all', ...provs].map((p) => {
       const ok = p === 'all' || hasKeyFor(p);
       const n = all.filter((m) => (p === 'all' || m.engines[p]) && inMaker(m) && passesAll(m)).length;
-      const b = sideButton(p === 'all' ? t('provAll') : shortName(p), p === modelProv, n, () => {
+      const b = sideButton(p === 'all' ? t('provAll') : shortName(p), !modelMine && p === modelProv, n, () => {
+        modelMine = false;
         // Without a key yet: its models show dimmed, under a message that leads to the providers window.
         modelProv = p;
         renderModels();
@@ -5278,7 +5353,8 @@ function addFaceDownload(root) {
     const order = (items) => items.map((m, i) => [m, i, byName ? 0 : late(m), sortKey(m)]).sort((a, b) => a[2] - b[2] || (byName ? nameKey(a[0]).localeCompare(nameKey(b[0]), undefined, { numeric: true, sensitivity: 'base' }) : a[3] === b[3] ? a[1] - b[1] : a[3] - b[3])).map(([m]) => m);
     const grid = document.createElement('div');
     grid.className = 'tiles models';
-    for (const m of order(all.filter((x) => inProv(x) && passesAll(x)))) grid.appendChild(modelTile(m, tileProvider(m)));
+    const shown = modelMine ? imported : all.filter((x) => inProv(x) && passesAll(x));
+    for (const m of order(shown)) grid.appendChild(modelTile(m, tileProvider(m)));
     scroller.appendChild(grid);
     const none = document.createElement('p');
     none.className = 'menu-note model-none';
