@@ -20,9 +20,10 @@
       priceNote: 'Its price and its time are not known: they show once you have made images.',
       save: 'Add to my models', cancel: 'Close',
       saved: 'Added. It is under "Imported", on the left.',
-      badge: 'Added by you', price: 'price unknown',
-      test: 'Test', testing: 'Testing…', testTip: 'Makes one small image (it costs what one image costs)',
-      testOk: 'It works: an image came back.',
+      badge: 'Imported', price: 'price unknown',
+      test: 'Test (makes one paid image)', testing: 'Testing…', more: 'Test, fal page, remove',
+      testOk: '{name}: it works, {s} s{cost}. The image is now its preview.', cost: ', {c}', noCost: ', price not given by fal',
+      page: 'Open its page at fal',
       remove: 'Remove', removeAsk: 'Remove this model from Kara? (Nothing is deleted at fal.)',
       err: {
         empty: 'Paste an address first.',
@@ -63,9 +64,10 @@
       priceNote: 'Son prix et sa durée ne sont pas connus : ils s’afficheront après vos premières images.',
       save: 'Ajouter à mes modèles', cancel: 'Fermer',
       saved: 'Ajouté. Il est dans « Importés », à gauche.',
-      badge: 'Ajouté par vous', price: 'prix inconnu',
-      test: 'Tester', testing: 'Test en cours…', testTip: 'Fait une petite image (elle coûte le prix d’une image)',
-      testOk: 'Ça marche : une image est revenue.',
+      badge: 'Importé', price: 'prix inconnu',
+      test: 'Tester (fait une image payante)', testing: 'Test en cours…', more: 'Tester, page fal, retirer',
+      testOk: '{name} : ça marche, {s} s{cost}. L’image devient son aperçu.', cost: ', {c}', noCost: ', prix non donné par fal',
+      page: 'Voir sa page chez fal',
       remove: 'Retirer', removeAsk: 'Retirer ce modèle de Kara ? (Rien n’est supprimé chez fal.)',
       err: {
         empty: 'Collez d’abord une adresse.',
@@ -96,14 +98,15 @@
   const post = (path, body) => fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body || {}) }).then((r) => r.json());
 
   let enabled = false;
-  const mine = new Set();
+  const mine = new Map(); // id -> { name, endpoint }
+  const testing = new Set();
   async function refreshMine() {
     try {
       const r = await fetch('/api/custom-models', { cache: 'no-store' });
       const d = r.ok ? await r.json() : null;
       enabled = !!(d && Array.isArray(d.models));
       mine.clear();
-      if (enabled) for (const m of d.models) mine.add(m.id);
+      if (enabled) for (const m of d.models) mine.set(m.id, m);
     } catch (err) {
       enabled = false;
     }
@@ -124,8 +127,13 @@
     dialog.custom-dlg .c-msg.good{color:var(--accent)}
     dialog.custom-dlg .c-found{font-size:14px;color:var(--txt-72)}
     .model-tile .corner.mine{color:var(--accent)}
-    #modelList{position:relative}
-    .custom-tools{position:absolute;right:14px;bottom:8px;display:flex;align-items:center;gap:6px;background:#141416}
+    .c-more{position:absolute;right:6px;top:6px;display:grid;place-items:center;width:28px;height:24px;border-radius:7px;background:rgba(0,0,0,.65);color:#fff;font:700 15px/1 var(--corps);cursor:pointer}
+    .c-more:hover,.c-more:focus-visible{background:var(--accent);color:#0a0a0a;outline:none}
+    .c-menu{position:fixed;z-index:20;display:flex;flex-direction:column;min-width:230px;padding:5px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:#1b1b1d;box-shadow:0 16px 40px rgba(0,0,0,.65)}
+    .c-menu button{border:0;border-radius:8px;background:none;color:var(--txt);padding:9px 12px;text-align:left;font:500 14px var(--corps);cursor:pointer}
+    .c-menu button:hover,.c-menu button:focus-visible{background:rgba(255,255,255,.09);outline:none}
+    .c-menu button:disabled{opacity:.5;cursor:default}
+    .c-busy{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.6);color:var(--accent);font:600 12px var(--corps);text-align:center}
   `;
   document.head.appendChild(style);
 
@@ -223,7 +231,7 @@
     q('.c-url').focus();
   }
 
-  // Tiles of your models: the badge, the price, and under the window's list a Test / Remove line.
+  // Tiles of your models: the badge, the price, the "..." button. Right click on a tile opens the same menu.
   function decorate() {
     if (!enabled) return;
     const list = document.getElementById('modelList');
@@ -249,59 +257,125 @@
       }
       const price = tile.querySelector('.m-price');
       if (price && !price.textContent.trim()) price.textContent = t().price;
+      const thumb = tile.querySelector('.thumb');
+      if (!thumb) continue;
+      if (corner) corner.style.maxWidth = 'calc(100% - 46px)';
+      const more = document.createElement('span');
+      more.className = 'c-more';
+      more.textContent = '⋯';
+      more.title = t().more;
+      more.tabIndex = 0;
+      more.setAttribute('role', 'button');
+      more.setAttribute('aria-label', t().more);
+      const show = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const r = more.getBoundingClientRect();
+        openMenu(id, r.left, r.bottom + 4);
+      };
+      more.addEventListener('click', show);
+      more.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') show(e);
+      });
+      thumb.appendChild(more);
+      if (testing.has(id)) busy(thumb);
     }
-    // The info line under the list names the model under the pointer: our buttons go there for the tile in focus.
   }
-  function toolsFor(id, host) {
+  function busy(thumb) {
+    if (thumb.querySelector('.c-busy')) return;
+    const b = document.createElement('span');
+    b.className = 'c-busy';
+    b.textContent = t().testing;
+    thumb.appendChild(b);
+  }
+  const tileOf = (id) => document.querySelector(`#modelList .model-tile[data-model="${id}"]`);
+  function note(text, good) {
+    const line = document.getElementById('modelInfo');
+    if (!line) return;
+    line.textContent = text;
+    line.style.color = good ? 'var(--accent)' : 'var(--accent-2)';
+    setTimeout(() => { line.style.color = ''; }, 8000);
+  }
+  async function runTest(id) {
+    if (testing.has(id)) return;
+    testing.add(id);
+    const tile = tileOf(id);
+    if (tile) busy(tile.querySelector('.thumb'));
+    let r = null;
+    try {
+      r = await post('/api/custom-models/test', { id });
+    } catch (err) {
+      r = { ok: false, error: 'offline' };
+    }
+    testing.delete(id);
+    if (window.KaraApp) await window.KaraApp.reloadModels();
     const L = t();
-    const bar = document.createElement('div');
-    bar.className = 'custom-tools';
-    const test = document.createElement('button');
-    test.type = 'button';
-    test.className = 'ghost small';
-    test.textContent = L.test;
-    test.title = L.testTip;
-    const out = document.createElement('span');
-    out.className = 'c-msg';
-    test.addEventListener('click', async () => {
-      test.disabled = true;
-      test.textContent = L.testing;
-      out.textContent = '';
-      try {
-        const r = await post('/api/custom-models/test', { id });
-        out.textContent = r.ok ? L.testOk : say(r.error, r.detail);
-        out.style.color = r.ok ? 'var(--accent)' : 'var(--accent-2)';
-      } catch (err) {
-        out.textContent = say('offline');
-      } finally {
-        test.disabled = false;
-        test.textContent = L.test;
-      }
-    });
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.className = 'ghost small';
-    del.textContent = L.remove;
-    del.addEventListener('click', async () => {
+    if (!r.ok) return note(say(r.error, r.detail), false);
+    if (!r.test) return; // an older server still running
+    const usd = r.test.usd;
+    const cost = usd == null ? L.noCost : L.cost.replace('{c}', `${usd.toFixed(usd < 0.1 ? 3 : 2)} $`);
+    note(L.testOk.replace('{name}', mine.get(id).name).replace('{s}', Math.round(r.test.seconds)).replace('{cost}', cost), true);
+  }
+
+  let menu = null;
+  function closeMenu() {
+    if (menu) menu.remove();
+    menu = null;
+  }
+  function openMenu(id, x, y) {
+    closeMenu();
+    const host = document.getElementById('modelDlg');
+    const m = mine.get(id);
+    if (!host || !m) return;
+    const L = t();
+    menu = document.createElement('div');
+    menu.className = 'c-menu';
+    menu.setAttribute('role', 'menu');
+    const item = (text, act) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('role', 'menuitem');
+      b.textContent = text;
+      b.addEventListener('click', () => {
+        closeMenu();
+        act();
+      });
+      menu.appendChild(b);
+      return b;
+    };
+    item(testing.has(id) ? L.testing : L.test, () => runTest(id)).disabled = testing.has(id);
+    item(L.page, () => window.open(`https://fal.ai/models/${m.endpoint}`, '_blank', 'noopener'));
+    item(L.remove, async () => {
       if (!window.confirm(L.removeAsk)) return;
       await post('/api/custom-models/remove', { id });
       await refreshMine();
       if (window.KaraApp) await window.KaraApp.reloadModels();
     });
-    bar.append(test, del, out);
-    host.appendChild(bar);
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopPropagation();
+      closeMenu();
+    });
+    host.appendChild(menu);
+    // Kept inside the screen. (If the window is the frame of reference of "fixed", its corner is taken off.)
+    menu.style.left = '0px';
+    menu.style.top = '0px';
+    const zero = menu.getBoundingClientRect();
+    menu.style.left = `${Math.max(8, Math.min(x, window.innerWidth - zero.width - 8)) - zero.left}px`;
+    menu.style.top = `${Math.max(8, Math.min(y, window.innerHeight - zero.height - 8)) - zero.top}px`;
+    menu.querySelector('button').focus({ preventScroll: true });
   }
-  // Test and Remove: shown under the list for the tile that has the pointer or the focus.
-  document.addEventListener('mouseover', (e) => {
-    const tile = e.target.closest && e.target.closest('.model-tile');
-    const host = document.getElementById('modelList');
-    if (!tile || !host || !tile.dataset.custom) return;
-    const bar = host.querySelector('.custom-tools');
-    if (bar && bar.dataset.id === tile.dataset.model) return;
-    if (bar) bar.remove();
-    toolsFor(tile.dataset.model, host);
-    host.querySelector('.custom-tools').dataset.id = tile.dataset.model;
+  document.addEventListener('contextmenu', (e) => {
+    const tile = e.target.closest && e.target.closest('#modelList .model-tile');
+    if (!tile || !tile.dataset.custom) return;
+    e.preventDefault();
+    openMenu(tile.dataset.model, e.clientX, e.clientY);
   });
+  document.addEventListener('pointerdown', (e) => {
+    if (menu && !menu.contains(e.target)) closeMenu();
+  }, true);
+  document.addEventListener('wheel', closeMenu, { passive: true });
 
   refreshMine().then(() => {
     const list = document.getElementById('modelList');

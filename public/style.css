@@ -1458,11 +1458,12 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
   .sheet-side .side-block:has(.maker-menu){position:relative}
   .sheet-side .maker-menu{position:absolute;z-index:6;left:0;right:0;top:100%;max-height:min(340px,38vh);box-shadow:0 14px 34px rgba(0,0,0,.6)}
 }
-/* A short window: the providers go two by two */
-@media (min-width:1201px) and (max-height:820px){
-  .sheet-side .side-provs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sheet-side .side-provs .side-title{grid-column:1/-1}
-  .sheet-side .side-provs .side-pick{padding-left:4px;padding-right:2px;font-size:12px}
-  .sheet-side .side-provs .side-pick-name{gap:5px}
-  .sheet-side .side-provs small{display:none}
+/* The top of the left column never moves: if the window is short, only the providers under "All" scroll */
+@media (min-width:1201px){
+  .sheet-side{display:flex;flex-direction:column}
+  .sheet-side > *{flex:none}
+  .sheet-side > .side-provs{flex:1 1 0;min-height:96px;overflow-y:auto;overscroll-behavior:contain;align-content:start}
+  .side-provs > .side-title,.side-provs > .side-title + .side-pick{position:sticky;top:0;z-index:2;background-color:#141416}
+  .side-provs > .side-title + .side-pick{top:19px}
+  .side-provs > .side-title + .side-pick[aria-pressed="true"]{background-color:#19261d}
 }

@@ -217,7 +217,8 @@ async function handleApi(req, res, url) {
     const body = await readBody(req);
     return send(res, 200, { ok: custom.remove(String(body.id || '')) });
   }
-  // One small image to see whether the model works with your key. It costs what one image costs.
+  // One image to see whether the model works with your key: it becomes its preview, with the time and the price.
+  // It costs what one image costs.
   if (route === '/api/custom-models/test' && req.method === 'POST') {
     const body = await readBody(req);
     const m = custom.load().find((x) => x.id === body.id);
@@ -226,17 +227,35 @@ async function handleApi(req, res, url) {
     if (!key) return send(res, 200, { ok: false, error: 'nokey' });
     const client = require('./lib/fal').client({ key, queue: process.env.FAL_QUEUE_URL, api: process.env.FAL_API_URL });
     try {
-      const id = await client.queue({ prompt: 'a red apple on a wooden table, photo', seed: randomSeed(), width: 1024, height: 1024, model: m.id, resolution: m.resolutions[0].id, refs: [] });
-      for (let i = 0; i < 60; i++) {
-        await new Promise((r) => setTimeout(r, 2000));
+      const started = Date.now();
+      const id = await client.queue({ prompt: 'studio portrait photo of a woman with wavy brown hair, white shirt, neutral grey background, head and shoulders', seed: randomSeed(), width: 1024, height: 1024, model: m.id, resolution: m.resolutions[0].id, refs: [] });
+      for (let i = 0; i < 120; i++) {
+        await new Promise((r) => setTimeout(r, 1000));
         const j = await client.job(id);
-        if (j.status === 'done') return send(res, 200, j.urls.length ? { ok: true } : { ok: false, error: 'noimage' });
         if (j.status === 'error') return send(res, 200, { ok: false, error: 'failed', detail: j.error });
+        if (j.status !== 'done') continue;
+        if (!j.urls.length) return send(res, 200, { ok: false, error: 'noimage' });
+        const seconds = (Date.now() - started) / 1000;
+        const out = await fetch(j.urls[0], { signal: AbortSignal.timeout(60000) });
+        const image = Buffer.from(await out.arrayBuffer());
+        if (!out.ok || !image.length || image.length > 30e6) return send(res, 200, { ok: false, error: 'noimage' });
+        const type = out.headers.get('content-type') || '';
+        const ext = type.includes('jpeg') ? 'jpg' : type.includes('webp') ? 'webp' : 'png';
+        const usd = custom.costOf(await client.price(m.endpoint), j.mp);
+        return send(res, 200, { ok: true, test: custom.setTest(m.id, { image, ext, seconds, usd }) });
       }
       return send(res, 200, { ok: false, error: 'slow' });
     } catch (err) {
       return send(res, 200, { ok: false, error: 'failed', detail: err.message });
     }
+  }
+  if (route === '/api/custom-models/preview' && req.method === 'GET') {
+    const wanted = new URL(req.url, 'http://localhost').searchParams.get('id');
+    const file = custom.previewFile(custom.load().find((x) => x.id === wanted));
+    const image = file && (await fsp.readFile(file).catch(() => null));
+    if (!image) return send(res, 404, { error: 'No preview.' });
+    res.writeHead(200, { 'content-type': file.endsWith('.jpg') ? 'image/jpeg' : file.endsWith('.webp') ? 'image/webp' : 'image/png', 'cache-control': 'no-cache' });
+    return res.end(image);
   }
 
   if (req.method === 'POST' && route === '/api/preview') {
