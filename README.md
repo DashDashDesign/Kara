@@ -14,7 +14,7 @@ It runs on **your own ComfyUI** for free, on **Comfy Router** with your Comfy ke
 - **A real face editor.** A live drawing of the face, front or profile, as an anatomy plate or a flat avatar. Drag the points (face width and length, jaw, forehead, brows, eye spacing, size and tilt, nose, mouth and lips, ears, chin): the sliders and the prompt follow, and the sentences sent to the model are shown under the drawing.
 - **10 sheet layouts, 8 looks.** Front, back and face; three-quarter portrait plus full body; turnaround; face from three angles; portrait or full body alone, front, three-quarter or profile. Photoreal, cinematic, illustration, stylized 3D, anime, comics, oil painting or watercolor.
 - **Your references.** Drop one or several pictures of a character to get its sheet, or use pictures only for the outfit, the accessories or the visual style. Kara counts every image it will send and greys out the ones a model cannot take.
-- **48 models, 10 providers, prices and times up front.** The model window shows every model at once, or those of one provider, with the price and the usual render time of each model, sorts by price or time, filters open weights or API only, and finds a model by name. On your own machine, a model's files install with one click (its size shown first, pausable), and delete just as easily. The menu at the top right shows the balance of each provider you have a key for.
+- **49 models, 11 providers, prices and times up front.** The model window shows every model at once, or those of one provider, with the price and the usual render time of each model, sorts by price or time, filters open weights or API only, and finds a model by name. On your own machine, a model's files install with one click (its size shown first, pausable), and delete just as easily. The menu at the top right shows the balance of each provider you have a key for.
 - **Made for iteration.** Named history with undo and redo, batches of up to 4 images, seed control, a gallery with favourites and batches, a full screen viewer with zoom and minimap, and a one-file export of the whole session (images included).
 - **Bilingual** (English and French), works on desktop, tablet and phone.
 
@@ -83,7 +83,7 @@ Open **Balance and keys** at the top right of the app. Each provider has its pag
 | **Black Forest Labs** | An API key | FLUX 3.1, 3, 3 Klein, 2 Pro and 2 Max |
 | **ImagineArt** | An API key | Z-Image Turbo, ImagineArt 2.0, ImagineArt 1.5 Pro, ImagineArt 1.5 (text only) |
 | **ToAPIs** | An API key | Nano Banana (Pro, 2.1, 2, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Qwen-Image 3 and 3 Pro, FLUX 2 Pro and Flex, Seedream 5.5, 5 Pro, 5 Lite, 4.5 and 4, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0 |
-| **AceDataCloud** | An API key | Nano Banana (Pro, 2.1, 2, 2 Lite, first version) |
+| **AceDataCloud** | An API key | Midjourney V8.2 (only here), Nano Banana (Pro, 2.1, 2, 2 Lite, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5, 5 Pro, 5 Flash, 5 Lite, 4.5 and 4, FLUX 2 Pro, Flex and Max (text only), Qwen-Image 3 and 3 Pro (text only) |
 
 When a model exists at several providers, Kara uses the first one you have a key for and remembers your choice per model. Every image keeps the name of the provider that made it.
 

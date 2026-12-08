@@ -348,7 +348,7 @@
         bfl: ['Black Forest Labs', 'The makers of FLUX, without a middleman. Paid per image. Needs a BFL API key.'],
         imagineart: ['ImagineArt', 'Paid per image, from the balance of your ImagineArt account. Text only: no reference images. Needs an ImagineArt API key.'],
         toapis: ['ToAPIs', 'Paid per image, many models (Nano Banana, GPT Image, Seedream...). An independent reseller. Needs a ToAPIs API key.'],
-        acedata: ['AceDataCloud', 'Paid per image, Nano Banana only. An independent reseller. Needs an AceDataCloud API key.'],
+        acedata: ['AceDataCloud', 'Paid per image, many models (Midjourney, Nano Banana, GPT Image, Seedream...). An independent reseller. Needs an AceDataCloud API key.'],
       },
       kieOn: 'KIE connected',
       kieOff: 'KIE not available',
@@ -736,7 +736,7 @@
         bfl: ['Black Forest Labs', "Les créateurs de FLUX, sans intermédiaire. Payant à l'image. Demande une clé API BFL."],
         imagineart: ['ImagineArt', "Payant à l'image, sur le solde de votre compte ImagineArt. Texte seulement : pas d'images de référence. Demande une clé API ImagineArt."],
         toapis: ['ToAPIs', "Payant à l'image, beaucoup de modèles (Nano Banana, GPT Image, Seedream...). Un revendeur indépendant. Demande une clé API ToAPIs."],
-        acedata: ['AceDataCloud', "Payant à l'image, Nano Banana seulement. Un revendeur indépendant. Demande une clé API AceDataCloud."],
+        acedata: ['AceDataCloud', "Payant à l'image, beaucoup de modèles (Midjourney, Nano Banana, GPT Image, Seedream...). Un revendeur indépendant. Demande une clé API AceDataCloud."],
       },
       kieOn: 'KIE connecté',
       kieOff: 'KIE indisponible',
@@ -965,7 +965,7 @@
   const LOGO_DOMAINS = {
     kie: 'kie.ai', fal: 'fal.ai', magnific: 'magnific.com', cloud: 'comfy.org', router: 'comfy.org', local: 'comfy.org',
     wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com', acedata: 'acedata.cloud',
-    KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
+    KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art', MJ: 'midjourney.com',
     ZI: 'tongyi.aliyun.com', QW: 'qwen.ai', FX: 'bfl.ai', NB: 'gemini.google.com', GPT: 'openai.com', SD: 'seed.bytedance.com', KR: 'krea.ai', ID: 'ideogram.ai', HD: 'hidream.ai',
   };
   function logo(id, text, cls = '') {

@@ -40,6 +40,7 @@ let routerIdem = null;
 const routerJobs = new Map();
 // Fake WaveSpeed, Replicate, BFL, ImagineArt, ToAPIs and AceDataCloud, under /more/<provider>
 let moreLast = null;
+const aceTasks = [];
 const moreJobs = new Map();
 let leakedKey = false;
 let interrupted = 0;
@@ -221,14 +222,19 @@ const server = http.createServer((req, res) => {
         if (route === '/uploads/images') return json(res, 200, { success: true, data: { url: `${self}/in.png` } });
         if (route === '/files') return json(res, 201, { id: 'f', urls: { get: `${self}/in.png` } });
         // AceDataCloud reads a task with a POST: unknown ids (the key check) get a 404, like a missing task.
-        if (who === 'acedata' && route === '/nano-banana/tasks') {
+        if (who === 'acedata' && /^\/[a-z-]+\/tasks$/.test(route)) {
           const asked = JSON.parse(text).id;
           if (!moreJobs.has(asked)) return json(res, 404, { error: { code: 'not_found', message: 'task not found' } });
           const ready = Date.now() - moreJobs.get(asked) > DELAY_MS;
-          return json(res, 200, ready ? { id: asked, response: { success: true, task_id: asked, data: [{ prompt: 'x', image_url: img }] } } : { id: asked });
+          aceTasks.push(route);
+          if (!ready) return json(res, 200, { id: asked });
+          // Midjourney gives its four images in sub_image_urls, GPT Image in data[].url, the others in data[].image_url.
+          if (route === '/midjourney/tasks') return json(res, 200, { id: asked, response: { success: true, task_id: asked, image_url: img, sub_image_urls: [img, img, img, img] } });
+          return json(res, 200, { id: asked, response: { success: true, task_id: asked, data: [route === '/openai/tasks' ? { url: img } : { prompt: 'x', image_url: img }] } });
         }
         const id = `more-req-${++counter}`;
-        moreLast = { who, route, body: JSON.parse(text), idem: req.headers['idempotency-key'] || null };
+        const form = /multipart\/form-data/.test(req.headers['content-type'] || '');
+        moreLast = { who, route, body: form ? { form: true, images: (text.match(/name="image"/g) || []).length, model: (text.match(/name="model"\r\n\r\n([^\r]+)/) || [])[1], async: /name="async"\r\n\r\ntrue/.test(text) } : JSON.parse(text), idem: req.headers['idempotency-key'] || null };
         moreJobs.set(id, Date.now());
         if (who === 'wavespeed' || who === 'imagineart') return json(res, 200, { code: 200, data: { id, status: 'pending' } });
         if (who === 'bfl') return json(res, 200, { id, polling_url: `${self}/more/bfl/poll/${id}` });
@@ -253,7 +259,7 @@ const server = http.createServer((req, res) => {
     if (who === 'bfl') return json(res, 200, ready ? { status: 'Ready', result: { sample: img } } : { status: 'Pending', result: null });
     return json(res, 200, { status: ready ? 'succeeded' : 'processing', output: ready ? img : null });
   }
-  if (req.method === 'GET' && url.pathname === '/__more') return json(res, 200, moreLast || {});
+  if (req.method === 'GET' && url.pathname === '/__more') return json(res, 200, { ...(moreLast || {}), aceTasks });
 
   // ---- Fake fal queue: key in Authorization: Key ..., links to status and result in the answer ----
   if (/^\/(fal-ai|krea|openai|ideogram|bytedance|blackforestlabs|google|kling|minimax|xai|microsoft)\//.test(url.pathname)) {
