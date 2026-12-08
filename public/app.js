@@ -420,7 +420,7 @@
       switchConfirm: 'Switch to {p} to use this model? The page reloads; your settings and images are kept.',
       needKeyFor: 'Paste your {p} key, then Save, to use this model.',
       balance: 'Balance',
-      balanceNone: 'balance not given by the API',
+      balanceNone: 'not given by the API',
       balanceNoRight: 'this key cannot read the balance',
       balanceNoKey: 'no key',
       balanceError: 'balance unavailable',
@@ -839,7 +839,7 @@
       switchConfirm: 'Passer sur {p} pour utiliser ce modèle ? La page se recharge, vos réglages et vos images sont gardés.',
       needKeyFor: 'Collez votre clé {p}, puis Enregistrer, pour utiliser ce modèle.',
       balance: 'Solde',
-      balanceNone: "solde non donné par l'API",
+      balanceNone: "non donné par l'API",
       balanceNoRight: "cette clé ne peut pas lire le solde",
       balanceNoKey: 'pas de clé',
       balanceError: 'solde indisponible',
@@ -6495,6 +6495,8 @@ function addFaceDownload(root) {
       const b = balances[provider];
       left.textContent = provider === 'local' ? t('free') : b ? `${t('balance')}${lang === 'fr' ? ' : ' : ': '}${formatBalance(b, true)}` : '';
       left.classList.toggle('on', !!(b && (b.free || Number.isFinite(b.amount))));
+      // No figure from the provider: said in blue, as information rather than a fault.
+      left.classList.toggle('info', !!(b && b.error));
       words.append(left);
     }
     head.append(logo(provider, shortName(provider).slice(0, 2), 'big'), words);
