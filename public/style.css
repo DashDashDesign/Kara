@@ -481,7 +481,7 @@ textarea:focus,input[type=number]:focus{border-color:rgba(62,207,96,.55);outline
 .model-tile .thumb{background-size:cover;background-position:center;background-repeat:no-repeat}
 .model-tile .initial{font-size:22px}
 .model-tile .corner{position:absolute;left:6px;top:6px;font:500 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--txt-72);background:rgba(0,0,0,.55);border-radius:6px;padding:2px 5px}
-.model-tile .refs-badge{position:absolute;right:6px;bottom:6px;display:inline-flex;align-items:center;gap:2px;font:500 10px var(--mono);color:var(--txt);background:rgba(0,0,0,.55);border-radius:6px;padding:1px 5px 1px 2px}
+.model-tile .refs-badge{position:absolute;right:6px;top:6px;display:inline-flex;align-items:center;gap:2px;font:500 10px var(--mono);color:var(--txt);background:rgba(0,0,0,.55);border-radius:6px;padding:1px 5px 1px 2px}
 .model-tile .refs-badge .ico{width:14px;height:14px;color:var(--accent)}
 .model-tile .refs-badge svg{width:13px;height:13px}
 .model-info{min-height:2.8em;margin:2px 2px 4px;color:var(--txt-60)}

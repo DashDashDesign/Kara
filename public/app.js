@@ -6924,7 +6924,10 @@ function addFaceDownload(root) {
     $('keyLink').textContent = `${t('getKey')}${provider === 'acedata' ? ` (${t('referral')})` : ''} ↗`;
     // Greg's referral links to open an account (the key page above stays direct).
     const comfy = 'https://www.comfy.org/?via=gregoire';
-    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ', kie: 'https://kie.ai/?ref=8e17eca13aea7bb298d93472c28f288f' };
+    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ', kie: 'https://kie.ai/?ref=8e17eca13aea7bb298d93472c28f288f', acedata: 'https://share.acedata.cloud/1uNnVPU0Yq' };
+    // The others have no referral link: a plain account page, so nobody is left without a way in.
+    const PLAIN_JOIN = { fal: 'https://fal.ai/login', wavespeed: 'https://wavespeed.ai', replicate: 'https://replicate.com/signin', bfl: 'https://dashboard.bfl.ai', imagineart: 'https://platform.imagine.art', openrouter: 'https://openrouter.ai' };
+    const joinHref = JOIN_PAGES[provider] || PLAIN_JOIN[provider];
     let join = $('joinLink');
     if (!join) {
       join = document.createElement('a');
@@ -6934,9 +6937,9 @@ function addFaceDownload(root) {
       join.rel = 'noopener';
       $('keyLink').before(join);
     }
-    join.hidden = $('keyRow').hidden || !JOIN_PAGES[provider];
-    join.href = JOIN_PAGES[provider] || '#';
-    join.textContent = `${t('join')} (${t('referral')}) ↗`;
+    join.hidden = $('keyRow').hidden || !joinHref;
+    join.href = joinHref || '#';
+    join.textContent = `${t('join')}${JOIN_PAGES[provider] ? ` (${t('referral')})` : ''} ↗`;
     // Clicks on referral links are counted (online only), to see which ones are used.
     const counted = () => trackUsage('clic-affilie', { provider });
     join.onclick = counted;
@@ -8046,9 +8049,9 @@ function addFaceDownload(root) {
     await loadPreviews();
     state.selection = { ...state.cfg.options.defaults };
     const savedModel = modelById(read('kara-model'));
-    // First visit: Nano Banana 3 when a provider with a key can run it (the model window then opens in the middle of the list, not at its end), else the default model.
+    // First visit: Nano Banana 3 (the model window then opens in the middle of the list, not at its end), except on a ComfyUI-only install where no key can run it: there, the default model.
     const starter = modelById('nano-banana-3');
-    useModel(savedModel && readyProvidersOf(savedModel).length ? savedModel.id : (starter && readyProvidersOf(starter).length ? starter.id : state.cfg.models.default));
+    useModel(savedModel && readyProvidersOf(savedModel).length ? savedModel.id : (starter && (readyProvidersOf(starter).length || state.cfg.mode !== 'local') ? starter.id : state.cfg.models.default));
     try {
       const r = JSON.parse(read('kara-render') || 'null');
       if (r && typeof r === 'object') state.render = { ...state.render, ...r };
