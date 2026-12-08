@@ -6449,7 +6449,10 @@ function addFaceDownload(root) {
     for (const p of SHOWN.filter((x) => counted.includes(x) || left.includes(x))) {
       const b = document.createElement('button');
       b.type = 'button';
-      b.textContent = shortName(p);
+      // The provider's logo, its name on hover (and for screen readers).
+      b.append(logo(p, shortName(p).slice(0, 2), 'big'));
+      b.title = shortName(p);
+      b.setAttribute('aria-label', shortName(p));
       b.setAttribute('aria-pressed', counted.includes(p) ? 'true' : 'false');
       b.addEventListener('click', (e) => {
         e.stopPropagation();
