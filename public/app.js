@@ -377,6 +377,7 @@
       keyNone: 'Paste your key here',
       keyOwn: 'Your {p} key',
       getKey: 'Create a key',
+      join: 'Create an account',
       referral: 'referral link',
       remember: 'Remember on this device',
       byokNote: 'Your key is sent with each generation over an encrypted connection, used for that call only, never stored on the server.',
@@ -806,6 +807,7 @@
       keyNone: 'Collez votre clé ici',
       keyOwn: 'Votre clé {p}',
       getKey: 'Créer une clé',
+      join: 'Créer un compte',
       referral: 'lien affilié',
       remember: 'Retenir sur cet appareil',
       byokNote: "Votre clé part avec chaque génération sur une connexion chiffrée, sert pour cet appel seulement et n'est jamais stockée sur le serveur.",
@@ -6920,6 +6922,21 @@ function addFaceDownload(root) {
     $('keyLink').href = KEY_PAGES[provider] || '#';
     // A referral link says so.
     $('keyLink').textContent = `${t('getKey')}${provider === 'acedata' ? ` (${t('referral')})` : ''} ↗`;
+    // Greg's referral links to open an account (the key page above stays direct).
+    const comfy = 'https://www.comfy.org/?via=gregoire';
+    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy };
+    let join = $('joinLink');
+    if (!join) {
+      join = document.createElement('a');
+      join.id = 'joinLink';
+      join.className = 'ghost small key-btn';
+      join.target = '_blank';
+      join.rel = 'noopener';
+      $('keyLink').before(join);
+    }
+    join.hidden = $('keyRow').hidden || !JOIN_PAGES[provider];
+    join.href = JOIN_PAGES[provider] || '#';
+    join.textContent = `${t('join')} (${t('referral')}) ↗`;
     let top = $('topUpLink');
     if (!top) {
       top = document.createElement('a');
@@ -6932,7 +6949,7 @@ function addFaceDownload(root) {
     top.hidden = !TOPUP_PAGES[provider] || !saved;
     top.href = TOPUP_PAGES[provider] || '#';
     top.textContent = `${t('topUp')} ↗`;
-    $('keyButtons').hidden = $('keyLink').hidden && top.hidden;
+    $('keyButtons').hidden = $('keyLink').hidden && join.hidden && top.hidden;
     $('rememberRow').hidden = !info.byok;
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
