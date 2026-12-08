@@ -7527,7 +7527,11 @@
               "fr": "1K",
               "mp": 1
             }
-          ]
+          ],
+          "price": {
+            "usd": 0.03
+          },
+          "secs": 54
         }
       },
       "family": "KR"
@@ -7669,7 +7673,11 @@
               "fr": "1 MP",
               "mp": 1
             }
-          ]
+          ],
+          "price": {
+            "usd": 0.022
+          },
+          "secs": 6
         }
       },
       "family": "RC"
@@ -8147,7 +8155,13 @@
               "mp": 4
             }
           ],
-          "maxRefs": 1
+          "maxRefs": 1,
+          "price": {
+            "usdByRes": {
+              "1k": 0.05
+            }
+          },
+          "secs": 17
         }
       },
       "family": "GK"
