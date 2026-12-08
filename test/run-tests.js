@@ -1051,7 +1051,7 @@ async function main() {
   });
 
   // WaveSpeed, Replicate, BFL, ImagineArt, ToAPIs, AceDataCloud (lib/providers.js)
-  const MORE = ['wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata'];
+  const MORE = ['wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata', 'openrouter'];
   const SPECS = require('../lib/providers').SPECS;
   const moreRound = async (label, key, body) => {
     console.log(`  -- more providers: ${label}`);
@@ -1228,6 +1228,14 @@ async function main() {
       const mystic = mag.request('mystic', ask).body;
       assert.equal(mystic.aspect_ratio, 'widescreen_16_9');
       assert.equal(mystic.reference_images, undefined);
+    });
+    await check('openrouter: a job is asked for, images go as data URLs, no balance is read', async () => {
+      const s = await make('openrouter', { selection: { layout: 'sheet' }, model: 'nano-banana-pro', refs: [png], refMode: 'sheet', render: { ratio: 'auto', resolution: '2k' } });
+      assert.equal(s.route, '/images/jobs');
+      assert.equal(s.body.model, 'google/gemini-3-pro-image');
+      assert.equal(s.body.resolution, '2K');
+      assert.deepEqual(s.body.input_references, [{ type: 'image_url', image_url: { url: png } }]);
+      assert.equal((await (await fetch(APP + '/api/balance?provider=openrouter')).json()).error, 'unsupported');
     });
     await check('models.json: every model a provider is said to offer is known by its client, with ratios the app has', async () => {
       const all = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'models.json'), 'utf8'));

@@ -240,6 +240,7 @@ const server = http.createServer((req, res) => {
         if (who === 'bfl') return json(res, 200, { id, polling_url: `${self}/more/bfl/poll/${id}` });
         if (who === 'toapis') return json(res, 200, { id, object: 'generation.task', status: 'queued' });
         if (who === 'acedata') return json(res, 200, { task_id: id });
+        if (who === 'openrouter') return json(res, 202, { id, status: 'pending', polling_url: `${self}/more/openrouter/images/jobs/${id}` });
         return json(res, 201, { id, status: 'starting' });
       });
       return;
@@ -250,6 +251,7 @@ const server = http.createServer((req, res) => {
     if (who === 'toapis' && route === '/user/balance') return json(res, 200, { credits_per_usd: 200, remain_balance: 5.05, remain_credits: 1010, unlimited_quota: false });
     if (who === 'toapis' && route === '/models') return json(res, 200, { data: [] });
     if (who === 'replicate' && route === '/account') return json(res, 200, { username: 'test' });
+    if (who === 'openrouter' && route === '/key') return json(res, 200, { data: { label: 'test', limit: null } });
     const id = (route.match(/more-req-\d+/) || [])[0];
     if (!moreJobs.has(id)) return json(res, 404, { detail: 'not found' });
     const ready = Date.now() - moreJobs.get(id) > DELAY_MS;
@@ -257,6 +259,7 @@ const server = http.createServer((req, res) => {
     if (who === 'imagineart') return json(res, 200, { data: { status: ready ? 'completed' : 'processing', images: ready ? [{ url: img }] : [] } });
     if (who === 'toapis') return json(res, 200, ready ? { status: 'completed', result: { type: 'image', data: [{ url: img }] } } : { status: 'in_progress' });
     if (who === 'bfl') return json(res, 200, ready ? { status: 'Ready', result: { sample: img } } : { status: 'Pending', result: null });
+    if (who === 'openrouter') return json(res, 200, ready ? { id, status: 'completed', urls: [img] } : { id, status: 'in_progress' });
     return json(res, 200, { status: ready ? 'succeeded' : 'processing', output: ready ? img : null });
   }
   if (req.method === 'GET' && url.pathname === '/__more') return json(res, 200, { ...(moreLast || {}), aceTasks });

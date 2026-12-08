@@ -360,6 +360,7 @@
         imagineart: ['ImagineArt', 'Paid per image, from the balance of your ImagineArt account. Text only: no reference images. Needs an ImagineArt API key.'],
         toapis: ['ToAPIs', 'Paid per image, many models (Nano Banana, GPT Image, Seedream...). An independent reseller. Needs a ToAPIs API key.'],
         acedata: ['AceDataCloud', 'Paid per image, many models (Midjourney, Nano Banana, GPT Image, Seedream...). An independent reseller. Needs an AceDataCloud API key.'],
+        openrouter: ['OpenRouter', 'Paid per image, many models (Nano Banana, GPT Image, Seedream, Recraft, FLUX...). Needs an OpenRouter API key.'],
       },
       kieOn: 'KIE connected',
       kieOff: 'KIE not available',
@@ -787,6 +788,7 @@
         imagineart: ['ImagineArt', "Payant à l'image, sur le solde de votre compte ImagineArt. Texte seulement : pas d'images de référence. Demande une clé API ImagineArt."],
         toapis: ['ToAPIs', "Payant à l'image, beaucoup de modèles (Nano Banana, GPT Image, Seedream...). Un revendeur indépendant. Demande une clé API ToAPIs."],
         acedata: ['AceDataCloud', "Payant à l'image, beaucoup de modèles (Midjourney, Nano Banana, GPT Image, Seedream...). Un revendeur indépendant. Demande une clé API AceDataCloud."],
+        openrouter: ['OpenRouter', "Payant à l'image, beaucoup de modèles (Nano Banana, GPT Image, Seedream, Recraft, FLUX...). Demande une clé API OpenRouter."],
       },
       kieOn: 'KIE connecté',
       kieOff: 'KIE indisponible',
@@ -993,7 +995,7 @@
 
   // Each call names the provider it is for (header x-user-provider): the one picked for the current model.
   // Online, the visitor's own key for it goes along (x-user-key). Never in a URL. Keys stay in this browser.
-  const BYOK = ['router', 'magnific', 'kie', 'fal', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata'];
+  const BYOK = ['router', 'magnific', 'kie', 'fal', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata', 'openrouter'];
   const keys = {};
   let userProvider = '';
   try {
@@ -1042,7 +1044,7 @@
   // (nothing is copied into this repository). Offline, or when only a generic icon comes back, initials show instead.
   const LOGO_DOMAINS = {
     kie: 'kie.ai', fal: 'fal.ai', magnific: 'magnific.com', cloud: 'comfy.org', router: 'comfy.org', local: 'comfy.org',
-    wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com', acedata: 'acedata.cloud',
+    wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com', acedata: 'acedata.cloud', openrouter: 'openrouter.ai',
     MT: 'meta.com', KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
     ZI: 'tongyi.aliyun.com', QW: 'qwen.ai', FX: 'bfl.ai', NB: 'gemini.google.com', GPT: 'openai.com', SD: 'seed.bytedance.com', KR: 'krea.ai', ID: 'ideogram.ai', HD: 'hidream.ai',
   };
@@ -4434,9 +4436,9 @@ function addFaceDownload(root) {
   /* ---------- Which provider runs which model ---------- */
 
   // KIE first: it is the cheapest almost every time. Then fal (prices known in advance), Comfy Router, Magnific, Comfy Cloud, this PC.
-  const ORDER = ['kie', 'fal', 'router', 'magnific', 'wavespeed', 'bfl', 'replicate', 'imagineart', 'toapis', 'acedata', 'cloud', 'local'];
+  const ORDER = ['kie', 'fal', 'router', 'magnific', 'wavespeed', 'bfl', 'replicate', 'imagineart', 'toapis', 'acedata', 'openrouter', 'cloud', 'local'];
   // How providers are listed on screen: the three Comfy ways first, then the other APIs.
-  const SHOWN = ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata'];
+  const SHOWN = ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata', 'openrouter'];
 
   // Comfy Cloud is not offered (30/10, Greg: same key as Comfy Router, only Z-Image Turbo, a subscription, never tested):
   // its code stays in the server, it just does not appear.
@@ -6908,6 +6910,7 @@ function addFaceDownload(root) {
       toapis: 'https://toapis.com/dashboard/tokens',
       // Greg's referral link: leads to platform.acedata.cloud.
       acedata: 'https://share.acedata.cloud/1uNnVPU0Yq',
+      openrouter: 'https://openrouter.ai/settings/keys',
     };
     $('keyLink').hidden = $('keyRow').hidden || !KEY_PAGES[provider];
     $('keyLink').href = KEY_PAGES[provider] || '#';
@@ -7327,10 +7330,11 @@ function addFaceDownload(root) {
     imagineart: 'https://platform.imagine.art',
     toapis: 'https://toapis.com/dashboard/billing',
     acedata: 'https://platform.acedata.cloud',
+    openrouter: 'https://openrouter.ai/settings/credits',
   };
 
   // Where to read the balance when the provider does not give it.
-  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing', acedata: 'https://platform.acedata.cloud/console/applications' };
+  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing', acedata: 'https://platform.acedata.cloud/console/applications', openrouter: 'https://openrouter.ai/settings/credits' };
 
   async function loadBalances() {
     const info = state.cfg.settings || {};
