@@ -20,8 +20,6 @@ It runs on **your own ComfyUI** for free, on **Comfy Router** with your Comfy ke
 
 ![The models window: 72 models with their price and render time, filtered by maker or provider](docs/kara-models.jpg)
 
-![The face editor in profile: drag the points, the sliders and the prompt follow](docs/kara-face-editor.jpg)
-
 ## Built on the Comfy Developer Platform
 
 Kara is a real app, not a workflow export: a small Node.js server and a plain HTML, CSS and JavaScript page, with **zero npm dependencies** and no build step. It uses two parts of Comfy:
