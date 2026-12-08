@@ -8384,6 +8384,14 @@ function addFaceDownload(root) {
     $('apiKey').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') saveSettings();
     });
+    // Typing in the model window goes straight to its search field, no click needed first.
+    document.addEventListener('keydown', (e) => {
+      if (!$('modelDlg').open || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+      const find = $('modelList').querySelector('.sheet-find');
+      const on = document.activeElement;
+      if (!find || on === find || (on && /^(INPUT|TEXTAREA|SELECT)$/.test(on.tagName))) return;
+      find.focus();
+    });
     for (const id of ['modelDlg', 'provDlg']) {
       // A click on the dimmed page closes the window (not the end of a text selection dragged out of it);
       // the page's own shortcuts sleep while it is open.
