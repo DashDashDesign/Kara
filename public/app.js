@@ -8385,13 +8385,14 @@ function addFaceDownload(root) {
       if (e.key === 'Enter') saveSettings();
     });
     // Typing in the model window goes straight to its search field, no click needed first.
+    // On the way down (capture): the window stops its keys from going up to the page. Space stays with the focused button.
     document.addEventListener('keydown', (e) => {
-      if (!$('modelDlg').open || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+      if (!$('modelDlg').open || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || e.key === ' ') return;
       const find = $('modelList').querySelector('.sheet-find');
       const on = document.activeElement;
-      if (!find || on === find || (on && /^(INPUT|TEXTAREA|SELECT)$/.test(on.tagName))) return;
+      if (!find || on === find || (on && (on.tagName === 'TEXTAREA' || on.tagName === 'SELECT' || (on.tagName === 'INPUT' && on.type !== 'checkbox' && on.type !== 'radio')))) return;
       find.focus();
-    });
+    }, true);
     for (const id of ['modelDlg', 'provDlg']) {
       // A click on the dimmed page closes the window (not the end of a text selection dragged out of it);
       // the page's own shortcuts sleep while it is open.
