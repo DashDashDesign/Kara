@@ -116,6 +116,9 @@
       budgetTip: 'Your image providers: what is left with each one, and your keys.',
       modelsTitle: 'Models',
       filterType: 'Show only',
+      filterMaker: 'Maker',
+      makerAll: 'All makers',
+      makerClear: 'Show all makers',
       weightsRefs: 'With reference images',
       onlyBadge: 'Only',
       onlyTip: 'In Kara, only {p} has this model',
@@ -312,7 +315,7 @@
       removeConfirm: 'Delete {name} from your ComfyUI? This frees up to {gb} GB and cannot be undone (you can download it again). Files that another installed model needs are kept.',
       removedMsg: '{name} deleted: {gb} GB freed. Files shared with another model kept: {kept}.',
       sortBy: 'Sort by',
-      sortDefault: 'Default',
+      sortDefault: 'A-Z',
       sortPrice: 'Price',
       sortTime: 'Time',
       pricePerImage: 'Price of one image with this provider',
@@ -328,7 +331,10 @@
       keyMissing: 'add a key',
       balanceShort: 'no balance',
       noKeyTip: '{p}: no key yet',
+      noKeyShort: 'no key',
       provChoose: 'Use {p}',
+      provPick: 'Choose the provider',
+      provMore: '{n} more providers have this model',
       noKeyTitle: 'Your {p} key is missing',
       noKeyText: 'To use these models, add your {p} key in the providers window.',
       noKeyModel: 'To use {m}, add your {p} key in the providers window.',
@@ -504,6 +510,9 @@
       budgetTip: "Vos fournisseurs d'images : ce qu'il reste chez chacun, et vos clés.",
       modelsTitle: 'Modèles',
       filterType: 'Afficher seulement',
+      filterMaker: 'Créateur',
+      makerAll: 'Tous les créateurs',
+      makerClear: 'Afficher tous les créateurs',
       weightsRefs: 'Avec images de référence',
       onlyBadge: 'Exclu',
       onlyTip: 'Dans Kara, ce modèle n’existe que chez {p}',
@@ -700,7 +709,7 @@
       removeConfirm: "Supprimer {name} de votre ComfyUI ? Cela libère jusqu'à {gb} Go et ne peut pas s'annuler (vous pourrez le retélécharger). Les fichiers dont un autre modèle installé a besoin sont gardés.",
       removedMsg: '{name} supprimé : {gb} Go libérés. Fichiers partagés avec un autre modèle et gardés : {kept}.',
       sortBy: 'Trier par',
-      sortDefault: 'Défaut',
+      sortDefault: 'A-Z',
       sortPrice: 'Prix',
       sortTime: 'Durée',
       pricePerImage: 'Prix d\'une image avec ce fournisseur',
@@ -716,7 +725,10 @@
       keyMissing: 'ajouter une clé',
       balanceShort: 'pas de solde',
       noKeyTip: '{p} : pas encore de clé',
+      noKeyShort: 'pas de clé',
       provChoose: 'Passer par {p}',
+      provPick: 'Choisir le fournisseur',
+      provMore: '{n} autres fournisseurs proposent ce modèle',
       noKeyTitle: 'Il manque votre clé {p}',
       noKeyText: 'Pour utiliser ces modèles, ajoutez votre clé {p} dans la fenêtre des fournisseurs.',
       noKeyModel: 'Pour utiliser {m}, ajoutez votre clé {p} dans la fenêtre des fournisseurs.',
@@ -4401,6 +4413,13 @@ function addFaceDownload(root) {
   // The models window: filters on the left (kind of model, provider), pictures on the right. With one provider chosen,
   // only its models show, at its price; with all of them, each model shows with the provider that would run it.
   let modelProv = 'all';
+  // The maker of the model (its "family" in models.json), a second filter next to the provider: a model of Google, Kling, Black Forest Labs...
+  let modelMaker = 'all';
+  const MAKERS = {
+    FX: 'Black Forest Labs', SD: 'ByteDance (Seedream)', NB: 'Google', GPT: 'OpenAI', QW: 'Qwen (Alibaba)', ZI: 'Z-Image (Alibaba)', ID: 'Ideogram', IA: 'ImagineArt',
+    KR: 'Krea', RC: 'Recraft', MG: 'Magnific', MO: 'MOSS (OpenMOSS)', HD: 'HiDream', MJ: 'Midjourney', KL: 'Kling', MM: 'MiniMax', GK: 'xAI', MS: 'Microsoft',
+  };
+  const makerName = (f) => MAKERS[f] || f;
 
   // Two boxes to tick, together or not: open weights, models that take reference images.
   const MODEL_FILTERS = ['open', 'refs'];
@@ -4410,6 +4429,15 @@ function addFaceDownload(root) {
   const passesAll = (m) => MODEL_FILTERS.every((id) => !filterOn(id) || passes(m, id));
   // The provider a model shows with when none is chosen: the one running it now, else the one that would.
   const tileProvider = (m) => (modelProv !== 'all' ? modelProv : m.id === state.model && userProvider ? userProvider : pickProvider(m));
+
+  // The mark of "All" in the providers column: four small squares, the size of a logo.
+  function allMark() {
+    const box = document.createElement('span');
+    box.className = 'logo small logo-all';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>';
+    return box;
+  }
 
   function sideButton(text, on, count, act, mark) {
     const b = document.createElement('button');
@@ -4659,7 +4687,129 @@ function addFaceDownload(root) {
     return row;
   }
 
-  // All providers together: the logos of those that have the model, top right of its picture. A click picks one for this model.
+  // Use provider p for model m (no key yet: the message that leads to the providers window).
+  function chooseProvider(m, p) {
+    if (!hasKeyFor(p)) {
+      showKeyNotice(p, m);
+      return;
+    }
+    store(`kara-prov-${m.id}`, p);
+    if (m.id === state.model) useProvider(p);
+    else renderModels();
+  }
+
+  // The providers of a model, those with a key first, then the cheapest first.
+  function providersByPrice(m) {
+    const ids = providersOf(m).map((p, i) => [p, i, hasKeyFor(p) ? 0 : 1, priceValue(m, p)]);
+    return ids.sort((a, b) => a[2] - b[2] || (a[3] === b[3] ? a[1] - b[1] : a[3] - b[3])).map(([p]) => p);
+  }
+
+  // The small list that opens from the provider's logo on a picture: every provider of this model, with its price.
+  function closeProvPick() {
+    const was = document.querySelector('.prov-pick');
+    if (was) was.remove();
+    document.removeEventListener('pointerdown', provPickOutside, true);
+  }
+  function provPickOutside(e) {
+    if (!e.target.closest('.prov-pick') && !e.target.closest('.m-via')) closeProvPick();
+  }
+  function openProvPick(anchor, m, provider) {
+    const open = document.querySelector('.prov-pick');
+    const same = open && open.dataset.model === m.id;
+    closeProvPick();
+    if (same) return;
+    const menu = document.createElement('div');
+    menu.className = 'prov-pick';
+    menu.dataset.model = m.id;
+    menu.setAttribute('role', 'menu');
+    const head = document.createElement('p');
+    head.className = 'prov-pick-title';
+    head.textContent = t('provPick');
+    menu.appendChild(head);
+    for (const p of providersByPrice(m)) {
+      const ok = hasKeyFor(p);
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.setAttribute('role', 'menuitemradio');
+      row.setAttribute('aria-checked', p === provider ? 'true' : 'false');
+      row.className = `prov-pick-row${ok ? '' : ' off'}`;
+      const tick = document.createElement('span');
+      tick.className = 'tick';
+      tick.textContent = p === provider ? '✓' : '';
+      const name = document.createElement('span');
+      name.className = 'name';
+      name.textContent = shortName(p);
+      const cost = document.createElement('em');
+      cost.textContent = ok ? (priceText(m, p) || '').replace(/^≈ /, '') : t('noKeyShort');
+      row.append(tick, logo(p, shortName(p).slice(0, 2)), name, cost);
+      row.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeProvPick();
+        chooseProvider(m, p);
+      });
+      menu.appendChild(row);
+    }
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        closeProvPick();
+        anchor.focus({ preventScroll: true });
+      }
+    });
+    $('modelList').appendChild(menu);
+    // Under the logo, kept inside the window.
+    const at = anchor.getBoundingClientRect();
+    const box = $('modelList').getBoundingClientRect();
+    const w = menu.offsetWidth;
+    const h = menu.offsetHeight;
+    let left = at.left;
+    if (left + w > box.right - 8) left = box.right - 8 - w;
+    let top = at.bottom + 6;
+    if (top + h > box.bottom - 8) top = at.top - 6 - h;
+    menu.style.left = `${Math.max(box.left + 8, left)}px`;
+    menu.style.top = `${Math.max(box.top + 8, top)}px`;
+    document.addEventListener('pointerdown', provPickOutside, true);
+    const first = menu.querySelector('[aria-checked="true"]') || menu.querySelector('.prov-pick-row');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  // On the picture, bottom left (all providers together): the logo of the provider used, its name under the pointer,
+  // and "+N" when others have the model too. A click opens the list of providers.
+  function providerChip(m, provider) {
+    const chip = document.createElement('span');
+    chip.className = 'm-via';
+    chip.tabIndex = 0;
+    chip.setAttribute('role', 'button');
+    chip.setAttribute('aria-haspopup', 'menu');
+    chip.setAttribute('aria-label', `${t('provPick')} (${shortName(provider)})`);
+    const name = document.createElement('span');
+    name.className = 'm-via-name';
+    name.textContent = shortName(provider);
+    chip.append(logo(provider, shortName(provider).slice(0, 2)), name);
+    const others = providersOf(m).length - 1;
+    if (others > 0) {
+      const more = document.createElement('span');
+      more.className = 'm-via-more';
+      more.textContent = `+${others}`;
+      more.setAttribute('aria-label', t('provMore').replace('{n}', others));
+      chip.appendChild(more);
+    }
+    const go = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openProvPick(chip, m, provider);
+    };
+    chip.addEventListener('click', go);
+    chip.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') go(e);
+    });
+    return chip;
+  }
+
+  // All providers together: the logos of those that have the model (shown on the second line of the list view).
+  // A click picks one for this model.
   function providerLogos(m, provider) {
     const row = document.createElement('em');
     row.className = 'm-provs';
@@ -4676,13 +4826,8 @@ function addFaceDownload(root) {
       const pick = (e) => {
         e.preventDefault();
         e.stopPropagation();
-        if (!ok) {
-          showKeyNotice(p, m);
-          return;
-        }
-        store(`kara-prov-${m.id}`, p);
-        if (m.id === state.model) useProvider(p);
-        else renderModels();
+        chooseProvider(m, p);
+        if (!ok) return;
         const again = $('modelList').querySelector(`.model-tile[data-model="${m.id}"] .m-prov[aria-pressed="true"]`);
         if (again) again.focus({ preventScroll: true });
       };
@@ -4724,13 +4869,13 @@ function addFaceDownload(root) {
       initial.textContent = m.name.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 3);
       thumb.appendChild(initial);
     }
-    // Small house badge of the model family, bottom left (not the makers' logos, which are trademarks).
+    // Small badge of the model family, just before its name (not the makers' logos, which are trademarks).
+    let fam = null;
     if (m.family) {
-      const fam = document.createElement('span');
+      fam = document.createElement('span');
       fam.className = 'family';
       fam.dataset.family = m.family;
       fam.appendChild(logo(m.family, m.family));
-      thumb.appendChild(fam);
     }
     if (modelProv === 'all') b.classList.add('with-provs');
     const corner = document.createElement('span');
@@ -4746,8 +4891,12 @@ function addFaceDownload(root) {
       if (takes !== 0) thumb.appendChild(refs);
     }
     const name = document.createElement('span');
-    name.textContent = m.name;
+    name.className = 'm-name';
+    if (fam) name.append(fam);
+    name.append(m.name);
     b.append(thumb, name);
+    // All providers together: the provider used, bottom left of the picture.
+    if (modelProv === 'all' && here && !house) thumb.appendChild(providerChip(m, provider));
     if (house) {
       b.dataset.only = house;
       const tag = document.createElement('em');
@@ -4769,8 +4918,7 @@ function addFaceDownload(root) {
       // All providers together: whose price it is.
       if (modelProv === 'all') {
         if (price.textContent === t('priceLater')) price.textContent = '';
-        const figure = price.textContent;
-        price.replaceChildren(logo(provider, shortName(provider).slice(0, 1), 'tiny'), figure || shortName(provider));
+        if (!price.textContent) price.textContent = shortName(provider);
       }
     } else {
       price.textContent = provider === 'local' ? t('notLocal') : t('notWith').replace('{p}', inSentence(provider));
@@ -4914,6 +5062,7 @@ function addFaceDownload(root) {
   }
 
   function renderModels() {
+    closeProvPick();
     const list = $('modelList');
     // Drawn again in place (a filter, a price): the list stays where it was scrolled.
     const was = list.querySelector('.model-scroll');
@@ -4968,17 +5117,45 @@ function addFaceDownload(root) {
       box.append(h, ...buttons);
       side.append(box);
     };
-    const inProv = (m) => modelProv === 'all' || !!m.engines[modelProv];
+    const inMaker = (m) => modelMaker === 'all' || m.family === modelMaker;
+    const inProv = (m) => (modelProv === 'all' || !!m.engines[modelProv]) && inMaker(m);
+    // A maker with nothing left (a family that vanished): back to all.
+    if (modelMaker !== 'all' && !all.some((m) => m.family === modelMaker)) modelMaker = 'all';
     block(t('filterType'), MODEL_FILTERS.map((id) => sideCheck(t(id === 'open' ? 'weightsOpen' : 'weightsRefs'), id, all.filter((m) => inProv(m) && passes(m, id)).length)));
+    {
+      const pick = document.createElement('select');
+      pick.className = 'maker-select';
+      pick.id = 'modelMaker';
+      pick.setAttribute('aria-label', t('filterMaker'));
+      const inProvOnly = (m) => modelProv === 'all' || !!m.engines[modelProv];
+      const count = (f) => all.filter((m) => (f === 'all' || m.family === f) && inProvOnly(m) && passesAll(m)).length;
+      const makers = [...new Set(all.map((m) => m.family).filter(Boolean))].sort((a, b) => makerName(a).localeCompare(makerName(b), undefined, { sensitivity: 'base' }));
+      for (const f of ['all', ...makers]) {
+        const o = document.createElement('option');
+        o.value = f;
+        o.textContent = f === 'all' ? `${t('makerAll')} (${count('all')})` : `${makerName(f)} (${count(f)})`;
+        if (f !== 'all' && !count(f)) o.disabled = f !== modelMaker;
+        pick.appendChild(o);
+      }
+      pick.value = modelMaker;
+      pick.classList.toggle('on', modelMaker !== 'all');
+      pick.addEventListener('change', () => {
+        modelMaker = pick.value;
+        renderModels();
+        $('modelList').querySelector('.model-scroll').scrollTop = 0;
+        $('modelMaker').focus({ preventScroll: true });
+      });
+      block(t('filterMaker'), [pick]);
+    }
     block(t('provider'), ['all', ...provs].map((p) => {
       const ok = p === 'all' || hasKeyFor(p);
-      const n = all.filter((m) => (p === 'all' || m.engines[p]) && passesAll(m)).length;
+      const n = all.filter((m) => (p === 'all' || m.engines[p]) && inMaker(m) && passesAll(m)).length;
       const b = sideButton(p === 'all' ? t('provAll') : shortName(p), p === modelProv, n, () => {
         // Without a key yet: its models show dimmed, under a message that leads to the providers window.
         modelProv = p;
         renderModels();
         $('modelList').querySelector('.model-scroll').scrollTop = 0;
-      }, p === 'all' ? null : logo(p, shortName(p).slice(0, 2), 'small'));
+      }, p === 'all' ? allMark() : logo(p, shortName(p).slice(0, 2), 'small'));
       if (!ok) {
         b.classList.add('nokey');
         b.title = t('noKeyTip').replace('{p}', shortName(p));
@@ -4987,13 +5164,33 @@ function addFaceDownload(root) {
     }));
     const scroller = document.createElement('div');
     scroller.className = 'model-scroll';
+    scroller.addEventListener('scroll', closeProvPick, { passive: true });
     const notice = document.createElement('div');
     notice.className = 'key-notice';
     notice.setAttribute('role', 'status');
     notice.hidden = true;
     const main = document.createElement('div');
     main.className = 'model-main';
-    main.append(notice, scroller);
+    main.append(notice);
+    if (modelMaker !== 'all') {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'maker-chip';
+      chip.setAttribute('aria-label', t('makerClear'));
+      chip.title = t('makerClear');
+      chip.append(`${t('filterMaker')} : ${makerName(modelMaker)}`);
+      const x = document.createElement('span');
+      x.setAttribute('aria-hidden', 'true');
+      x.textContent = '✕';
+      chip.appendChild(x);
+      chip.addEventListener('click', () => {
+        modelMaker = 'all';
+        renderModels();
+        $('modelMaker').focus({ preventScroll: true });
+      });
+      main.appendChild(chip);
+    }
+    main.append(scroller);
     cols.append(side, main);
     list.append(top, cols);
     if (modelProv !== 'all' && !hasKeyFor(modelProv)) showKeyNotice(modelProv);
@@ -5001,7 +5198,11 @@ function addFaceDownload(root) {
     const sortKey = modelSort() === 'price' ? (m) => priceValue(m, tileProvider(m)) : modelSort() === 'time' ? (m) => timeValue(m, tileProvider(m)) : () => 0;
     const late = (m) => (readyProvidersOf(m).length ? 0 : 1);
     // A stable sort: models with the same figure keep the usual order (two unknown figures: infinity minus infinity is not a number).
-    const order = (items) => items.map((m, i) => [m, i, late(m), sortKey(m)]).sort((a, b) => a[2] - b[2] || (a[3] === b[3] ? a[1] - b[1] : a[3] - b[3])).map(([m]) => m);
+    // Default order: alphabetical by name, so a family stays together (Ideogram 4, 4.5, 4.6...), numbers in numeric order.
+    // The models without a key are not pushed to the end any more: they are already dimmed. With a price or a time sort, the ones you can run still come first.
+    const byName = modelSort() === 'default';
+    const nameKey = (m) => m.name.replace(/([a-z])\.(\d)/gi, '$1 $2');
+    const order = (items) => items.map((m, i) => [m, i, byName ? 0 : late(m), sortKey(m)]).sort((a, b) => a[2] - b[2] || (byName ? nameKey(a[0]).localeCompare(nameKey(b[0]), undefined, { numeric: true, sensitivity: 'base' }) : a[3] === b[3] ? a[1] - b[1] : a[3] - b[3])).map(([m]) => m);
     const grid = document.createElement('div');
     grid.className = 'tiles models';
     for (const m of order(all.filter((x) => inProv(x) && passesAll(x)))) grid.appendChild(modelTile(m, tileProvider(m)));

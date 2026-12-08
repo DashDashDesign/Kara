@@ -1213,6 +1213,9 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .sheet-find::placeholder{color:var(--txt-72);opacity:1}
 .sheet-find:hover{border-color:rgba(255,255,255,.6)}
 .sheet-find:focus{outline:2px solid var(--accent);outline-offset:1px}
+/* The clear button of the search: a green round X, easy to see on the dark field (the browser's own one is small and blue). */
+.sheet-find::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0 -4px 0 8px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center/13px no-repeat;cursor:pointer;opacity:.85;transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.sheet-find::-webkit-search-cancel-button:hover{opacity:1;transform:scale(1.08)}
 .sheet-tools{display:flex;align-items:center;gap:8px;flex:none}
 .sheet-close{flex:none;width:40px;height:40px;padding:0;display:inline-grid;place-items:center}
 .sheet-cols{flex:1 1 auto;min-height:0;display:flex}
@@ -1265,8 +1268,53 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .m-prov:hover,.m-prov:focus-visible{outline:2px solid var(--txt)}
 .m-prov[aria-pressed="true"]:not(.off){outline:2px solid var(--accent)}
 .m-prov.off .logo{opacity:.4;filter:grayscale(1)}
+/* Pictures (all providers together): only the provider used, bottom left; its name under the pointer, "+N" for the others.
+   The row of every logo is kept for the second line of the list view. */
+#modelList:not([data-size="list"]) .m-provs{display:none}
+.m-via{position:absolute;left:6px;bottom:6px;z-index:1;display:inline-flex;align-items:center;gap:0;max-width:calc(100% - 12px);height:24px;padding:3px;border-radius:8px;background:rgba(0,0,0,.66);color:var(--txt);font:500 10px var(--mono);cursor:pointer;transition:background .15s var(--ease)}
+.m-via .logo{width:18px;height:18px}
+.m-via-name{max-width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:max-width .2s var(--ease),opacity .15s var(--ease),margin .2s var(--ease)}
+.m-via:hover .m-via-name,.m-via:focus-visible .m-via-name{max-width:120px;opacity:1;margin:0 2px 0 6px}
+.m-via-more{margin-left:5px;padding:0 4px;color:var(--accent);font-weight:600}
+.m-via:hover,.m-via:focus-visible{background:rgba(0,0,0,.85);outline:1.5px solid var(--accent)}
+#modelList[data-size="small"] .m-via{height:22px;padding:2px}
+#modelList[data-size="small"] .m-via .logo{width:16px;height:16px}
+/* The list of providers that opens from it */
+.prov-pick{position:fixed;z-index:50;display:grid;gap:2px;min-width:230px;max-width:300px;max-height:60vh;overflow-y:auto;padding:6px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:#1b1b1b;box-shadow:0 14px 32px rgba(0,0,0,.6)}
+.prov-pick-title{margin:0;padding:4px 8px 6px;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--txt-60)}
+.prov-pick-row{display:flex;align-items:center;gap:8px;width:100%;padding:7px 8px;border:0;border-radius:8px;background:none;color:var(--txt-72);font:400 13px var(--corps);text-align:left;cursor:pointer}
+.prov-pick-row .tick{width:12px;color:var(--accent);font-size:12px}
+.prov-pick-row .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prov-pick-row em{font:500 11px var(--mono);font-style:normal;color:var(--txt-60);white-space:nowrap}
+.prov-pick-row:hover,.prov-pick-row:focus-visible{background:rgba(255,255,255,.07);color:var(--txt);outline:none}
+.prov-pick-row[aria-checked="true"]{background:rgba(62,207,96,.12);color:var(--txt)}
+.prov-pick-row[aria-checked="true"] em{color:var(--accent)}
+.prov-pick-row.off{opacity:.5}
+.prov-pick-row.off .logo{filter:grayscale(1)}
+/* Maker filter: a menu in the left column, and the chosen maker shown above the pictures */
+.maker-select{width:100%;min-height:40px;padding:0 34px 0 12px;border:1px solid var(--bord);border-radius:10px;background:var(--bg-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-opacity='.7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center/16px no-repeat;color:var(--txt);font:500 14px var(--corps);appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.maker-select:hover{border-color:rgba(255,255,255,.3)}
+.maker-select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.maker-select.on{border-color:rgba(62,207,96,.55)}
+.maker-select option{background:#1b1b1b;color:var(--txt)}
+.maker-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:10px 14px 0;padding:5px 8px 5px 12px;border:1px solid rgba(62,207,96,.5);border-radius:999px;background:rgba(62,207,96,.1);color:var(--txt);font:500 13px var(--corps);cursor:pointer}
+.maker-chip span{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#000;font:800 10px var(--corps)}
+.maker-chip:hover{background:rgba(62,207,96,.2)}
+.maker-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* The family badge sits just before the model's name */
+.model-tile .m-name .family{position:static;flex:none;margin-right:6px;padding:1px;border-radius:5px;vertical-align:middle}
+/* List view: the family badge a bit bigger, framed, lined up on the left with the providers' logos below, with room before the name */
+#modelList[data-size="list"] .model-tile .m-name .family{position:relative;left:0;top:-1px;margin:0 12px 0 0;padding:2px;border-radius:7px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 0 0 3px rgba(255,255,255,.06)}
+#modelList[data-size="list"] .model-tile .m-name .family .logo{width:20px;height:20px;border-radius:5px;font-size:8px}
+#modelList[data-size="list"] .model-tile.with-provs .m-name{line-height:26px}
+.model-tile .m-name .family .logo{width:14px;height:14px;border-radius:3px;font-size:6px}
+/* "All" in the providers column: a mark the size of a logo, so that it lines up with them */
+.logo-all{background:rgba(255,255,255,.14);color:var(--txt)}
+.side-pick[aria-pressed="true"] .logo-all{background:var(--accent);color:#0a0a0a}
+/* List view, all providers together: two lines, the name with price and time, then the providers */
+#modelList[data-size="list"] .model-tile.with-provs{flex-wrap:wrap;row-gap:6px;padding:7px 10px}
+#modelList[data-size="list"] .model-tile.with-provs .m-provs{order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:flex-start;gap:4px}
 
-.model-tile.with-provs .m-trash.on-thumb{top:auto;bottom:6px;right:50%;transform:translateX(50%)}
 .model-tile .m-price:has(.logo){display:flex;align-items:center;justify-content:center;gap:4px}
 @media (max-width:760px){#modelList[data-size="list"] .m-prov.off{display:none}}
 #modelList[data-size="list"] .m-provs{position:static;flex-wrap:nowrap;max-width:none;flex:none}
