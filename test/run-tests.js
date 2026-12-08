@@ -1156,6 +1156,56 @@ async function main() {
       assert.equal(s.body.image_urls, undefined);
       assert.equal((await (await fetch(APP + '/api/balance?provider=acedata')).json()).error, 'unsupported');
     });
+    await check('acedata: each family goes to its own address and its own /tasks (Seedream, FLUX, Qwen, GPT Image, Midjourney)', async () => {
+      const job = async (model, extra = {}) => {
+        const res = await fetch(APP + '/api/generate', { method: 'POST', headers: as('acedata'), body: JSON.stringify({ selection: {}, model, ...extra }) });
+        const j = await res.json();
+        assert.equal(res.status, 200, j.error);
+        const seen = await (await fetch(MOCK + '/__more')).json();
+        let r;
+        for (let i = 0; i < 20; i++) {
+          r = await (await fetch(`${APP}/api/job?id=${encodeURIComponent(j.promptId)}`, { headers: as('acedata') })).json();
+          if (r.status === 'done' || r.status === 'error') break;
+          await sleep(150);
+        }
+        assert.equal(r.status, 'done', r.error);
+        const after = await (await fetch(MOCK + '/__more')).json();
+        return { seen, r, task: after.aceTasks[after.aceTasks.length - 1] };
+      };
+      let x = await job('seedream-5-5', { refs: [png], refMode: 'sheet', render: { ratio: 'auto', resolution: '2k' } });
+      assert.equal(x.seen.route, '/seedream/images');
+      assert.equal(x.seen.body.model, 'doubao-seedream-5-5-261028');
+      assert.match(x.seen.body.size, /^\d+x\d+$/);
+      assert.equal(x.seen.body.image, png);
+      assert.equal(x.seen.body.async, true);
+      assert.equal(x.task, '/seedream/tasks');
+      x = await job('flux-2-pro', { refs: [png], refMode: 'sheet' });
+      assert.equal(x.seen.route, '/flux/images');
+      assert.equal(x.seen.body.action, 'generate');
+      assert.equal(x.seen.body.image_url, undefined);
+      assert.equal(x.task, '/flux/tasks');
+      x = await job('qwen-3', { render: { ratio: 'auto', resolution: '2k' } });
+      assert.equal(x.seen.route, '/qwen-image/images');
+      assert.match(x.seen.body.size, /^\d+\*\d+$/);
+      assert.equal(x.task, '/qwen-image/tasks');
+      x = await job('gpt-image-2-6-flare');
+      assert.equal(x.seen.route, '/openai/images/generations');
+      assert.match(x.seen.body.size, /^\d+x\d+$/);
+      assert.equal(x.task, '/openai/tasks');
+      x = await job('gpt-image-2-6-sunburst', { refs: [png, png], refMode: 'sheet' });
+      assert.equal(x.seen.route, '/openai/images/edits');
+      assert.equal(x.seen.body.form, true);
+      assert.equal(x.seen.body.images, 2);
+      assert.equal(x.seen.body.model, 'gpt-image-2.6-sunburst');
+      assert.equal(x.seen.body.async, true);
+      x = await job('midjourney', { render: { ratio: 'auto' } });
+      assert.equal(x.seen.route, '/midjourney/imagine');
+      assert.match(x.seen.body.prompt, / --ar \d+:\d+$/);
+      assert.equal(x.seen.body.version, '8.2');
+      assert.equal(x.seen.body.split_images, true);
+      assert.equal(x.task, '/midjourney/tasks');
+      assert.equal(x.r.images.length, 4);
+    });
     await check('bfl: a job id pointing to another host is refused (the key never leaves for it)', async () => {
       for (const u of ['https://evil.example/x', 'https://bfl.ai.evil.example/x', 'http://api.bfl.ai/x']) {
         const id = `bfl:u${Buffer.from(u).toString('base64url')}`;
