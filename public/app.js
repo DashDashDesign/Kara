@@ -6402,6 +6402,7 @@ function addFaceDownload(root) {
 
   function totalBalance() {
     let usd = 0;
+    let estimated = false; // true once a figure comes from credits turned into dollars
     const skipped = totalSkipped();
     const counted = [];
     const left = [];
@@ -6418,7 +6419,10 @@ function addFaceDownload(root) {
           continue;
         }
         if (skipped.includes(p)) left.push(p);
-        else usd += b.amount * CREDIT_USD[p];
+        else {
+          usd += b.amount * CREDIT_USD[p];
+          estimated = true;
+        }
       } else if (!b.unit || b.unit === 'USD') {
         if (skipped.includes(p)) left.push(p);
         else usd += b.amount;
@@ -6428,18 +6432,19 @@ function addFaceDownload(root) {
       }
       if (!skipped.includes(p)) counted.push(p);
     }
-    return { usd, counted, left, missing };
+    return { usd, estimated, counted, left, missing };
   }
 
   function totalCard() {
-    const { usd, counted, left, missing } = totalBalance();
+    const { usd, estimated, counted, left, missing } = totalBalance();
     if (counted.length + left.length < 2) return null;
     const card = document.createElement('div');
     card.className = 'prov-total';
     const label = document.createElement('span');
     label.textContent = t('totalLabel');
     const value = document.createElement('strong');
-    value.textContent = `≈ ${new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD' }).format(usd)}`;
+    // ≈ when credits were turned into dollars at an estimated rate, = when every figure is the provider's own.
+    value.textContent = `${estimated ? '≈' : '='} ${new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD' }).format(usd)}`;
     card.append(label, value);
     // One button per provider: pressed = counted. A click takes it out of the total, or puts it back.
     const chips = document.createElement('span');
