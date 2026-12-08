@@ -4333,6 +4333,8 @@ function addFaceDownload(root) {
   /* ---------- Model and advanced render ---------- */
 
   const models = () => state.cfg.models;
+  // For public/custom-models.js (models you add yourself): reload the list after an add or a removal.
+  window.KaraApp = { async reloadModels() { state.cfg = await api('/api/config'); renderModels(); } };
   const modelById = (id) => models().models.find((m) => m.id === id);
   const engineFor = (m) => (m && m.engines ? m.engines[m.id === state.model ? userProvider : pickProvider(m)] : null);
 

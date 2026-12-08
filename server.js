@@ -21,6 +21,7 @@ const install = require('./lib/install');
 const updater = require('./lib/update');
 const { buildPrompt, PACK_LAYOUT, packOptions, packCounts } = require('./lib/prompt');
 const mcpb = require('./lib/mcpb');
+const custom = require('./lib/custom');
 const { resolveSize, refModeOf, packRefs, engineOf } = require('./lib/models');
 
 const PORT = Number(process.env.PORT || 3210);
@@ -135,7 +136,7 @@ function fromThisComputer(req) {
 
 // Prompt from the menus; size from the sheet layout, or from "advanced render" when set.
 async function promptAndSize(body) {
-  const [options, models] = await Promise.all([readJson(path.join(ROOT, 'data', 'options.json')), readJson(path.join(ROOT, 'data', 'models.json'))]);
+  const [options, models] = await Promise.all([readJson(path.join(ROOT, 'data', 'options.json')), readJson(path.join(ROOT, 'data', 'models.json')).then(custom.merge)]);
   // The face drawing as a guide, on a model whose ComfyUI engine has a ControlNet workflow (models.json, "guideWorkflow"):
   // the drawing steers the image itself, so the picture is a head and shoulders portrait in the drawing's proportions.
   const guideEngine = engineOf(models, body.model, comfy.mode()).engine;
@@ -166,7 +167,7 @@ async function handleApi(req, res, url) {
     const [options, presets, models, workflows] = await Promise.all([
       readJson(path.join(ROOT, 'data', 'options.json')),
       readJson(path.join(ROOT, 'data', 'presets.json')),
-      readJson(path.join(ROOT, 'data', 'models.json')),
+      readJson(path.join(ROOT, 'data', 'models.json')).then(custom.merge),
       listWorkflows(),
     ]);
     // The version number of package.json, shown in About (read each time: an update changes it).
@@ -183,6 +184,58 @@ async function handleApi(req, res, url) {
 
   if (req.method === 'GET' && route === '/api/status') {
     return send(res, 200, await comfy.ping());
+  }
+
+  // Models you add yourself from the page of a model at fal (lib/custom.js). Saved in user/custom-models.json.
+  if (route === '/api/custom-models' && req.method === 'GET') return send(res, 200, { models: custom.load().map((m) => ({ id: m.id, name: m.name, endpoint: m.endpoint })) });
+  if (route === '/api/custom-models/inspect' && req.method === 'POST') {
+    const body = await readBody(req);
+    try {
+      const base = await readJson(path.join(ROOT, 'data', 'models.json'));
+      const r = await custom.inspect(body.url, base.ratios.map((x) => x.id));
+      return send(res, 200, { endpoint: r.endpoint, name: r.name, creator: r.creator, summary: r.summary, found: r.found });
+    } catch (err) {
+      if (err instanceof custom.Problem) return send(res, 200, { error: err.message, detail: err.detail || '' });
+      throw err;
+    }
+  }
+  if (route === '/api/custom-models' && req.method === 'POST') {
+    const body = await readBody(req);
+    try {
+      const base = await readJson(path.join(ROOT, 'data', 'models.json'));
+      // Read again on the server: the page only sends the address, the name and the maker.
+      const r = await custom.inspect(body.url, base.ratios.map((x) => x.id));
+      const entry = custom.add({ endpoint: r.endpoint, name: body.name || r.name, creator: body.creator || r.creator, found: r.found });
+      return send(res, 200, { ok: true, id: entry.id });
+    } catch (err) {
+      if (err instanceof custom.Problem) return send(res, 200, { error: err.message, detail: err.detail || '' });
+      throw err;
+    }
+  }
+  if (route === '/api/custom-models/remove' && req.method === 'POST') {
+    const body = await readBody(req);
+    return send(res, 200, { ok: custom.remove(String(body.id || '')) });
+  }
+  // One small image to see whether the model works with your key. It costs what one image costs.
+  if (route === '/api/custom-models/test' && req.method === 'POST') {
+    const body = await readBody(req);
+    const m = custom.load().find((x) => x.id === body.id);
+    if (!m) return send(res, 200, { ok: false, error: 'unknown' });
+    const key = (process.env.FAL_KEY || '').trim();
+    if (!key) return send(res, 200, { ok: false, error: 'nokey' });
+    const client = require('./lib/fal').client({ key, queue: process.env.FAL_QUEUE_URL, api: process.env.FAL_API_URL });
+    try {
+      const id = await client.queue({ prompt: 'a red apple on a wooden table, photo', seed: randomSeed(), width: 1024, height: 1024, model: m.id, resolution: m.resolutions[0].id, refs: [] });
+      for (let i = 0; i < 60; i++) {
+        await new Promise((r) => setTimeout(r, 2000));
+        const j = await client.job(id);
+        if (j.status === 'done') return send(res, 200, j.urls.length ? { ok: true } : { ok: false, error: 'noimage' });
+        if (j.status === 'error') return send(res, 200, { ok: false, error: 'failed', detail: j.error });
+      }
+      return send(res, 200, { ok: false, error: 'slow' });
+    } catch (err) {
+      return send(res, 200, { ok: false, error: 'failed', detail: err.message });
+    }
   }
 
   if (req.method === 'POST' && route === '/api/preview') {
@@ -444,6 +497,7 @@ server.on('error', (err) => {
   throw err;
 });
 
+custom.register();
 server.listen(PORT, '127.0.0.1', () => {
   console.log('');
   console.log('  Kara (character designer)');
