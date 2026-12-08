@@ -1366,3 +1366,7 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .prov-total strong{font:600 18px var(--corps);color:var(--txt)}
 .prov-total small{grid-column:1 / -1;font-size:11px;color:var(--txt-60)}
 .keyfile-part .menu-note{margin:0}
+.hf-steps{margin:0;padding-left:18px;display:grid;gap:2px}
+.prov-total-chips{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prov-total-chips button{font:500 12px var(--corps);color:var(--txt-60);background:none;border:1px solid var(--bord);border-radius:999px;padding:4px 10px;cursor:pointer;text-decoration:line-through}
+.prov-total-chips button[aria-pressed="true"]{color:var(--txt);border-color:rgba(62,207,96,.55);background:rgba(62,207,96,.10);text-decoration:none}

@@ -123,6 +123,7 @@
       provWindow: 'Providers',
       provGroupReady: 'Ready',
       totalLabel: 'Total balance',
+      totalPick: 'Click a provider to leave it out of the total, or to count it again.',
       totalSome: 'Across {n} providers, credits turned into dollars at their known rate.',
       totalMissing: 'Not counted (balance unknown): {list}.',
       provGroupAdd: 'To add',
@@ -187,7 +188,7 @@
       refModes: { sheet: 'sheet of this character', inspire: 'inspired by it' },
       payeeTip: 'These images are made and billed by {p}.',
       payeeFree: 'These images are made on your own machine, for free.',
-      localSteps: ['Install ComfyUI Desktop (free) from {link}, then start it.', 'Leave it open in the background: the dot at the top turns green.', 'Open the Model window, choose "Your machine" and click "Install" on the model you want: its size is shown, once only. Z-Image Turbo can also be installed below ({gb} GB).'],
+      localSteps: ['Install ComfyUI Desktop (free) from {link}, then start it.', 'Leave it open in the background: the dot at the top turns green.', 'Open the Model window, choose "Your machine" and click "Install" on the model you want: its size is shown, once only.'],
       localNoComfy: 'ComfyUI does not answer at this address. Start it, then reopen this panel.',
       localReady: 'Z-Image Turbo is installed in ComfyUI. You can generate for free.',
       localMissing: 'Files missing for Z-Image Turbo:',
@@ -197,7 +198,7 @@
       installError: 'Installation failed: ',
       comfyDirLabel: 'ComfyUI folder (only if asked)',
       hfLabel: 'Hugging Face token (only for models that ask you to accept a licence)',
-      hfHelp: '1. Create a free account on huggingface.co. 2. Open the model page and accept its licence (one click). 3. Create a "read" token with the link below, paste it here, then Save. Kara then downloads the model for you.',
+      hfHelp: ['Create a free account on huggingface.co.', 'Open the model page and accept its licence (one click).', 'Create a "read" token with the link below, paste it here, then Save. Kara then downloads the model for you.'],
       hfLink: 'Create a Hugging Face token',
       hfSaved: 'A token is saved. Type a new one to replace it.',
       comfyDirAsk: 'ComfyUI does not say where its folders are: give the ComfyUI folder below, then Save.',
@@ -541,6 +542,7 @@
       provWindow: 'Fournisseurs',
       provGroupReady: 'Prêts',
       totalLabel: 'Solde total',
+      totalPick: 'Cliquez sur un fournisseur pour le retirer du total, ou le remettre.',
       totalSome: 'Sur {n} fournisseurs, les crédits convertis en dollars à leur taux connu.',
       totalMissing: 'Non compté (solde inconnu) : {list}.',
       provGroupAdd: 'À ajouter',
@@ -605,7 +607,7 @@
       refModes: { sheet: 'planche de ce perso', inspire: "s'en inspirer" },
       payeeTip: 'Ces images sont faites et facturées par {p}.',
       payeeFree: 'Ces images sont faites sur votre machine, gratuitement.',
-      localSteps: ['Installez ComfyUI Desktop (gratuit) depuis {link}, puis lancez-le.', 'Laissez-le ouvert en arrière-plan : le point en haut passe au vert.', 'Ouvrez la fenêtre Modèle, choisissez « Votre machine » et cliquez sur « Installer » sur le modèle voulu : sa taille est indiquée, une seule fois. Z-Image Turbo peut aussi être installé ci-dessous ({gb} Go).'],
+      localSteps: ['Installez ComfyUI Desktop (gratuit) depuis {link}, puis lancez-le.', 'Laissez-le ouvert en arrière-plan : le point en haut passe au vert.', 'Ouvrez la fenêtre Modèle, choisissez « Votre machine » et cliquez sur « Installer » sur le modèle voulu : sa taille est indiquée, une seule fois.'],
       localNoComfy: 'ComfyUI ne répond pas à cette adresse. Lancez-le, puis rouvrez ce panneau.',
       localReady: 'Z-Image Turbo est installé dans ComfyUI. Vous pouvez générer gratuitement.',
       localMissing: 'Fichiers manquants pour Z-Image Turbo :',
@@ -615,7 +617,7 @@
       installError: "L'installation a échoué : ",
       comfyDirLabel: 'Dossier ComfyUI (seulement si demandé)',
       hfLabel: "Jeton Hugging Face (seulement pour les modèles qui demandent d'accepter une licence)",
-      hfHelp: '1. Créez un compte gratuit sur huggingface.co. 2. Ouvrez la page du modèle et acceptez sa licence (un clic). 3. Créez un jeton « read » avec le lien ci-dessous, collez-le ici, puis Enregistrer. Kara télécharge ensuite le modèle pour vous.',
+      hfHelp: ['Créez un compte gratuit sur huggingface.co.', 'Ouvrez la page du modèle et acceptez sa licence (un clic).', 'Créez un jeton « read » avec le lien ci-dessous, collez-le ici, puis Enregistrer. Kara télécharge ensuite le modèle pour vous.'],
       hfLink: 'Créer un jeton Hugging Face',
       hfSaved: 'Un jeton est enregistré. Tapez-en un nouveau pour le remplacer.',
       comfyDirAsk: "ComfyUI ne dit pas où sont ses dossiers : indiquez le dossier ComfyUI ci-dessous, puis Enregistrer.",
@@ -6388,9 +6390,21 @@ function addFaceDownload(root) {
 
   // What is left in all, in dollars: dollar balances as they are, credits at their known rate (CREDIT_USD, or the
   // provider's own dollar figure). A provider whose balance cannot be read is named, not guessed.
+  // Providers left out of the total by a click on their name, kept on this device.
+  const totalSkipped = () => {
+    try {
+      const list = JSON.parse(read('kara-total-skip') || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (err) {
+      return [];
+    }
+  };
+
   function totalBalance() {
     let usd = 0;
+    const skipped = totalSkipped();
     const counted = [];
+    const left = [];
     const missing = [];
     for (const p of SHOWN.filter((x) => x !== 'local' && providersHere().includes(x) && isReady(x))) {
       const b = balances[p];
@@ -6403,20 +6417,23 @@ function addFaceDownload(root) {
           missing.push(shortName(p));
           continue;
         }
-        usd += b.amount * CREDIT_USD[p];
-      } else if (!b.unit || b.unit === 'USD') usd += b.amount;
-      else {
+        if (skipped.includes(p)) left.push(p);
+        else usd += b.amount * CREDIT_USD[p];
+      } else if (!b.unit || b.unit === 'USD') {
+        if (skipped.includes(p)) left.push(p);
+        else usd += b.amount;
+      } else {
         missing.push(shortName(p));
         continue;
       }
-      counted.push(p);
+      if (!skipped.includes(p)) counted.push(p);
     }
-    return { usd, counted, missing };
+    return { usd, counted, left, missing };
   }
 
   function totalCard() {
-    const { usd, counted, missing } = totalBalance();
-    if (counted.length < 2) return null;
+    const { usd, counted, left, missing } = totalBalance();
+    if (counted.length + left.length < 2) return null;
     const card = document.createElement('div');
     card.className = 'prov-total';
     const label = document.createElement('span');
@@ -6424,7 +6441,27 @@ function addFaceDownload(root) {
     const value = document.createElement('strong');
     value.textContent = `≈ ${new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD' }).format(usd)}`;
     card.append(label, value);
-    card.title = [t('totalSome').replace('{n}', counted.length), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
+    // One button per provider: pressed = counted. A click takes it out of the total, or puts it back.
+    const chips = document.createElement('span');
+    chips.className = 'prov-total-chips';
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', t('totalPick'));
+    for (const p of SHOWN.filter((x) => counted.includes(x) || left.includes(x))) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = shortName(p);
+      b.setAttribute('aria-pressed', counted.includes(p) ? 'true' : 'false');
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const skip = totalSkipped().filter((x) => x !== p);
+        if (counted.includes(p)) skip.push(p);
+        store('kara-total-skip', JSON.stringify(skip));
+        renderProviderRows(currentSettings());
+      });
+      chips.append(b);
+    }
+    card.append(chips);
+    card.title = [t('totalPick'), t('totalSome').replace('{n}', counted.length), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
     if (missing.length) {
       const note = document.createElement('small');
       note.textContent = t('totalMissing').replace('{list}', missing.join(', '));
@@ -6850,21 +6887,13 @@ function addFaceDownload(root) {
         a.textContent = 'comfy.org/download';
         li.append(a, after);
       }
-      li.classList.toggle('done', st.comfy && (i < 2 || !missingGb));
+      li.classList.toggle('done', !!st.comfy && i < 2);
       steps.appendChild(li);
     });
-    const missing = (st.files || []).filter((f) => !f.present);
-    $('localState').textContent = !st.comfy ? t('localNoComfy') : missing.length ? t('localMissing') : t('localReady');
+    $('localState').textContent = !st.comfy ? t('localNoComfy') : '';
     const files = $('localFiles');
     files.textContent = '';
-    if (st.comfy) {
-      for (const f of st.files || []) {
-        const li = document.createElement('li');
-        li.className = f.present ? 'ok' : '';
-        li.textContent = `${f.present ? '✓' : '·'} ${f.folder}/${f.file} (${f.gb.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${lang === 'fr' ? 'Go' : 'GB'})`;
-        files.appendChild(li);
-      }
-    }
+    // The files of one model are listed in the Model window, where each model is installed: not here.
     const p = st.progress || {};
     const running = p.state === 'running';
     $('hfBox').hidden = false;
@@ -6873,7 +6902,7 @@ function addFaceDownload(root) {
     if (!$('comfyDir').value) $('comfyDir').value = (state.cfg.settings && state.cfg.settings.comfyDir) || '';
     $('comfyDir').placeholder = 'D:\\AI\\ComfyUI';
     if (st.comfy && !st.canInstall) $('localState').textContent = t('comfyDirAsk');
-    $('installModel').hidden = !(st.comfy && st.canInstall && missing.length) || running;
+    $('installModel').hidden = true;
     $('installModel').textContent = t('installModel').replace('{gb}', size);
     $('localProgress').hidden = !running && p.state !== 'error' && !(p.state === 'done' && p.model);
     const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
@@ -7186,7 +7215,12 @@ function addFaceDownload(root) {
     $('viewerClose').textContent = t('close');
     $('comfyDirLabel').textContent = t('comfyDirLabel');
     $('hfLabel').textContent = t('hfLabel');
-    $('hfHelp').textContent = t('hfHelp');
+    // One step per line.
+    $('hfHelp').replaceChildren(...t('hfHelp').map((text) => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
     $('hfLink').textContent = `${t('hfLink')} ↗`;
     labelWith($('aboutBtn'), 'info', t('about'));
     $('mcpBtn').textContent = '';
