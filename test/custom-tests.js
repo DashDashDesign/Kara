@@ -46,3 +46,18 @@ ok('refused: video, needs an image, unknown required field, no prompt', () => {
 });
 console.log(`${n} passed`);
 delete fal.MODELS['custom-t'];
+
+// Replicate: address and sheet.
+{
+  const assert = require('node:assert');
+  const custom = require('../lib/custom');
+  assert.strictEqual(custom.parseReplicate('https://replicate.com/black-forest-labs/flux-schnell/api'), 'black-forest-labs/flux-schnell');
+  assert.strictEqual(custom.parseReplicate('https://fal.ai/models/fal-ai/flux/dev'), null);
+  const schemas = { Input: { required: ['prompt'], properties: { prompt: { type: 'string' }, seed: { type: 'integer' }, aspect_ratio: { allOf: [{ $ref: '#/components/schemas/ar' }], default: '1:1' }, image_input: { type: 'array', maxItems: 6 } } }, Output: { type: 'string', format: 'uri' }, ar: { enum: ['1:1', '16:9', 'custom'] } };
+  const model = { is_official: false, latest_version: { id: 'abc123', openapi_schema: { components: { schemas } } } };
+  const found = custom.readReplicate('me/thing', model, ['1:1', '16:9']);
+  assert.deepStrictEqual(found.spec, { path: 'me/thing:abc123', maxRefs: 6, ratios: ['1:1', '16:9'], seed: true, refsField: 'image_input' });
+  schemas.Output = { type: 'string' };
+  assert.throws(() => custom.readReplicate('me/thing', model, ['1:1']), /notimage/);
+  console.log('  ok   replicate: address, sheet, text answers refused');
+}

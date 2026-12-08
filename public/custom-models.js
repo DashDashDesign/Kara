@@ -1,15 +1,15 @@
 'use strict';
-// Models you add yourself: paste the page of a model at fal, Kara reads its public sheet and sets it up.
+// Models you add yourself: paste the page of a model at fal or Replicate, Kara reads its sheet and sets it up.
 // Works with the local app only (the online site has no place to keep your models).
 (function () {
   const fr = () => (document.documentElement.lang || '').toLowerCase().startsWith('fr');
   const T = {
     en: {
       add: '+ Add a model',
-      addTip: 'Paste the page of a model found at fal',
+      addTip: 'Paste the page of a model found at fal or Replicate',
       title: 'Add your own model',
-      intro: 'Paste the address of a model page at fal (fal.ai/models/…). Kara reads its settings by itself. Images only.',
-      url: 'fal.ai/models/…',
+      intro: 'Paste the address of a model page at fal or Replicate. Kara reads its settings by itself. Images only.',
+      url: 'fal.ai/models/…  or  replicate.com/…',
       read: 'Read this model',
       reading: 'Reading…',
       name: 'Name in Kara',
@@ -21,16 +21,17 @@
       save: 'Add to my models', cancel: 'Close',
       saved: 'Added. It is under "Imported", on the left.',
       badge: 'Imported', price: 'price unknown',
-      test: 'Test (makes one paid image)', testing: 'Testing…', more: 'Test, fal page, remove',
+      test: 'Test (makes one paid image)', testing: 'Testing…', more: 'Test, model page, remove',
       testOk: '{name}: it works, {s} s{cost}. The image is now its preview.', cost: ', {c}', noCost: ', price not given by fal',
-      page: 'Open its page at fal',
-      remove: 'Remove', removeAsk: 'Remove this model from Kara? (Nothing is deleted at fal.)',
+      page: 'Open its page at {p}',
+      remove: 'Remove', removeAsk: 'Remove this model from Kara? (Nothing is deleted at the provider.)',
       err: {
         empty: 'Paste an address first.',
         url: 'This does not look like the address of a model page.',
         notmodel: 'This is a fal page, but not a model page. It should look like fal.ai/models/fal-ai/flux/dev.',
-        provider: 'For now only models from fal can be added.',
-        unknown: 'fal does not know this model. Check the address.',
+        provider: 'For now only models from fal and Replicate can be added.',
+        nokeyrep: 'Your Replicate key is needed. Add it in Balance and keys, then try again.',
+        unknown: 'This model was not found. Check the address.',
         deprecated: 'fal has retired this model.',
         nosheet: 'fal gives no public sheet for this model, so Kara cannot set it up.',
         notimage: 'This is not an image model (video, sound… are not handled here).',
@@ -38,7 +39,7 @@
         needsimage: 'This model needs a starting image and cannot draw from text alone. Kara cannot use it yet.',
         required: 'This model asks for settings Kara does not know ({d}).',
         nosize: 'Kara cannot match the sizes this model offers.',
-        offline: 'Cannot reach fal. Check your internet connection.',
+        offline: 'Cannot reach the provider. Check your internet connection.',
         noname: 'Give it a name.',
         exists: 'You already added this model.',
         toomany: 'Too many added models. Remove some first.',
@@ -50,10 +51,10 @@
     },
     fr: {
       add: '+ Ajouter un modèle',
-      addTip: 'Collez la page d’un modèle trouvé chez fal',
+      addTip: 'Collez la page d’un modèle trouvé chez fal ou Replicate',
       title: 'Ajouter votre propre modèle',
-      intro: 'Collez l’adresse de la page d’un modèle chez fal (fal.ai/models/…). Kara lit ses réglages toute seule. Images seulement.',
-      url: 'fal.ai/models/…',
+      intro: 'Collez l’adresse de la page d’un modèle chez fal ou Replicate. Kara lit ses réglages toute seule. Images seulement.',
+      url: 'fal.ai/models/…  ou  replicate.com/…',
       read: 'Lire ce modèle',
       reading: 'Lecture…',
       name: 'Nom dans Kara',
@@ -65,16 +66,17 @@
       save: 'Ajouter à mes modèles', cancel: 'Fermer',
       saved: 'Ajouté. Il est dans « Importés », à gauche.',
       badge: 'Importé', price: 'prix inconnu',
-      test: 'Tester (fait une image payante)', testing: 'Test en cours…', more: 'Tester, page fal, retirer',
+      test: 'Tester (fait une image payante)', testing: 'Test en cours…', more: 'Tester, page du modèle, retirer',
       testOk: '{name} : ça marche, {s} s{cost}. L’image devient son aperçu.', cost: ', {c}', noCost: ', prix non donné par fal',
-      page: 'Voir sa page chez fal',
-      remove: 'Retirer', removeAsk: 'Retirer ce modèle de Kara ? (Rien n’est supprimé chez fal.)',
+      page: 'Voir sa page chez {p}',
+      remove: 'Retirer', removeAsk: 'Retirer ce modèle de Kara ? (Rien n’est supprimé chez le fournisseur.)',
       err: {
         empty: 'Collez d’abord une adresse.',
         url: 'Cela ne ressemble pas à l’adresse d’une page de modèle.',
         notmodel: 'C’est une page de fal, mais pas une page de modèle. Elle doit ressembler à fal.ai/models/fal-ai/flux/dev.',
-        provider: 'Pour l’instant, seuls les modèles de fal peuvent être ajoutés.',
-        unknown: 'fal ne connaît pas ce modèle. Vérifiez l’adresse.',
+        provider: 'Pour l’instant, seuls les modèles de fal et de Replicate peuvent être ajoutés.',
+        nokeyrep: 'Il faut votre clé Replicate. Ajoutez-la dans Solde et clés, puis réessayez.',
+        unknown: 'Ce modèle est introuvable. Vérifiez l’adresse.',
         deprecated: 'fal a retiré ce modèle.',
         nosheet: 'fal ne donne pas de fiche publique pour ce modèle : Kara ne peut pas le régler.',
         notimage: 'Ce n’est pas un modèle d’image (vidéo, son… ne sont pas gérés ici).',
@@ -82,7 +84,7 @@
         needsimage: 'Ce modèle demande une image de départ et ne sait pas dessiner à partir du texte seul. Kara ne peut pas encore s’en servir.',
         required: 'Ce modèle demande des réglages que Kara ne connaît pas ({d}).',
         nosize: 'Kara ne retrouve pas les tailles que ce modèle propose.',
-        offline: 'Impossible de joindre fal. Vérifiez votre connexion internet.',
+        offline: 'Impossible de joindre le fournisseur. Vérifiez votre connexion internet.',
         noname: 'Donnez-lui un nom.',
         exists: 'Vous avez déjà ajouté ce modèle.',
         toomany: 'Trop de modèles ajoutés. Retirez-en d’abord.',
@@ -344,7 +346,8 @@
       return b;
     };
     item(testing.has(id) ? L.testing : L.test, () => runTest(id)).disabled = testing.has(id);
-    item(L.page, () => window.open(`https://fal.ai/models/${m.endpoint}`, '_blank', 'noopener'));
+    const rep = m.provider === 'replicate';
+    item(L.page.replace('{p}', rep ? 'Replicate' : 'fal'), () => window.open(rep ? `https://replicate.com/${m.endpoint}` : `https://fal.ai/models/${m.endpoint}`, '_blank', 'noopener'));
     item(L.remove, async () => {
       if (!window.confirm(L.removeAsk)) return;
       await post('/api/custom-models/remove', { id });

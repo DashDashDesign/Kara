@@ -4505,7 +4505,8 @@ function addFaceDownload(root) {
     if (m.family) return m.family;
     const name = (m.creator || '').trim();
     if (!name || /^fal(-ai)?$/i.test(name)) return ''; // "fal-ai" is the host, not the maker
-    const known = Object.keys(MAKERS).find((f) => MAKERS[f].toLowerCase().split(' (')[0] === name.toLowerCase());
+    const flat = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const known = Object.keys(MAKERS).find((f) => flat(MAKERS[f].split(' (')[0]) === flat(name));
     return known || name.charAt(0).toUpperCase() + name.slice(1);
   }
   let makerOpen = false;

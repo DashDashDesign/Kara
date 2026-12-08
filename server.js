@@ -188,7 +188,7 @@ async function handleApi(req, res, url) {
   }
 
   // Models you add yourself from the page of a model at fal (lib/custom.js). Saved in user/custom-models.json.
-  if (route === '/api/custom-models' && req.method === 'GET') return send(res, 200, { models: custom.load().map((m) => ({ id: m.id, name: m.name, endpoint: m.endpoint })) });
+  if (route === '/api/custom-models' && req.method === 'GET') return send(res, 200, { models: custom.load().map((m) => ({ id: m.id, name: m.name, endpoint: m.endpoint, provider: m.provider || 'fal' })) });
   if (route === '/api/custom-models/inspect' && req.method === 'POST') {
     const body = await readBody(req);
     try {
@@ -223,9 +223,12 @@ async function handleApi(req, res, url) {
     const body = await readBody(req);
     const m = custom.load().find((x) => x.id === body.id);
     if (!m) return send(res, 200, { ok: false, error: 'unknown' });
-    const key = (process.env.FAL_KEY || '').trim();
-    if (!key) return send(res, 200, { ok: false, error: 'nokey' });
-    const client = require('./lib/fal').client({ key, queue: process.env.FAL_QUEUE_URL, api: process.env.FAL_API_URL });
+    const replicate = m.provider === 'replicate';
+    const key = ((replicate ? process.env.REPLICATE_API_TOKEN : process.env.FAL_KEY) || '').trim();
+    if (!key) return send(res, 200, { ok: false, error: replicate ? 'nokeyrep' : 'nokey' });
+    const client = replicate
+      ? more.client('replicate', { key, api: process.env.REPLICATE_URL })
+      : require('./lib/fal').client({ key, queue: process.env.FAL_QUEUE_URL, api: process.env.FAL_API_URL });
     try {
       const started = Date.now();
       const id = await client.queue({ prompt: 'studio portrait photo of a woman with wavy brown hair, white shirt, neutral grey background, head and shoulders', seed: randomSeed(), width: 1024, height: 1024, model: m.id, resolution: m.resolutions[0].id, refs: [] });
@@ -241,7 +244,8 @@ async function handleApi(req, res, url) {
         if (!out.ok || !image.length || image.length > 30e6) return send(res, 200, { ok: false, error: 'noimage' });
         const type = out.headers.get('content-type') || '';
         const ext = type.includes('jpeg') ? 'jpg' : type.includes('webp') ? 'webp' : 'png';
-        const usd = custom.costOf(await client.price(m.endpoint), j.mp);
+        // Replicate gives no price through its API.
+        const usd = replicate ? null : custom.costOf(await client.price(m.endpoint), j.mp);
         return send(res, 200, { ok: true, test: custom.setTest(m.id, { image, ext, seconds, usd }) });
       }
       return send(res, 200, { ok: false, error: 'slow' });
