@@ -1365,3 +1365,4 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .prov-total span{font:500 12px var(--corps);color:var(--txt-60)}
 .prov-total strong{font:600 18px var(--corps);color:var(--txt)}
 .prov-total small{grid-column:1 / -1;font-size:11px;color:var(--txt-60)}
+.keyfile-part .menu-note{margin:0}
