@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/e732a8ad-7a76-491e-ba98-7c062a5a6c11
 
 It runs on **your own ComfyUI** for free, on **Comfy Router** with your Comfy key, or through another API provider with your own key. No account, no subscription, nothing stored on a server.
 
-![Kara: menus on the left, a character sheet generated on a local ComfyUI with Z-Image Turbo on the right](docs/kara-sheet.jpg)
+![Kara: menus on the left, a character sheet generated with Seedream 5.5 on the right](docs/kara-sheet.jpg)
 
 - **Menus, not prompts.** Every choice has a picture. Identity, body, face, hair (28 hairstyles), outfit, accessories, expression (a Plutchik emotion wheel), look and background: each menu adds its own words to the prompt, and you can always type your own. A search box (Ctrl+K) finds any setting.
 - **A real face editor.** A live drawing of the face, front or profile, as an anatomy plate or a flat avatar. Drag the points (face width and length, jaw, forehead, brows, eye spacing, size and tilt, nose, mouth and lips, ears, chin): the sliders and the prompt follow, and the sentences sent to the model are shown under the drawing.
