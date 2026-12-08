@@ -25,7 +25,7 @@
       test: 'Test (makes one paid image)', testing: 'Testing…', more: 'Test, model page, remove',
       testOk: '{name}: it works, {s} s{cost}. The image is now its preview.', cost: ', {c}', noCost: ', price not given by fal',
       page: 'Open its page at {p}',
-      remove: 'Remove', removeAsk: 'Remove this model from Kara? (Nothing is deleted at the provider.)',
+      remove: 'Remove', removeAsk: 'Remove “{name}” from Kara? Nothing is deleted at the provider.',
       err: {
         empty: 'Paste an address first.',
         url: 'This does not look like the address of a model page.',
@@ -73,7 +73,7 @@
       test: 'Tester (fait une image payante)', testing: 'Test en cours…', more: 'Tester, page du modèle, retirer',
       testOk: '{name} : ça marche, {s} s{cost}. L’image devient son aperçu.', cost: ', {c}', noCost: ', prix non donné par fal',
       page: 'Voir sa page chez {p}',
-      remove: 'Retirer', removeAsk: 'Retirer ce modèle de Kara ? (Rien n’est supprimé chez le fournisseur.)',
+      remove: 'Retirer', removeAsk: 'Retirer « {name} » de Kara ? Rien n’est supprimé chez le fournisseur.',
       err: {
         empty: 'Collez d’abord une adresse.',
         url: 'Cela ne ressemble pas à l’adresse d’une page de modèle.',
@@ -375,7 +375,7 @@
     }[m.provider] || ['fal', `https://fal.ai/models/${m.endpoint}`];
     item(L.page.replace('{p}', who), () => window.open(page, '_blank', 'noopener'));
     item(L.remove, async () => {
-      if (!window.confirm(L.removeAsk)) return;
+      if (!(await window.KaraApp.ask(L.removeAsk.replace('{name}', m.name), L.remove))) return;
       await post('/api/custom-models/remove', { id });
       await refreshMine();
       if (window.KaraApp) await window.KaraApp.reloadModels();

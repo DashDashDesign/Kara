@@ -4413,6 +4413,7 @@ function addFaceDownload(root) {
   // After adding or removing a model: only the model list is read again (the rest keeps its pictures),
   // and the pictures of the models are put back. "show" opens the Imported list.
   window.KaraApp = {
+    ask: askConfirm,
     async reloadModels(show) {
       state.cfg.models = (await api('/api/config')).models;
       await loadPreviews();
