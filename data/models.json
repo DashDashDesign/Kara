@@ -1172,7 +1172,7 @@
       "name": "FLUX 2 Flex",
       "open": false,
       "refs": true,
-      "maxRefs": 4,
+      "maxRefs": 8,
       "en": "Black Forest Labs' FLUX 2 Flex, up to 4 reference images.",
       "fr": "Le FLUX 2 Flex de Black Forest Labs, jusqu'à 4 images de référence.",
       "engines": {
@@ -1189,7 +1189,8 @@
           "price": {
             "1mp": 40
           },
-          "secs": 15
+          "secs": 15,
+          "maxRefs": 4
         },
         "toapis": {
           "ratios": [
@@ -1214,7 +1215,8 @@
               "fr": "2K",
               "mp": 4
             }
-          ]
+          ],
+          "maxRefs": 4
         },
         "acedata": {
           "ratios": [
@@ -1239,6 +1241,24 @@
               "mp": 1
             }
           ]
+        },
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 8
         }
       },
       "family": "FX"
@@ -1308,6 +1328,17 @@
             "1k": 50
           },
           "secs": 11
+        },
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
         }
       },
       "family": "FX"
@@ -5138,7 +5169,7 @@
       "name": "Seedream 4.5",
       "open": false,
       "refs": true,
-      "maxRefs": 5,
+      "maxRefs": 10,
       "en": "ByteDance's model before Seedream 5, up to 5 reference images.",
       "fr": "Le modèle de ByteDance avant Seedream 5, jusqu'à 5 images de référence.",
       "engines": {
@@ -5164,7 +5195,8 @@
           "price": {
             "2k": 50
           },
-          "secs": 17
+          "secs": 17,
+          "maxRefs": 5
         },
         "toapis": {
           "ratios": [
@@ -5191,7 +5223,8 @@
               "fr": "4K",
               "mp": 16
             }
-          ]
+          ],
+          "maxRefs": 5
         },
         "acedata": {
           "ratios": [
@@ -5218,7 +5251,26 @@
               "fr": "4K",
               "mp": 16
             }
-          ]
+          ],
+          "maxRefs": 5
+        },
+        "router": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "maxRefs": 10
         }
       },
       "family": "SD"
@@ -5228,7 +5280,7 @@
       "name": "Seedream 4",
       "open": false,
       "refs": true,
-      "maxRefs": 5,
+      "maxRefs": 10,
       "en": "An older ByteDance model, up to 5 reference images.",
       "fr": "Un modèle plus ancien de ByteDance, jusqu'à 5 images de référence.",
       "engines": {
@@ -5253,7 +5305,8 @@
           "price": {
             "1k": 50
           },
-          "secs": 17
+          "secs": 17,
+          "maxRefs": 5
         },
         "toapis": {
           "ratios": [
@@ -5286,7 +5339,8 @@
               "fr": "4K",
               "mp": 16
             }
-          ]
+          ],
+          "maxRefs": 5
         },
         "acedata": {
           "ratios": [
@@ -5319,7 +5373,32 @@
               "fr": "4K",
               "mp": 16
             }
-          ]
+          ],
+          "maxRefs": 5
+        },
+        "router": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "maxRefs": 10
         }
       },
       "family": "SD"
@@ -5846,6 +5925,29 @@
             "2k": 120
           },
           "secs": 17
+        },
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "5:4",
+            "3:4",
+            "4:3",
+            "2:3",
+            "3:2",
+            "9:16",
+            "16:9",
+            "1:2",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
         }
       },
       "family": "ID"
@@ -7045,6 +7147,29 @@
             "1k": 60
           },
           "secs": 9
+        },
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
         }
       },
       "family": "RC"
@@ -7375,6 +7500,612 @@
         }
       },
       "family": "MT"
+    },
+    {
+      "id": "krea-2",
+      "name": "Krea 2",
+      "open": false,
+      "refs": false,
+      "en": "Krea's previous generation. Text only.",
+      "fr": "La génération précédente de Krea. Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "KR"
+    },
+    {
+      "id": "krea-2-large",
+      "name": "Krea 2 Large",
+      "open": false,
+      "refs": false,
+      "en": "Krea 2 in its large version. Text only.",
+      "fr": "Krea 2 en version Large. Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "KR"
+    },
+    {
+      "id": "krea-2-medium",
+      "name": "Krea 2 Medium",
+      "open": false,
+      "refs": false,
+      "en": "Krea 2 in its medium version. Text only.",
+      "fr": "Krea 2 en version Medium. Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "2:3",
+            "9:16",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "KR"
+    },
+    {
+      "id": "recraft-2",
+      "name": "Recraft V2",
+      "open": false,
+      "refs": false,
+      "en": "Recraft's older model, graphic and drawn. Text only.",
+      "fr": "Un ancien modèle de Recraft, graphique et dessiné. Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "recraft-3",
+      "name": "Recraft V3",
+      "open": false,
+      "refs": false,
+      "en": "Recraft before V4. Text only.",
+      "fr": "Recraft d'avant la V4. Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "recraft-4",
+      "name": "Recraft V4",
+      "open": false,
+      "refs": false,
+      "en": "Recraft V4, standard size. Text only.",
+      "fr": "Recraft V4, taille standard. Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "recraft-4-pro",
+      "name": "Recraft V4 Pro",
+      "open": false,
+      "refs": false,
+      "en": "Recraft V4 in large images (2K). Text only.",
+      "fr": "Recraft V4 en grandes images (2K). Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "recraft-4-1-flash",
+      "name": "Recraft 4.1 Flash",
+      "open": false,
+      "refs": false,
+      "en": "The quick version of Recraft 4.1. Text only.",
+      "fr": "La version rapide de Recraft 4.1. Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "recraft-4-1-utility",
+      "name": "Recraft 4.1 Utility",
+      "open": false,
+      "refs": false,
+      "en": "Recraft 4.1 for everyday work, plainer. Text only.",
+      "fr": "Recraft 4.1 pour le tout-venant, plus sobre. Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "recraft-4-1-utility-pro",
+      "name": "Recraft 4.1 Utility Pro",
+      "open": false,
+      "refs": false,
+      "en": "Recraft 4.1 Utility in large images (2K). Text only.",
+      "fr": "Recraft 4.1 Utility en grandes images (2K). Texte seulement.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ]
+        }
+      },
+      "family": "RC"
+    },
+    {
+      "id": "grok-imagine",
+      "name": "Grok Imagine",
+      "open": false,
+      "refs": true,
+      "maxRefs": 1,
+      "en": "xAI's first Grok Imagine, with one reference image.",
+      "fr": "Le premier Grok Imagine de xAI, avec une image de référence.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 1
+        }
+      },
+      "family": "GK"
+    },
+    {
+      "id": "grok-imagine-pro",
+      "name": "Grok Imagine Pro",
+      "open": false,
+      "refs": true,
+      "maxRefs": 1,
+      "en": "Grok Imagine Pro, with one reference image.",
+      "fr": "Grok Imagine Pro, avec une image de référence.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 1
+        }
+      },
+      "family": "GK"
+    },
+    {
+      "id": "grok-imagine-quality",
+      "name": "Grok Imagine Quality",
+      "open": false,
+      "refs": true,
+      "maxRefs": 1,
+      "en": "Grok Imagine in its quality version, with one reference image.",
+      "fr": "Grok Imagine en version qualité, avec une image de référence.",
+      "engines": {
+        "router": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "1:2",
+            "4:3",
+            "3:2",
+            "16:9",
+            "2:1"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            }
+          ],
+          "maxRefs": 1
+        }
+      },
+      "family": "GK"
+    },
+    {
+      "id": "flux-1-dev",
+      "name": "FLUX 1 dev",
+      "open": true,
+      "refs": false,
+      "license": "FLUX Non-Commercial",
+      "en": "Black Forest Labs' first open model. Text only.",
+      "fr": "Le premier modèle ouvert de Black Forest Labs. Texte seulement.",
+      "engines": {
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ]
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "flux-1-1-pro-ultra",
+      "name": "FLUX 1.1 Pro Ultra",
+      "open": false,
+      "refs": false,
+      "en": "FLUX 1.1 Pro in very large images. Text only.",
+      "fr": "FLUX 1.1 Pro en très grandes images. Texte seulement.",
+      "engines": {
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "4mp",
+              "en": "4 MP",
+              "fr": "4 MP",
+              "mp": 4
+            }
+          ]
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "flux-kontext-pro",
+      "name": "FLUX Kontext Pro",
+      "open": false,
+      "refs": true,
+      "maxRefs": 4,
+      "en": "Made for editing from images, up to 4 references.",
+      "fr": "Pensé pour retoucher à partir d'images, jusqu'à 4 références.",
+      "engines": {
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ],
+          "maxRefs": 4
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "flux-kontext-max",
+      "name": "FLUX Kontext Max",
+      "open": false,
+      "refs": true,
+      "maxRefs": 4,
+      "en": "Kontext at its best, up to 4 references.",
+      "fr": "Le meilleur Kontext, jusqu’à 4 références.",
+      "engines": {
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            }
+          ],
+          "maxRefs": 4
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "flux-2-klein-9b",
+      "name": "FLUX 2 Klein 9B",
+      "open": true,
+      "refs": true,
+      "maxRefs": 4,
+      "license": "FLUX Non-Commercial",
+      "en": "The small, quick FLUX 2, up to 4 references.",
+      "fr": "Le petit FLUX 2, rapide, jusqu’à 4 références.",
+      "engines": {
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 4
+        }
+      },
+      "family": "FX"
+    },
+    {
+      "id": "flux-2-klein-4b",
+      "name": "FLUX 2 Klein 4B",
+      "open": true,
+      "refs": true,
+      "maxRefs": 4,
+      "license": "Apache 2.0",
+      "en": "The smallest FLUX 2, up to 4 references.",
+      "fr": "Le plus petit FLUX 2, jusqu’à 4 références.",
+      "engines": {
+        "bfl": {
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "maxRefs": 4
+        }
+      },
+      "family": "FX"
     }
   ],
   "default": "z-image-turbo",
