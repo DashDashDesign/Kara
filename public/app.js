@@ -124,7 +124,9 @@
       provGroupReady: 'Ready',
       totalLabel: 'Total balance',
       totalPick: 'Click a provider to leave it out of the total, or to count it again.',
-      totalSome: 'Across {n} providers, credits turned into dollars at their known rate.',
+      totalCounted: 'Counted: {list}.',
+      totalEstimated: 'The credits of {list} are turned into dollars, hence the ≈.',
+      totalExact: 'Exact amount, as given by each provider.',
       totalMissing: 'Not counted (balance unknown): {list}.',
       provGroupAdd: 'To add',
       provFind: 'Search a provider...',
@@ -543,7 +545,9 @@
       provGroupReady: 'Prêts',
       totalLabel: 'Solde total',
       totalPick: 'Cliquez sur un fournisseur pour le retirer du total, ou le remettre.',
-      totalSome: 'Sur {n} fournisseurs, les crédits convertis en dollars à leur taux connu.',
+      totalCounted: 'Compté : {list}.',
+      totalEstimated: "Les crédits de {list} sont convertis en dollars, d'où le ≈.",
+      totalExact: 'Montant exact, tel que donné par chaque fournisseur.',
       totalMissing: 'Non compté (solde inconnu) : {list}.',
       provGroupAdd: 'À ajouter',
       provFind: 'Chercher un fournisseur...',
@@ -6402,7 +6406,7 @@ function addFaceDownload(root) {
 
   function totalBalance() {
     let usd = 0;
-    let estimated = false; // true once a figure comes from credits turned into dollars
+    const converted = []; // providers whose credits were turned into dollars
     const skipped = totalSkipped();
     const counted = [];
     const left = [];
@@ -6421,7 +6425,7 @@ function addFaceDownload(root) {
         if (skipped.includes(p)) left.push(p);
         else {
           usd += b.amount * CREDIT_USD[p];
-          estimated = true;
+          converted.push(shortName(p));
         }
       } else if (!b.unit || b.unit === 'USD') {
         if (skipped.includes(p)) left.push(p);
@@ -6432,11 +6436,11 @@ function addFaceDownload(root) {
       }
       if (!skipped.includes(p)) counted.push(p);
     }
-    return { usd, estimated, counted, left, missing };
+    return { usd, estimated: converted.length > 0, converted, counted, left, missing };
   }
 
   function totalCard() {
-    const { usd, estimated, counted, left, missing } = totalBalance();
+    const { usd, estimated, converted, counted, left, missing } = totalBalance();
     if (counted.length + left.length < 2) return null;
     const card = document.createElement('div');
     card.className = 'prov-total';
@@ -6469,7 +6473,7 @@ function addFaceDownload(root) {
       chips.append(b);
     }
     card.append(chips);
-    card.title = [t('totalPick'), t('totalSome').replace('{n}', counted.length), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
+    card.title = [t('totalPick'), t('totalCounted').replace('{list}', counted.map(shortName).join(', ')), estimated ? t('totalEstimated').replace('{list}', converted.join(', ')) : t('totalExact'), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
     if (missing.length) {
       const note = document.createElement('small');
       note.textContent = t('totalMissing').replace('{list}', missing.join(', '));
