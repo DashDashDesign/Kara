@@ -125,12 +125,16 @@
       provAll: 'All',
       provWindow: 'Providers',
       provGroupReady: 'Ready',
+      totalLabel: 'Total balance',
+      totalPick: 'Click a provider to leave it out of the total, or to count it again.',
+      totalCounted: 'Counted: {list}.',
+      totalEstimated: 'The credits of {list} are turned into dollars, hence the ≈.',
+      totalExact: 'Exact amount, as given by each provider.',
+      totalMissing: 'Not counted (balance unknown): {list}.',
       provGroupAdd: 'To add',
       provFind: 'Search a provider...',
       provCount: '{n} models',
       provCount1: '1 model',
-      provUse: 'Run {m} here',
-      provUsed: 'Runs {m} now',
       provModels: 'See its models',
       provBack: 'All providers',
       provNone: 'No provider matches.',
@@ -187,7 +191,7 @@
       refModes: { sheet: 'sheet of this character', inspire: 'inspired by it' },
       payeeTip: 'These images are made and billed by {p}.',
       payeeFree: 'These images are made on your own machine, for free.',
-      localSteps: ['Install ComfyUI Desktop (free) from {link}, then start it.', 'Leave it open in the background: the dot at the top turns green.', 'Open the Model window, choose "Your machine" and click "Install" on the model you want: its size is shown, once only. Z-Image Turbo can also be installed below ({gb} GB).'],
+      localSteps: ['Install ComfyUI Desktop (free) from {link}, then start it.', 'Leave it open in the background: the dot at the top turns green.', 'Open the Model window, choose "Your machine" and click "Install" on the model you want: its size is shown, once only.'],
       localNoComfy: 'ComfyUI does not answer at this address. Start it, then reopen this panel.',
       localReady: 'Z-Image Turbo is installed in ComfyUI. You can generate for free.',
       localMissing: 'Files missing for Z-Image Turbo:',
@@ -197,7 +201,7 @@
       installError: 'Installation failed: ',
       comfyDirLabel: 'ComfyUI folder (only if asked)',
       hfLabel: 'Hugging Face token (only for models that ask you to accept a licence)',
-      hfHelp: '1. Create a free account on huggingface.co. 2. Open the model page and accept its licence (one click). 3. Create a "read" token with the link below, paste it here, then Save. Kara then downloads the model for you.',
+      hfHelp: ['Create a free account on huggingface.co.', 'Open the model page and accept its licence (one click).', 'Create a "read" token with the link below, paste it here, then Save. Kara then downloads the model for you.'],
       hfLink: 'Create a Hugging Face token',
       hfSaved: 'A token is saved. Type a new one to replace it.',
       comfyDirAsk: 'ComfyUI does not say where its folders are: give the ComfyUI folder below, then Save.',
@@ -369,7 +373,7 @@
       keySaved: 'A key is saved. Type a new one to replace it.',
       keyNone: 'Paste your key here',
       keyOwn: 'Your {p} key',
-      getKey: 'No key yet? Create one here',
+      getKey: 'Create a key',
       remember: 'Remember on this device',
       byokNote: 'Your key is sent with each generation over an encrypted connection, used for that call only, never stored on the server.',
       localNote: 'Saved in the .env file on your own machine. The key is never shown again.',
@@ -377,6 +381,33 @@
       forget: 'Forget my key',
       savedOk: 'Saved.',
       forgotOk: 'Key removed from your machine.',
+      keySafetyWeb: 'Tip: set a spending limit at each provider when you can, and do not top up too much at once. On a shared computer, untick "Remember on this device".',
+      keySafetyLocal: 'Tip: your key is kept on this computer, readable by anyone who uses it. Set a spending limit at each provider when you can, and do not top up too much at once. Before lending the computer, use "Forget my key".',
+      keyFileBtn: 'Export or import keys',
+      keyFileTitle: 'Take your keys elsewhere',
+      keyFileIntro: 'Put your keys in a file locked with a password, to use them on another computer or give them to a colleague. The file is locked on your side: neither the keys nor the password go through our servers.',
+      keyExportHead: 'Export',
+      keyExportPick: 'Keys to put in the file',
+      keyExportNone: 'No key saved here yet.',
+      keyPassword: 'Password (at least 12 characters)',
+      keyPassword2: 'Same password again',
+      keyExportGo: 'Download the file',
+      keyExportOk: 'File ready, {n} key(s). Keep the password somewhere else than the file: without it, nobody can open it, not even us.',
+      keyImportHead: 'Import',
+      keyImportFile: 'Key file',
+      keyImportPassword: 'Password',
+      keyImportGo: 'Import the keys',
+      keyImportOk: 'Imported: {list}.',
+      keyImportEmpty: 'This file holds no key Kara knows.',
+      keyPassShort: 'The password needs at least 12 characters.',
+      keyPassDiffer: 'The two passwords are not the same.',
+      keyBadPass: 'Wrong password, or the file was changed.',
+      keyBadFile: 'This is not a Kara key file.',
+      keyNoFile: 'Choose the file first.',
+      keyPickFile: 'Choose a file',
+      keyNoFileYet: 'No file chosen',
+      keyWorking: 'One moment...',
+      keyShareNote: 'Giving your keys to a colleague means they spend on your account. Send the file and the password by two different means (email for one, a text message for the other). To cut them off, create a new key at the provider.',
       model: 'Model',
       localModels: 'On your own machine, free (a click runs it here)',
       openBadge: 'Open',
@@ -395,7 +426,7 @@
       switchConfirm: 'Switch to {p} to use this model? The page reloads; your settings and images are kept.',
       needKeyFor: 'Paste your {p} key, then Save, to use this model.',
       balance: 'Balance',
-      balanceNone: 'balance not given by the API',
+      balanceNone: 'not given by the API',
       balanceNoRight: 'this key cannot read the balance',
       balanceNoKey: 'no key',
       balanceError: 'balance unavailable',
@@ -519,12 +550,16 @@
       provAll: 'Tous',
       provWindow: 'Fournisseurs',
       provGroupReady: 'Prêts',
+      totalLabel: 'Solde total',
+      totalPick: 'Cliquez sur un fournisseur pour le retirer du total, ou le remettre.',
+      totalCounted: 'Compté : {list}.',
+      totalEstimated: "Les crédits de {list} sont convertis en dollars, d'où le ≈.",
+      totalExact: 'Montant exact, tel que donné par chaque fournisseur.',
+      totalMissing: 'Non compté (solde inconnu) : {list}.',
       provGroupAdd: 'À ajouter',
       provFind: 'Chercher un fournisseur...',
       provCount: '{n} modèles',
       provCount1: '1 modèle',
-      provUse: 'Utiliser pour {m}',
-      provUsed: 'Utilisé pour {m}',
       provModels: 'Voir ses modèles',
       provBack: 'Tous les fournisseurs',
       provNone: 'Aucun fournisseur ne correspond.',
@@ -581,7 +616,7 @@
       refModes: { sheet: 'planche de ce perso', inspire: "s'en inspirer" },
       payeeTip: 'Ces images sont faites et facturées par {p}.',
       payeeFree: 'Ces images sont faites sur votre machine, gratuitement.',
-      localSteps: ['Installez ComfyUI Desktop (gratuit) depuis {link}, puis lancez-le.', 'Laissez-le ouvert en arrière-plan : le point en haut passe au vert.', 'Ouvrez la fenêtre Modèle, choisissez « Votre machine » et cliquez sur « Installer » sur le modèle voulu : sa taille est indiquée, une seule fois. Z-Image Turbo peut aussi être installé ci-dessous ({gb} Go).'],
+      localSteps: ['Installez ComfyUI Desktop (gratuit) depuis {link}, puis lancez-le.', 'Laissez-le ouvert en arrière-plan : le point en haut passe au vert.', 'Ouvrez la fenêtre Modèle, choisissez « Votre machine » et cliquez sur « Installer » sur le modèle voulu : sa taille est indiquée, une seule fois.'],
       localNoComfy: 'ComfyUI ne répond pas à cette adresse. Lancez-le, puis rouvrez ce panneau.',
       localReady: 'Z-Image Turbo est installé dans ComfyUI. Vous pouvez générer gratuitement.',
       localMissing: 'Fichiers manquants pour Z-Image Turbo :',
@@ -591,7 +626,7 @@
       installError: "L'installation a échoué : ",
       comfyDirLabel: 'Dossier ComfyUI (seulement si demandé)',
       hfLabel: "Jeton Hugging Face (seulement pour les modèles qui demandent d'accepter une licence)",
-      hfHelp: '1. Créez un compte gratuit sur huggingface.co. 2. Ouvrez la page du modèle et acceptez sa licence (un clic). 3. Créez un jeton « read » avec le lien ci-dessous, collez-le ici, puis Enregistrer. Kara télécharge ensuite le modèle pour vous.',
+      hfHelp: ['Créez un compte gratuit sur huggingface.co.', 'Ouvrez la page du modèle et acceptez sa licence (un clic).', 'Créez un jeton « read » avec le lien ci-dessous, collez-le ici, puis Enregistrer. Kara télécharge ensuite le modèle pour vous.'],
       hfLink: 'Créer un jeton Hugging Face',
       hfSaved: 'Un jeton est enregistré. Tapez-en un nouveau pour le remplacer.',
       comfyDirAsk: "ComfyUI ne dit pas où sont ses dossiers : indiquez le dossier ComfyUI ci-dessous, puis Enregistrer.",
@@ -763,7 +798,7 @@
       keySaved: 'Une clé est enregistrée. Tapez-en une nouvelle pour la remplacer.',
       keyNone: 'Collez votre clé ici',
       keyOwn: 'Votre clé {p}',
-      getKey: 'Pas encore de clé ? Créez-la ici',
+      getKey: 'Créer une clé',
       remember: 'Retenir sur cet appareil',
       byokNote: "Votre clé part avec chaque génération sur une connexion chiffrée, sert pour cet appel seulement et n'est jamais stockée sur le serveur.",
       localNote: "Enregistrée dans le fichier .env de votre machine. La clé n'est plus jamais affichée.",
@@ -771,6 +806,33 @@
       forget: 'Oublier ma clé',
       savedOk: 'Enregistré.',
       forgotOk: 'Clé retirée de votre machine.',
+      keySafetyWeb: "Conseil : mettez un plafond de dépense chez chaque fournisseur quand c'est possible, et ne rechargez pas trop d'un coup. Sur un ordinateur partagé, décochez « Retenir sur cet appareil ».",
+      keySafetyLocal: "Conseil : votre clé est rangée sur cet ordinateur, lisible par qui l'utilise. Mettez un plafond de dépense chez chaque fournisseur quand c'est possible, et ne rechargez pas trop d'un coup. Avant de prêter l'ordinateur, utilisez « Oublier ma clé ».",
+      keyFileBtn: 'Exporter ou importer les clés',
+      keyFileTitle: 'Emporter vos clés ailleurs',
+      keyFileIntro: "Mettez vos clés dans un fichier verrouillé par un mot de passe, pour les retrouver sur un autre ordinateur ou les donner à un collègue. Le fichier est verrouillé chez vous : ni les clés ni le mot de passe ne passent par nos serveurs.",
+      keyExportHead: 'Exporter',
+      keyExportPick: 'Clés à mettre dans le fichier',
+      keyExportNone: 'Aucune clé enregistrée ici pour le moment.',
+      keyPassword: 'Mot de passe (12 caractères minimum)',
+      keyPassword2: 'Le même mot de passe, encore une fois',
+      keyExportGo: 'Télécharger le fichier',
+      keyExportOk: "Fichier prêt, {n} clé(s). Gardez le mot de passe ailleurs que le fichier : sans lui, personne ne peut l'ouvrir, pas même nous.",
+      keyImportHead: 'Importer',
+      keyImportFile: 'Fichier de clés',
+      keyImportPassword: 'Mot de passe',
+      keyImportGo: 'Importer les clés',
+      keyImportOk: 'Importées : {list}.',
+      keyImportEmpty: 'Ce fichier ne contient aucune clé connue de Kara.',
+      keyPassShort: 'Le mot de passe doit faire au moins 12 caractères.',
+      keyPassDiffer: 'Les deux mots de passe ne sont pas identiques.',
+      keyBadPass: 'Mauvais mot de passe, ou le fichier a été modifié.',
+      keyBadFile: "Ce n'est pas un fichier de clés Kara.",
+      keyNoFile: "Choisissez d'abord le fichier.",
+      keyPickFile: 'Choisir un fichier',
+      keyNoFileYet: 'Aucun fichier choisi',
+      keyWorking: 'Un instant...',
+      keyShareNote: "Donner vos clés à un collègue, c'est le laisser dépenser sur votre compte. Envoyez le fichier et le mot de passe par deux moyens différents (l'un par mail, l'autre par SMS). Pour lui couper l'accès, créez une nouvelle clé chez le fournisseur.",
       model: 'Modèle',
       localModels: 'Sur votre machine, gratuit (un clic le lance ici)',
       openBadge: 'Libre',
@@ -789,7 +851,7 @@
       switchConfirm: 'Passer sur {p} pour utiliser ce modèle ? La page se recharge, vos réglages et vos images sont gardés.',
       needKeyFor: 'Collez votre clé {p}, puis Enregistrer, pour utiliser ce modèle.',
       balance: 'Solde',
-      balanceNone: "solde non donné par l'API",
+      balanceNone: "non donné par l'API",
       balanceNoRight: "cette clé ne peut pas lire le solde",
       balanceNoKey: 'pas de clé',
       balanceError: 'solde indisponible',
@@ -4501,7 +4563,7 @@ function addFaceDownload(root) {
       $('provDlg').showModal();
       noKeyboard();
     }
-    $('provTools').replaceChildren(moneyButtons());
+    $('provTools').replaceChildren(moneyButtons(), keyFileButton());
     renderSettings();
     $('settingsResult').textContent = message;
     $('provDetail').scrollTop = 0;
@@ -4645,6 +4707,15 @@ function addFaceDownload(root) {
     return when ? when.seconds : Infinity;
   }
   // $ or credits, in the models window (for the providers that count in credits) and in the providers window.
+  // Opens the window that exports and imports the keys (a file locked with a password).
+  function keyFileButton() {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ghost small keyfile-open';
+    b.textContent = t('keyFileBtn');
+    b.addEventListener('click', openKeyFile);
+    return b;
+  }
   function moneyButtons() {
     const row = document.createElement('span');
     row.className = 'tile-size model-sort model-money';
@@ -6465,6 +6536,10 @@ function addFaceDownload(root) {
     list.textContent = '';
     const q = $('provFind').value.trim().toLowerCase();
     const ids = SHOWN.filter((p) => providersHere().includes(p) && (!q || `${p} ${shortName(p)} ${STR[lang].providers[p].join(' ')}`.toLowerCase().includes(q)));
+    if (!q) {
+      const total = totalCard();
+      if (total) list.append(total);
+    }
     for (const [title, group] of [[t('provGroupReady'), ids.filter(isReady)], [t('provGroupAdd'), ids.filter((p) => !isReady(p))]]) {
       if (!group.length) continue;
       const h = document.createElement('p');
@@ -6514,6 +6589,96 @@ function addFaceDownload(root) {
     list.scrollTop = at;
   }
 
+  // What is left in all, in dollars: dollar balances as they are, credits at their known rate (CREDIT_USD, or the
+  // provider's own dollar figure). A provider whose balance cannot be read is named, not guessed.
+  // Providers left out of the total by a click on their name, kept on this device.
+  const totalSkipped = () => {
+    try {
+      const list = JSON.parse(read('kara-total-skip') || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (err) {
+      return [];
+    }
+  };
+
+  function totalBalance() {
+    let usd = 0;
+    const converted = []; // providers whose credits were turned into dollars
+    const skipped = totalSkipped();
+    const counted = [];
+    const left = [];
+    const missing = [];
+    for (const p of SHOWN.filter((x) => x !== 'local' && providersHere().includes(x) && isReady(x))) {
+      const b = balances[p];
+      if (!b || !Number.isFinite(b.amount)) {
+        if (b) missing.push(shortName(p));
+        continue;
+      }
+      if (b.unit === 'credits') {
+        if (!CREDIT_USD[p]) {
+          missing.push(shortName(p));
+          continue;
+        }
+        if (skipped.includes(p)) left.push(p);
+        else {
+          usd += b.amount * CREDIT_USD[p];
+          converted.push(shortName(p));
+        }
+      } else if (!b.unit || b.unit === 'USD') {
+        if (skipped.includes(p)) left.push(p);
+        else usd += b.amount;
+      } else {
+        missing.push(shortName(p));
+        continue;
+      }
+      if (!skipped.includes(p)) counted.push(p);
+    }
+    return { usd, estimated: converted.length > 0, converted, counted, left, missing };
+  }
+
+  function totalCard() {
+    const { usd, estimated, converted, counted, left, missing } = totalBalance();
+    if (counted.length + left.length < 2) return null;
+    const card = document.createElement('div');
+    card.className = 'prov-total';
+    const label = document.createElement('span');
+    label.textContent = t('totalLabel');
+    const value = document.createElement('strong');
+    // ≈ when credits were turned into dollars at an estimated rate, = when every figure is the provider's own.
+    value.textContent = `${estimated ? '≈' : '='} ${new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD' }).format(usd)}`;
+    card.append(label, value);
+    // One button per provider: pressed = counted. A click takes it out of the total, or puts it back.
+    const chips = document.createElement('span');
+    chips.className = 'prov-total-chips';
+    chips.setAttribute('role', 'group');
+    chips.setAttribute('aria-label', t('totalPick'));
+    for (const p of SHOWN.filter((x) => counted.includes(x) || left.includes(x))) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      // The provider's logo, its name on hover (and for screen readers).
+      b.append(logo(p, shortName(p).slice(0, 2), 'big'));
+      b.title = shortName(p);
+      b.setAttribute('aria-label', shortName(p));
+      b.setAttribute('aria-pressed', counted.includes(p) ? 'true' : 'false');
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const skip = totalSkipped().filter((x) => x !== p);
+        if (counted.includes(p)) skip.push(p);
+        store('kara-total-skip', JSON.stringify(skip));
+        renderProviderRows(currentSettings());
+      });
+      chips.append(b);
+    }
+    card.append(chips);
+    card.title = [t('totalPick'), t('totalCounted').replace('{list}', counted.map(shortName).join(', ')), estimated ? t('totalEstimated').replace('{list}', converted.join(', ')) : t('totalExact'), missing.length ? t('totalMissing').replace('{list}', missing.join(', ')) : ''].filter(Boolean).join('\n');
+    if (missing.length) {
+      const note = document.createElement('small');
+      note.textContent = t('totalMissing').replace('{list}', missing.join(', '));
+      card.append(note);
+    }
+    return card;
+  }
+
   // The page of one provider: its name, what is left, and what can be done with it.
   function renderProviderHead(provider) {
     const head = $('provHead');
@@ -6531,11 +6696,12 @@ function addFaceDownload(root) {
       const b = balances[provider];
       left.textContent = provider === 'local' ? t('free') : b ? `${t('balance')}${lang === 'fr' ? ' : ' : ': '}${formatBalance(b, true)}` : '';
       left.classList.toggle('on', !!(b && (b.free || Number.isFinite(b.amount))));
+      // No figure from the provider: said in blue, as information rather than a fault.
+      left.classList.toggle('info', !!(b && b.error));
       words.append(left);
     }
     head.append(logo(provider, shortName(provider).slice(0, 2), 'big'), words);
     $('providerDesc').textContent = STR[lang].providers[provider][1];
-    if (!isReady(provider)) return;
     const button = (text, act) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -6545,19 +6711,12 @@ function addFaceDownload(root) {
       actions.append(b);
       return b;
     };
-    const cur = modelById(state.model);
-    if (cur && cur.engines && cur.engines[provider]) {
-      const now = provider === userProvider;
-      const use = button(t(now ? 'provUsed' : 'provUse').replace('{m}', cur.name), () => {
-        useProvider(provider);
-        $('provDlg').close();
-      });
-      use.disabled = now;
-    }
+    // Its models can be looked at before any key is saved.
     button(t('provModels'), () => openModels(provider));
+    if (!isReady(provider)) return;
     if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount))) {
       const a = document.createElement('a');
-      a.className = 'key-link';
+      a.className = 'ghost small key-btn';
       a.href = BALANCE_PAGES[provider];
       a.target = '_blank';
       a.rel = 'noopener';
@@ -6600,7 +6759,7 @@ function addFaceDownload(root) {
     if (!top) {
       top = document.createElement('a');
       top.id = 'topUpLink';
-      top.className = 'key-link';
+      top.className = 'ghost small key-btn';
       top.target = '_blank';
       top.rel = 'noopener';
       $('keyLink').after(top);
@@ -6608,10 +6767,14 @@ function addFaceDownload(root) {
     top.hidden = !TOPUP_PAGES[provider] || !saved;
     top.href = TOPUP_PAGES[provider] || '#';
     top.textContent = `${t('topUp')} ↗`;
+    $('keyButtons').hidden = $('keyLink').hidden && top.hidden;
     $('rememberRow').hidden = !info.byok;
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
     $('saveSettings').hidden = !(info.editable || info.byok);
+    // A short safety tip wherever a key is typed: spending limits, shared computers.
+    $('keySafety').hidden = $('keyRow').hidden;
+    $('keySafety').textContent = info.byok ? t('keySafetyWeb') : t('keySafetyLocal');
     syncProvMenu();
   }
 
@@ -6657,6 +6820,246 @@ function addFaceDownload(root) {
     afterKeysChanged();
   }
 
+  /* ---------- Key file: export and import the keys, locked with a password ---------- */
+
+  // Same format as lib/keyfile.js on the installed app: AES-256-GCM, key from the password by PBKDF2-SHA256.
+  // Online, the page locks and opens the file itself (Web Crypto): the keys never leave this browser.
+  // On your own machine, the server does it, because only it holds the keys (.env).
+  const KEYFILE_MIN = 12;
+  const KEYFILE_ITERATIONS = 600000;
+  const toB64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  const fromB64 = (text) => Uint8Array.from(atob(String(text || '')), (c) => c.charCodeAt(0));
+
+  async function keyFileAes(password, salt, iterations) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(password).normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+
+  async function lockKeys(list, password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const aes = await keyFileAes(password, salt, KEYFILE_ITERATIONS);
+    const text = new TextEncoder().encode(JSON.stringify({ keys: list, made: new Date().toISOString() }));
+    const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, text);
+    return { kara: 'keys', v: 1, kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: KEYFILE_ITERATIONS, salt: toB64(salt) }, cipher: { name: 'AES-GCM', iv: toB64(iv) }, data: toB64(data) };
+  }
+
+  async function unlockKeys(file, password) {
+    const bad = () => Object.assign(new Error(t('keyBadFile')), { code: 'notfile' });
+    if (!file || file.kara !== 'keys' || file.v !== 1 || !file.kdf || !file.cipher || typeof file.data !== 'string') throw bad();
+    const iterations = Number(file.kdf.iterations);
+    if (file.kdf.name !== 'PBKDF2' || file.kdf.hash !== 'SHA-256' || file.cipher.name !== 'AES-GCM' || !(iterations >= 100000 && iterations <= 5000000)) throw bad();
+    let salt, iv, data;
+    try {
+      [salt, iv, data] = [fromB64(file.kdf.salt), fromB64(file.cipher.iv), fromB64(file.data)];
+    } catch (err) {
+      throw bad();
+    }
+    if (salt.length < 16 || iv.length !== 12 || data.length < 17) throw bad();
+    let text;
+    try {
+      const aes = await keyFileAes(password, salt, iterations);
+      text = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aes, data));
+    } catch (err) {
+      throw Object.assign(new Error(t('keyBadPass')), { code: 'password' });
+    }
+    const out = {};
+    let content;
+    try {
+      content = JSON.parse(text);
+    } catch (err) {
+      throw bad();
+    }
+    for (const [p, raw] of Object.entries((content && content.keys) || {})) {
+      const key = typeof raw === 'string' ? raw.trim() : '';
+      if (BYOK.includes(p) && key && key.length <= 300 && !/\s/.test(key)) out[p] = key;
+    }
+    return out;
+  }
+
+  // Providers whose key can go in a file, and whether one is saved here now.
+  function keyFileProviders() {
+    const info = state.cfg.settings || {};
+    if (info.byok) return BYOK.map((p) => [p, !!keys[p]]);
+    const has = info.hasKey || {};
+    return Object.keys(has).filter((p) => p !== 'cloud' && p !== 'local').map((p) => [p, !!has[p]]);
+  }
+
+  const providerName = (p) => (STR[lang].providers[p] || STR.en.providers[p] || [p])[0];
+
+  function openKeyFile() {
+    const info = state.cfg.settings || {};
+    const online = !!info.byok;
+    const body = $('keyFileBody');
+    body.textContent = '';
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
+    const field = (label, type) => {
+      const row = el('label', 'field-row');
+      const input = document.createElement('input');
+      input.type = type;
+      input.autocomplete = type === 'password' ? 'new-password' : 'off';
+      input.spellcheck = false;
+      row.append(el('span', '', label), input);
+      return [row, input];
+    };
+    const result = () => {
+      const p = el('p', 'menu-note keyfile-result');
+      p.setAttribute('role', 'status');
+      return p;
+    };
+
+    body.append(el('h2', 'keyfile-title', t('keyFileTitle')), el('p', 'about-text', t('keyFileIntro')));
+
+    // Export: tick the keys, a password twice, download.
+    const ex = el('section', 'keyfile-part');
+    ex.append(el('h3', '', t('keyExportHead')));
+    const saved = keyFileProviders().filter(([, has]) => has);
+    const ticks = [];
+    if (!saved.length) ex.append(el('p', 'menu-note', t('keyExportNone')));
+    else {
+      ex.append(el('p', 'menu-note', t('keyExportPick')));
+      const box = el('div', 'keyfile-ticks');
+      for (const [p] of saved) {
+        const row = el('label', 'check');
+        const tick = document.createElement('input');
+        tick.type = 'checkbox';
+        tick.checked = true;
+        tick.value = p;
+        ticks.push(tick);
+        row.append(tick, el('span', '', providerName(p)));
+        box.append(row);
+      }
+      const [r1, pass1] = field(t('keyPassword'), 'password');
+      const [r2, pass2] = field(t('keyPassword2'), 'password');
+      const go = el('button', 'primary small', t('keyExportGo'));
+      go.type = 'button';
+      const said = result();
+      go.addEventListener('click', async () => {
+        const chosen = ticks.filter((x) => x.checked).map((x) => x.value);
+        if (!chosen.length) return;
+        if (pass1.value.length < KEYFILE_MIN) return (said.textContent = t('keyPassShort'));
+        if (pass1.value !== pass2.value) return (said.textContent = t('keyPassDiffer'));
+        said.textContent = t('keyWorking');
+        go.disabled = true;
+        try {
+          let file;
+          if (online) file = await lockKeys(Object.fromEntries(chosen.map((p) => [p, keys[p]])), pass1.value);
+          else file = (await postJson('/api/keys/export', { providers: chosen, password: pass1.value })).file;
+          const blob = new Blob([`${JSON.stringify(file, null, 2)}\n`], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${lang === 'fr' ? 'kara-cles' : 'kara-keys'}-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+          pass1.value = '';
+          pass2.value = '';
+          said.textContent = t('keyExportOk').replace('{n}', chosen.length);
+        } catch (err) {
+          said.textContent = err.code === 'short' ? t('keyPassShort') : err.message;
+        } finally {
+          go.disabled = false;
+        }
+      });
+      ex.append(box, r1, r2, go, said);
+    }
+
+    // Import: the file, its password, and online whether to remember the keys on this device.
+    const im = el('section', 'keyfile-part');
+    im.append(el('h3', '', t('keyImportHead')));
+    // The browser's own file button speaks the system's language and ignores the page's style: a button of ours opens it.
+    const fr = el('div', 'field-row');
+    const picker = document.createElement('input');
+    picker.type = 'file';
+    picker.accept = '.json,application/json';
+    picker.hidden = true;
+    const pickRow = el('div', 'keyfile-pick');
+    const pick = el('button', 'ghost small', t('keyPickFile'));
+    pick.type = 'button';
+    const picked = el('span', 'keyfile-picked', t('keyNoFileYet'));
+    pick.addEventListener('click', () => picker.click());
+    picker.addEventListener('change', () => {
+      const f = picker.files && picker.files[0];
+      picked.textContent = f ? f.name : t('keyNoFileYet');
+      picked.classList.toggle('on', !!f);
+    });
+    pickRow.append(pick, picked, picker);
+    fr.append(el('span', '', t('keyImportFile')), pickRow);
+    const [pr, pass] = field(t('keyImportPassword'), 'password');
+    pass.autocomplete = 'current-password';
+    im.append(fr, pr);
+    let remember = null;
+    if (online) {
+      const row = el('label', 'check');
+      remember = document.createElement('input');
+      remember.type = 'checkbox';
+      remember.checked = true;
+      row.append(remember, el('span', '', t('remember')));
+      im.append(row);
+    }
+    const go = el('button', 'primary small', t('keyImportGo'));
+    go.type = 'button';
+    const said = result();
+    go.addEventListener('click', async () => {
+      const chosen = picker.files && picker.files[0];
+      if (!chosen) return (said.textContent = t('keyNoFile'));
+      said.textContent = t('keyWorking');
+      go.disabled = true;
+      try {
+        let file;
+        try {
+          file = chosen.size > 100000 ? null : JSON.parse(await chosen.text());
+        } catch (err) {
+          file = null;
+        }
+        if (!file) throw new Error(t('keyBadFile'));
+        let names;
+        if (online) {
+          const got = await unlockKeys(file, pass.value);
+          names = Object.keys(got);
+          for (const p of names) storeKey(p, got[p], remember.checked);
+        } else {
+          let r;
+          try {
+            r = await postJson('/api/keys/import', { file, password: pass.value });
+          } catch (err) {
+            if (err.code === 'password' || /password/i.test(err.message)) throw new Error(t('keyBadPass'));
+            if (err.code === 'notfile' || /not a Kara key file/i.test(err.message)) throw new Error(t('keyBadFile'));
+            throw err;
+          }
+          names = r.imported;
+          state.cfg.settings = r.settings;
+        }
+        pass.value = '';
+        picker.value = '';
+        picked.textContent = t('keyNoFileYet');
+        picked.classList.remove('on');
+        said.textContent = names.length ? t('keyImportOk').replace('{list}', names.map(providerName).join(', ')) : t('keyImportEmpty');
+        if (names.length) {
+          renderSettings();
+          afterKeysChanged();
+        }
+      } catch (err) {
+        said.textContent = err.message;
+      } finally {
+        go.disabled = false;
+      }
+    });
+    im.append(go, said);
+
+    const close = el('button', 'ghost small about-close', t('close'));
+    close.type = 'button';
+    close.addEventListener('click', () => $('keyFile').close());
+    body.append(ex, im, el('p', 'menu-note', t('keyShareNote')), close);
+    $('keyFile').showModal();
+  }
+
   /* ---------- ComfyUI on this computer: short how-to, model files, one-click install ---------- */
 
   let localTimer = null;
@@ -6688,21 +7091,13 @@ function addFaceDownload(root) {
         a.textContent = 'comfy.org/download';
         li.append(a, after);
       }
-      li.classList.toggle('done', st.comfy && (i < 2 || !missingGb));
+      li.classList.toggle('done', !!st.comfy && i < 2);
       steps.appendChild(li);
     });
-    const missing = (st.files || []).filter((f) => !f.present);
-    $('localState').textContent = !st.comfy ? t('localNoComfy') : missing.length ? t('localMissing') : t('localReady');
+    $('localState').textContent = !st.comfy ? t('localNoComfy') : '';
     const files = $('localFiles');
     files.textContent = '';
-    if (st.comfy) {
-      for (const f of st.files || []) {
-        const li = document.createElement('li');
-        li.className = f.present ? 'ok' : '';
-        li.textContent = `${f.present ? '✓' : '·'} ${f.folder}/${f.file} (${f.gb.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${lang === 'fr' ? 'Go' : 'GB'})`;
-        files.appendChild(li);
-      }
-    }
+    // The files of one model are listed in the Model window, where each model is installed: not here.
     const p = st.progress || {};
     const running = p.state === 'running';
     $('hfBox').hidden = false;
@@ -6711,7 +7106,7 @@ function addFaceDownload(root) {
     if (!$('comfyDir').value) $('comfyDir').value = (state.cfg.settings && state.cfg.settings.comfyDir) || '';
     $('comfyDir').placeholder = 'D:\\AI\\ComfyUI';
     if (st.comfy && !st.canInstall) $('localState').textContent = t('comfyDirAsk');
-    $('installModel').hidden = !(st.comfy && st.canInstall && missing.length) || running;
+    $('installModel').hidden = true;
     $('installModel').textContent = t('installModel').replace('{gb}', size);
     $('localProgress').hidden = !running && p.state !== 'error' && !(p.state === 'done' && p.model);
     const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
@@ -7024,7 +7419,12 @@ function addFaceDownload(root) {
     $('viewerClose').textContent = t('close');
     $('comfyDirLabel').textContent = t('comfyDirLabel');
     $('hfLabel').textContent = t('hfLabel');
-    $('hfHelp').textContent = t('hfHelp');
+    // One step per line.
+    $('hfHelp').replaceChildren(...t('hfHelp').map((text) => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      return li;
+    }));
     $('hfLink').textContent = `${t('hfLink')} ↗`;
     labelWith($('aboutBtn'), 'info', t('about'));
     $('mcpBtn').textContent = '';
@@ -7798,6 +8198,9 @@ function addFaceDownload(root) {
     $('provDlg').addEventListener('close', () => {
       $('apiKey').value = '';
       pendingProvider = null;
+    });
+    $('keyFile').addEventListener('click', (e) => {
+      if (e.target === $('keyFile')) $('keyFile').close();
     });
     $('about').addEventListener('click', (e) => {
       if (e.target === $('about')) $('about').close();

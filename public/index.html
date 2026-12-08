@@ -241,16 +241,17 @@
             <label class="field-row" id="comfyDirRow" hidden><span id="comfyDirLabel"></span><input type="text" id="comfyDir" spellcheck="false" autocomplete="off"></label>
             <div class="hfbox" id="hfBox" hidden>
               <label class="field-row"><span id="hfLabel"></span><input type="text" class="secret" id="hfToken" spellcheck="false" autocomplete="off" autocapitalize="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></label>
-              <p class="menu-note" id="hfHelp"></p>
-              <a class="key-link" id="hfLink" href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank" rel="noopener"></a>
+              <ol class="menu-note hf-steps" id="hfHelp"></ol>
+              <a class="ghost small key-btn" id="hfLink" href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank" rel="noopener"></a>
             </div>
             <div class="local-progress" id="localProgress" hidden><div class="bar"><i></i></div><p class="menu-note" id="localProgressText"></p></div>
             <button class="ghost small" id="installModel" type="button" hidden></button>
           </div>
           <label class="field-row" id="keyRow"><span id="keyLabel"></span><input type="text" class="secret" id="apiKey" spellcheck="false" autocomplete="off" autocapitalize="off" data-1p-ignore data-lpignore="true" data-bwignore="true" data-form-type="other"></label>
-          <a class="key-link" id="keyLink" target="_blank" rel="noopener"></a>
+          <div class="key-buttons" id="keyButtons"><a class="ghost small key-btn" id="keyLink" target="_blank" rel="noopener"></a></div>
           <label class="check" id="rememberRow"><input type="checkbox" id="rememberKey" checked><span id="rememberLabel"></span></label>
           <p class="menu-note" id="settingsNote"></p>
+          <p class="menu-note key-safety" id="keySafety" hidden></p>
           <p class="menu-note" id="settingsResult" role="status"></p>
           <div class="settings-actions">
             <button class="ghost small" id="forgetKey" type="button"></button>
@@ -259,6 +260,10 @@
         </div>
       </div>
     </div>
+  </dialog>
+
+  <dialog class="about" id="keyFile">
+    <div class="about-body" id="keyFileBody"></div>
   </dialog>
 
   <dialog class="about" id="mcp">

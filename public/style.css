@@ -1395,3 +1395,35 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
   .prov-back{display:block}
   .prov-detail .field-row input{font-size:16px}
 }
+
+/* Key file window: export and import the keys, locked with a password */
+.keyfile-title{margin:0;font:600 20px/1.3 var(--corps);color:var(--txt)}
+.keyfile-part{display:grid;gap:10px;justify-items:stretch;padding-top:14px;border-top:1px solid var(--bord)}
+.keyfile-part h3{margin:0;font:600 15px var(--corps);color:var(--txt)}
+.keyfile-part > button{justify-self:start}
+.keyfile-ticks{display:flex;flex-wrap:wrap;gap:8px 16px}
+.keyfile-part input[type=file]{padding:7px 10px;font-size:13px}
+.keyfile-result:empty{display:none}
+.keyfile-open{white-space:nowrap}
+.key-safety{border-left:2px solid var(--accent);padding-left:10px}
+.keyfile-pick{display:flex;align-items:center;gap:12px;min-width:0}
+.keyfile-picked{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--txt-60)}
+.keyfile-picked.on{color:var(--txt)}
+.prov-total{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;margin:0 0 12px;padding:12px;border:1px solid var(--bord);border-radius:12px;background:var(--bg)}
+.prov-total > span:first-child{font:500 12px var(--corps);color:var(--txt-60)}
+.prov-total strong{font:600 18px var(--corps);color:var(--txt)}
+.prov-total small{grid-column:1 / -1;font-size:11px;color:var(--txt-60)}
+.keyfile-part .menu-note{margin:0}
+.hf-steps{margin:0;padding-left:18px;display:grid;gap:2px}
+.prov-total-chips{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.prov-total-chips button{display:grid;place-items:center;padding:3px;border:2px solid transparent;border-radius:11px;background:none;cursor:pointer;opacity:.35;filter:grayscale(1);transition:opacity .15s,filter .15s,border-color .15s}
+.prov-total-chips button[aria-pressed="true"]{opacity:1;filter:none;border-color:rgba(62,207,96,.7)}
+.prov-total-chips button:hover{opacity:1}
+.prov-total-chips .logo{margin:0}
+
+.key-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.key-buttons[hidden]{display:none}
+.key-btn{text-decoration:none;justify-self:start;align-self:flex-start}
+.key-btn:hover{color:var(--txt);border-color:rgba(62,207,96,.55)}
+#hfLink{margin-top:8px}
+.prov-words small.info{color:#6cb6ff}
