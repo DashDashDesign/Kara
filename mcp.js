@@ -152,7 +152,7 @@ const TOOLS = [
         selection: { type: 'object', description: SELECTION_HELP },
         extra: { type: 'string', description: 'Free extra details added to the prompt.' },
         model: { type: 'string', description: 'Model id (see kara_status). Default: Z-Image Turbo.' },
-        provider: { type: 'string', enum: ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata'], description: 'Where the image is made. Default local.' },
+        provider: { type: 'string', enum: ['local', 'router', 'kie', 'fal', 'magnific', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'toapis', 'acedata', 'openrouter'], description: 'Where the image is made. Default local.' },
         seed: { type: 'integer', description: 'Same seed and same choices give the same image. Default random. Only used when the image is made without the Kara window (in_app false or no window open).' },
         in_app: { type: 'boolean', description: 'Default true: use the open Kara window when there is one. False: make the image without it (then seed is used).' },
         quote_id: { type: 'string', description: 'For a paid provider only: the id given by the quote, to pass after the user has said yes to that quote.' },

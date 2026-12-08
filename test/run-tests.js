@@ -1229,6 +1229,20 @@ async function main() {
       assert.equal(mystic.aspect_ratio, 'widescreen_16_9');
       assert.equal(mystic.reference_images, undefined);
     });
+    await check('more providers: a key typed in the window is really written in the .env file', async () => {
+      const env = require('../lib/env');
+      const file = path.join(require('os').tmpdir(), `kara-env-${process.pid}`);
+      const names = MORE.map((p) => SPECS[p].env);
+      const before = names.map((n) => process.env[n]);
+      try {
+        env.save(Object.fromEntries(names.map((n) => [n, 'abc123'])), file);
+        const written = fs.readFileSync(file, 'utf8');
+        for (const n of names) assert.ok(written.includes(`${n}=abc123`), `${n} is dropped when saved`);
+      } finally {
+        names.forEach((n, i) => { if (before[i] === undefined) delete process.env[n]; else process.env[n] = before[i]; });
+        fs.rmSync(file, { force: true });
+      }
+    });
     await check('openrouter: a job is asked for, images go as data URLs, no balance is read', async () => {
       const s = await make('openrouter', { selection: { layout: 'sheet' }, model: 'nano-banana-pro', refs: [png], refMode: 'sheet', render: { ratio: 'auto', resolution: '2k' } });
       assert.equal(s.route, '/images/jobs');
