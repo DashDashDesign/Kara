@@ -1362,7 +1362,7 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .keyfile-picked{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:var(--txt-60)}
 .keyfile-picked.on{color:var(--txt)}
 .prov-total{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 12px;margin:0 0 12px;padding:12px;border:1px solid var(--bord);border-radius:12px;background:var(--bg)}
-.prov-total span{font:500 12px var(--corps);color:var(--txt-60)}
+.prov-total > span:first-child{font:500 12px var(--corps);color:var(--txt-60)}
 .prov-total strong{font:600 18px var(--corps);color:var(--txt)}
 .prov-total small{grid-column:1 / -1;font-size:11px;color:var(--txt-60)}
 .keyfile-part .menu-note{margin:0}
