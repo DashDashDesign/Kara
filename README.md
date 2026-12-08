@@ -18,6 +18,8 @@ It runs on **your own ComfyUI** for free, on **Comfy Router** with your Comfy ke
 - **Made for iteration.** Named history with undo and redo, batches of up to 4 images, seed control, a gallery with favourites and batches, a full screen viewer with zoom and minimap, and a one-file export of the whole session (images included).
 - **Bilingual** (English and French), works on desktop, tablet and phone.
 
+![The models window: 72 models with their price and render time, filtered by maker or provider](docs/kara-models.jpg)
+
 ![The face editor in profile: drag the points, the sliders and the prompt follow](docs/kara-face-editor.jpg)
 
 ## Built on the Comfy Developer Platform

@@ -233,7 +233,7 @@ async function quoteFor(args, provider) {
   const usd = priceUsd(engine, provider, size);
   const id = Math.random().toString(36).slice(2, 8);
   quotes.set(id, { provider, model: modelId, at: Date.now() });
-  const price = usd === null ? 'not known in advance (Kara measures it after the image)' : usd === 0 ? 'free' : `about ${usd.toFixed(2)} USD per image`;
+  const price = usd === null ? 'not known in advance (Kara measures it after the image)' : usd === 0 ? 'free' : `about ${usd.toFixed(usd < 0.1 ? 3 : 2)} USD per image`;
   return [
     {
       type: 'text',
