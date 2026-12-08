@@ -1041,7 +1041,7 @@
   const LOGO_DOMAINS = {
     kie: 'kie.ai', fal: 'fal.ai', magnific: 'magnific.com', cloud: 'comfy.org', router: 'comfy.org', local: 'comfy.org',
     wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com', acedata: 'acedata.cloud',
-    Meta: 'meta.com', KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
+    MT: 'meta.com', KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
     ZI: 'tongyi.aliyun.com', QW: 'qwen.ai', FX: 'bfl.ai', NB: 'gemini.google.com', GPT: 'openai.com', SD: 'seed.bytedance.com', KR: 'krea.ai', ID: 'ideogram.ai', HD: 'hidream.ai',
   };
   function logo(id, text, cls = '') {
@@ -4497,7 +4497,7 @@ function addFaceDownload(root) {
   let modelMaker = 'all';
   const MAKERS = {
     FX: 'Black Forest Labs', SD: 'ByteDance (Seedream)', NB: 'Google', GPT: 'OpenAI', QW: 'Qwen (Alibaba)', ZI: 'Z-Image (Alibaba)', ID: 'Ideogram', IA: 'ImagineArt',
-    KR: 'Krea', RC: 'Recraft', MG: 'Magnific', MO: 'MOSS (OpenMOSS)', HD: 'HiDream', MJ: 'Midjourney', KL: 'Kling', MM: 'MiniMax', GK: 'xAI', MS: 'Microsoft',
+    KR: 'Krea', RC: 'Recraft', MG: 'Magnific', MO: 'MOSS (OpenMOSS)', HD: 'HiDream', MJ: 'Midjourney', KL: 'Kling', MM: 'MiniMax', GK: 'xAI', MS: 'Microsoft', MT: 'Meta',
   };
   const makerName = (f) => MAKERS[f] || f;
   // The maker of an added model is a name typed by hand: matched to a known maker when it is one, else listed as it is.

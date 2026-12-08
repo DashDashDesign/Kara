@@ -7312,6 +7312,69 @@
         }
       },
       "family": "MG"
+    },
+    {
+      "id": "muse-image",
+      "name": "Muse Image",
+      "open": false,
+      "refs": true,
+      "maxRefs": 10,
+      "en": "Meta's image model, with up to 10 reference images. One size, chosen by the model from the ratio.",
+      "fr": "Le modèle d'image de Meta, avec jusqu'à 10 images de référence. Une seule taille, choisie par le modèle selon le format.",
+      "engines": {
+        "fal": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "9:21",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.01
+          },
+          "secs": 11,
+          "maxRefs": 10
+        },
+        "wavespeed": {
+          "ratios": [
+            "1:1",
+            "3:4",
+            "2:3",
+            "9:16",
+            "9:21",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            }
+          ],
+          "price": {
+            "usd": 0.011
+          },
+          "maxRefs": 10
+        }
+      },
+      "family": "MT"
     }
   ],
   "default": "z-image-turbo",
