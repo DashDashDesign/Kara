@@ -1347,3 +1347,14 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
   .prov-back{display:block}
   .prov-detail .field-row input{font-size:16px}
 }
+
+/* Key file window: export and import the keys, locked with a password */
+.keyfile-title{margin:0;font:600 20px/1.3 var(--corps);color:var(--txt)}
+.keyfile-part{display:grid;gap:10px;justify-items:stretch;padding-top:14px;border-top:1px solid var(--bord)}
+.keyfile-part h3{margin:0;font:600 15px var(--corps);color:var(--txt)}
+.keyfile-part > button{justify-self:start}
+.keyfile-ticks{display:flex;flex-wrap:wrap;gap:8px 16px}
+.keyfile-part input[type=file]{padding:7px 10px;font-size:13px}
+.keyfile-result:empty{display:none}
+.keyfile-open{white-space:nowrap}
+.key-safety{border-left:2px solid var(--accent);padding-left:10px}

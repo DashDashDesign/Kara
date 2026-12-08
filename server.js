@@ -11,6 +11,7 @@ const { Readable } = require('node:stream');
 const crypto = require('node:crypto');
 
 const env = require('./lib/env');
+const keyfile = require('./lib/keyfile');
 
 env.load(); // reads .env (API key, mode) before anything else
 
@@ -270,7 +271,7 @@ async function handleApi(req, res, url) {
     // The Hugging Face token (read only), for the model files behind a licence: saved, never sent back.
     if (provider === 'local' && typeof body.hfToken === 'string' && body.hfToken.trim()) {
       const tok = body.hfToken.trim();
-      if (tok.length > 300 || /s/.test(tok)) return send(res, 400, { error: 'This Hugging Face token does not look right.' });
+      if (tok.length > 300 || /\s/.test(tok)) return send(res, 400, { error: 'This Hugging Face token does not look right.' });
       updates.HF_TOKEN = tok;
     }
     const key = typeof body.key === 'string' ? body.key.trim() : '';
@@ -285,6 +286,44 @@ async function handleApi(req, res, url) {
     }
     env.save(updates);
     return send(res, 200, settingsInfo());
+  }
+
+  // Key file: the keys of .env locked with a password (lib/keyfile.js), to take them to another computer.
+  // Locked and opened here, so the keys themselves never reach the page. Comfy Cloud and Comfy Router share
+  // one key: it travels as "router", the name the website uses too.
+  const FILE_PROVIDERS = Object.keys(KEY_NAMES).filter((p) => p !== 'cloud');
+  if (req.method === 'POST' && route === '/api/keys/export') {
+    const body = await readBody(req);
+    const wanted = Array.isArray(body.providers) ? body.providers : FILE_PROVIDERS;
+    const keys = {};
+    for (const p of FILE_PROVIDERS) {
+      const key = (process.env[KEY_NAMES[p]] || '').trim();
+      if (key && wanted.includes(p)) keys[p] = key;
+    }
+    if (!Object.keys(keys).length) return send(res, 400, { error: 'No key to export.', code: 'nokeys' });
+    try {
+      return send(res, 200, { file: await keyfile.lock(keys, body.password), providers: Object.keys(keys) });
+    } catch (err) {
+      return send(res, 400, { error: err.message, code: err.code });
+    }
+  }
+  if (req.method === 'POST' && route === '/api/keys/import') {
+    const body = await readBody(req);
+    let opened;
+    try {
+      opened = await keyfile.unlock(body.file, body.password);
+    } catch (err) {
+      return send(res, 400, { error: err.message, code: err.code });
+    }
+    const updates = {};
+    const imported = [];
+    for (const p of FILE_PROVIDERS) {
+      if (!opened.keys[p]) continue;
+      updates[KEY_NAMES[p]] = opened.keys[p];
+      imported.push(p);
+    }
+    env.save(updates);
+    return send(res, 200, { imported, settings: settingsInfo() });
   }
 
   // Model files for ComfyUI on this computer: what is missing, and downloading it.

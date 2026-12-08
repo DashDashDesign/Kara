@@ -189,6 +189,59 @@ async function main() {
       assert.equal(fs.readFileSync(ENV_FILE, 'utf8').includes('to-forget'), false);
     });
 
+    await check('key file: exported locked, never in clear, imported back with the right password only', async () => {
+      await post('/api/settings', { provider: 'kie', key: 'kie-secret-1' });
+      await post('/api/settings', { provider: 'router', key: 'comfy-secret-2' });
+      const evil = await fetch(APP + '/api/keys/export', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://evil.example' }, body: JSON.stringify({ password: 'a long enough password' }) });
+      assert.equal(evil.status, 403);
+      const short = await post('/api/keys/export', { password: 'short' });
+      assert.equal(short.status, 400);
+      const text = await (await post('/api/keys/export', { password: 'a long enough password' })).text();
+      assert.equal(text.includes('kie-secret-1') || text.includes('comfy-secret-2'), false);
+      const out = JSON.parse(text);
+      assert.deepEqual(out.providers.sort(), ['kie', 'router']);
+      assert.equal(out.file.kara, 'keys');
+      await post('/api/settings', { provider: 'kie', forget: true });
+      await post('/api/settings', { provider: 'router', forget: true });
+      const wrong = await post('/api/keys/import', { file: out.file, password: 'not the password!!' });
+      assert.equal(wrong.status, 400);
+      assert.match((await wrong.json()).error, /Wrong password/);
+      const back = await (await post('/api/keys/import', { file: out.file, password: 'a long enough password' })).json();
+      assert.deepEqual(back.imported.sort(), ['kie', 'router']);
+      assert.equal(back.settings.hasKey.kie && back.settings.hasKey.router && back.settings.hasKey.cloud, true);
+      assert.equal(JSON.stringify(back).includes('kie-secret-1'), false);
+      const envText = fs.readFileSync(ENV_FILE, 'utf8');
+      assert.match(envText, /KIE_API_KEY=kie-secret-1/);
+      assert.match(envText, /COMFY_CLOUD_API_KEY=comfy-secret-2/);
+      await post('/api/settings', { provider: 'kie', forget: true });
+      await post('/api/settings', { provider: 'router', forget: true });
+    });
+
+    await check('key file: a file locked by the website (Web Crypto) opens in the app, and the other way round', async () => {
+      const keyfile = require('../lib/keyfile');
+      const { subtle } = globalThis.crypto;
+      const derive = async (password, salt, iterations) => {
+        const base = await subtle.importKey('raw', new TextEncoder().encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+        return subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+      };
+      // The page's way (public/app.js lockKeys), with accents in the password.
+      const password = 'mot de passe très long';
+      const salt = globalThis.crypto.getRandomValues(new Uint8Array(16));
+      const iv = globalThis.crypto.getRandomValues(new Uint8Array(12));
+      const data = await subtle.encrypt({ name: 'AES-GCM', iv }, await derive(password, salt, 600000), new TextEncoder().encode(JSON.stringify({ keys: { fal: 'fal-1', bad: 'has space', replicate: 'r8_x' }, made: 'now' })));
+      const b64 = (b) => Buffer.from(b).toString('base64');
+      const webFile = { kara: 'keys', v: 1, kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: 600000, salt: b64(salt) }, cipher: { name: 'AES-GCM', iv: b64(iv) }, data: b64(data) };
+      assert.deepEqual((await keyfile.unlock(webFile, password)).keys, { fal: 'fal-1', replicate: 'r8_x' });
+      // And the app's file opened the page's way.
+      const appFile = await keyfile.lock({ kie: 'k-2' }, password);
+      const plain = await subtle.decrypt({ name: 'AES-GCM', iv: Buffer.from(appFile.cipher.iv, 'base64') }, await derive(password, Buffer.from(appFile.kdf.salt, 'base64'), appFile.kdf.iterations), Buffer.from(appFile.data, 'base64'));
+      assert.deepEqual(JSON.parse(Buffer.from(plain).toString('utf8')).keys, { kie: 'k-2' });
+      // A changed byte is refused, and so is a file asking for too much work.
+      const changed = { ...appFile, data: b64(Buffer.from(appFile.data, 'base64').map((x, i) => (i === 0 ? x ^ 1 : x))) };
+      await assert.rejects(keyfile.unlock(changed, password), /Wrong password/);
+      await assert.rejects(keyfile.unlock({ ...appFile, kdf: { ...appFile.kdf, iterations: 1e9 } }, password), /not a Kara key file/);
+    });
+
     await check('age and gender: words for children, a typed age, origin, height and build', async () => {
       const kid = await (await post('/api/preview', { selection: { age: 'child', presentation: 'man', ethnicity: 'eastasian' } })).json();
       assert.match(kid.prompt, /The character is a little boy of East Asian descent\./);

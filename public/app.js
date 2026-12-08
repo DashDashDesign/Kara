@@ -371,6 +371,31 @@
       forget: 'Forget my key',
       savedOk: 'Saved.',
       forgotOk: 'Key removed from your machine.',
+      keySafetyWeb: 'Tip: set a spending limit at each provider when you can, and do not top up too much at once. On a shared computer, untick "Remember on this device".',
+      keySafetyLocal: 'Tip: your key is kept on this computer, readable by anyone who uses it. Set a spending limit at each provider when you can, and do not top up too much at once. Before lending the computer, use "Forget my key".',
+      keyFileBtn: 'Export or import keys',
+      keyFileTitle: 'Take your keys elsewhere',
+      keyFileIntro: 'Put your keys in a file locked with a password, to use them on another computer or give them to a colleague. The file is locked on your side: neither the keys nor the password go through our servers.',
+      keyExportHead: 'Export',
+      keyExportPick: 'Keys to put in the file',
+      keyExportNone: 'No key saved here yet.',
+      keyPassword: 'Password (at least 12 characters)',
+      keyPassword2: 'Same password again',
+      keyExportGo: 'Download the file',
+      keyExportOk: 'File ready, {n} key(s). Keep the password somewhere else than the file: without it, nobody can open it, not even us.',
+      keyImportHead: 'Import',
+      keyImportFile: 'Key file',
+      keyImportPassword: 'Password',
+      keyImportGo: 'Import the keys',
+      keyImportOk: 'Imported: {list}.',
+      keyImportEmpty: 'This file holds no key Kara knows.',
+      keyPassShort: 'The password needs at least 12 characters.',
+      keyPassDiffer: 'The two passwords are not the same.',
+      keyBadPass: 'Wrong password, or the file was changed.',
+      keyBadFile: 'This is not a Kara key file.',
+      keyNoFile: 'Choose the file first.',
+      keyWorking: 'One moment...',
+      keyShareNote: 'Giving your keys to a colleague means they spend on your account. Send the file and the password by two different means (email for one, a text message for the other). To cut them off, create a new key at the provider.',
       model: 'Model',
       localModels: 'On your own machine, free (a click runs it here)',
       openBadge: 'Open',
@@ -759,6 +784,31 @@
       forget: 'Oublier ma clé',
       savedOk: 'Enregistré.',
       forgotOk: 'Clé retirée de votre machine.',
+      keySafetyWeb: "Conseil : mettez un plafond de dépense chez chaque fournisseur quand c'est possible, et ne rechargez pas trop d'un coup. Sur un ordinateur partagé, décochez « Retenir sur cet appareil ».",
+      keySafetyLocal: "Conseil : votre clé est rangée sur cet ordinateur, lisible par qui l'utilise. Mettez un plafond de dépense chez chaque fournisseur quand c'est possible, et ne rechargez pas trop d'un coup. Avant de prêter l'ordinateur, utilisez « Oublier ma clé ».",
+      keyFileBtn: 'Exporter ou importer les clés',
+      keyFileTitle: 'Emporter vos clés ailleurs',
+      keyFileIntro: "Mettez vos clés dans un fichier verrouillé par un mot de passe, pour les retrouver sur un autre ordinateur ou les donner à un collègue. Le fichier est verrouillé chez vous : ni les clés ni le mot de passe ne passent par nos serveurs.",
+      keyExportHead: 'Exporter',
+      keyExportPick: 'Clés à mettre dans le fichier',
+      keyExportNone: 'Aucune clé enregistrée ici pour le moment.',
+      keyPassword: 'Mot de passe (12 caractères minimum)',
+      keyPassword2: 'Le même mot de passe, encore une fois',
+      keyExportGo: 'Télécharger le fichier',
+      keyExportOk: "Fichier prêt, {n} clé(s). Gardez le mot de passe ailleurs que le fichier : sans lui, personne ne peut l'ouvrir, pas même nous.",
+      keyImportHead: 'Importer',
+      keyImportFile: 'Fichier de clés',
+      keyImportPassword: 'Mot de passe',
+      keyImportGo: 'Importer les clés',
+      keyImportOk: 'Importées : {list}.',
+      keyImportEmpty: 'Ce fichier ne contient aucune clé connue de Kara.',
+      keyPassShort: 'Le mot de passe doit faire au moins 12 caractères.',
+      keyPassDiffer: 'Les deux mots de passe ne sont pas identiques.',
+      keyBadPass: 'Mauvais mot de passe, ou le fichier a été modifié.',
+      keyBadFile: "Ce n'est pas un fichier de clés Kara.",
+      keyNoFile: "Choisissez d'abord le fichier.",
+      keyWorking: 'Un instant...',
+      keyShareNote: "Donner vos clés à un collègue, c'est le laisser dépenser sur votre compte. Envoyez le fichier et le mot de passe par deux moyens différents (l'un par mail, l'autre par SMS). Pour lui couper l'accès, créez une nouvelle clé chez le fournisseur.",
       model: 'Modèle',
       localModels: 'Sur votre machine, gratuit (un clic le lance ici)',
       openBadge: 'Libre',
@@ -4473,7 +4523,7 @@ function addFaceDownload(root) {
       $('provDlg').showModal();
       noKeyboard();
     }
-    $('provTools').replaceChildren(moneyButtons());
+    $('provTools').replaceChildren(moneyButtons(), keyFileButton());
     renderSettings();
     $('settingsResult').textContent = message;
     $('provDetail').scrollTop = 0;
@@ -4617,6 +4667,15 @@ function addFaceDownload(root) {
     return when ? when.seconds : Infinity;
   }
   // $ or credits, in the models window (for the providers that count in credits) and in the providers window.
+  // Opens the window that exports and imports the keys (a file locked with a password).
+  function keyFileButton() {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ghost small keyfile-open';
+    b.textContent = t('keyFileBtn');
+    b.addEventListener('click', openKeyFile);
+    return b;
+  }
   function moneyButtons() {
     const row = document.createElement('span');
     row.className = 'tile-size model-sort model-money';
@@ -6411,6 +6470,9 @@ function addFaceDownload(root) {
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
     $('saveSettings').hidden = !(info.editable || info.byok);
+    // A short safety tip wherever a key is typed: spending limits, shared computers.
+    $('keySafety').hidden = $('keyRow').hidden;
+    $('keySafety').textContent = info.byok ? t('keySafetyWeb') : t('keySafetyLocal');
     syncProvMenu();
   }
 
@@ -6454,6 +6516,228 @@ function addFaceDownload(root) {
     renderSettings();
     $('settingsResult').textContent = t('forgotOk');
     afterKeysChanged();
+  }
+
+  /* ---------- Key file: export and import the keys, locked with a password ---------- */
+
+  // Same format as lib/keyfile.js on the installed app: AES-256-GCM, key from the password by PBKDF2-SHA256.
+  // Online, the page locks and opens the file itself (Web Crypto): the keys never leave this browser.
+  // On your own machine, the server does it, because only it holds the keys (.env).
+  const KEYFILE_MIN = 12;
+  const KEYFILE_ITERATIONS = 600000;
+  const toB64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+  const fromB64 = (text) => Uint8Array.from(atob(String(text || '')), (c) => c.charCodeAt(0));
+
+  async function keyFileAes(password, salt, iterations) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(String(password).normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+
+  async function lockKeys(list, password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const aes = await keyFileAes(password, salt, KEYFILE_ITERATIONS);
+    const text = new TextEncoder().encode(JSON.stringify({ keys: list, made: new Date().toISOString() }));
+    const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aes, text);
+    return { kara: 'keys', v: 1, kdf: { name: 'PBKDF2', hash: 'SHA-256', iterations: KEYFILE_ITERATIONS, salt: toB64(salt) }, cipher: { name: 'AES-GCM', iv: toB64(iv) }, data: toB64(data) };
+  }
+
+  async function unlockKeys(file, password) {
+    const bad = () => Object.assign(new Error(t('keyBadFile')), { code: 'notfile' });
+    if (!file || file.kara !== 'keys' || file.v !== 1 || !file.kdf || !file.cipher || typeof file.data !== 'string') throw bad();
+    const iterations = Number(file.kdf.iterations);
+    if (file.kdf.name !== 'PBKDF2' || file.kdf.hash !== 'SHA-256' || file.cipher.name !== 'AES-GCM' || !(iterations >= 100000 && iterations <= 5000000)) throw bad();
+    let salt, iv, data;
+    try {
+      [salt, iv, data] = [fromB64(file.kdf.salt), fromB64(file.cipher.iv), fromB64(file.data)];
+    } catch (err) {
+      throw bad();
+    }
+    if (salt.length < 16 || iv.length !== 12 || data.length < 17) throw bad();
+    let text;
+    try {
+      const aes = await keyFileAes(password, salt, iterations);
+      text = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aes, data));
+    } catch (err) {
+      throw Object.assign(new Error(t('keyBadPass')), { code: 'password' });
+    }
+    const out = {};
+    let content;
+    try {
+      content = JSON.parse(text);
+    } catch (err) {
+      throw bad();
+    }
+    for (const [p, raw] of Object.entries((content && content.keys) || {})) {
+      const key = typeof raw === 'string' ? raw.trim() : '';
+      if (BYOK.includes(p) && key && key.length <= 300 && !/\s/.test(key)) out[p] = key;
+    }
+    return out;
+  }
+
+  // Providers whose key can go in a file, and whether one is saved here now.
+  function keyFileProviders() {
+    const info = state.cfg.settings || {};
+    if (info.byok) return BYOK.map((p) => [p, !!keys[p]]);
+    const has = info.hasKey || {};
+    return Object.keys(has).filter((p) => p !== 'cloud' && p !== 'local').map((p) => [p, !!has[p]]);
+  }
+
+  const providerName = (p) => (STR[lang].providers[p] || STR.en.providers[p] || [p])[0];
+
+  function openKeyFile() {
+    const info = state.cfg.settings || {};
+    const online = !!info.byok;
+    const body = $('keyFileBody');
+    body.textContent = '';
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    };
+    const field = (label, type) => {
+      const row = el('label', 'field-row');
+      const input = document.createElement('input');
+      input.type = type;
+      input.autocomplete = type === 'password' ? 'new-password' : 'off';
+      input.spellcheck = false;
+      row.append(el('span', '', label), input);
+      return [row, input];
+    };
+    const result = () => {
+      const p = el('p', 'menu-note keyfile-result');
+      p.setAttribute('role', 'status');
+      return p;
+    };
+
+    body.append(el('h2', 'keyfile-title', t('keyFileTitle')), el('p', 'about-text', t('keyFileIntro')));
+
+    // Export: tick the keys, a password twice, download.
+    const ex = el('section', 'keyfile-part');
+    ex.append(el('h3', '', t('keyExportHead')));
+    const saved = keyFileProviders().filter(([, has]) => has);
+    const ticks = [];
+    if (!saved.length) ex.append(el('p', 'menu-note', t('keyExportNone')));
+    else {
+      ex.append(el('p', 'menu-note', t('keyExportPick')));
+      const box = el('div', 'keyfile-ticks');
+      for (const [p] of saved) {
+        const row = el('label', 'check');
+        const tick = document.createElement('input');
+        tick.type = 'checkbox';
+        tick.checked = true;
+        tick.value = p;
+        ticks.push(tick);
+        row.append(tick, el('span', '', providerName(p)));
+        box.append(row);
+      }
+      const [r1, pass1] = field(t('keyPassword'), 'password');
+      const [r2, pass2] = field(t('keyPassword2'), 'password');
+      const go = el('button', 'primary small', t('keyExportGo'));
+      go.type = 'button';
+      const said = result();
+      go.addEventListener('click', async () => {
+        const chosen = ticks.filter((x) => x.checked).map((x) => x.value);
+        if (!chosen.length) return;
+        if (pass1.value.length < KEYFILE_MIN) return (said.textContent = t('keyPassShort'));
+        if (pass1.value !== pass2.value) return (said.textContent = t('keyPassDiffer'));
+        said.textContent = t('keyWorking');
+        go.disabled = true;
+        try {
+          let file;
+          if (online) file = await lockKeys(Object.fromEntries(chosen.map((p) => [p, keys[p]])), pass1.value);
+          else file = (await postJson('/api/keys/export', { providers: chosen, password: pass1.value })).file;
+          const blob = new Blob([`${JSON.stringify(file, null, 2)}\n`], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${lang === 'fr' ? 'kara-cles' : 'kara-keys'}-${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.append(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+          pass1.value = '';
+          pass2.value = '';
+          said.textContent = t('keyExportOk').replace('{n}', chosen.length);
+        } catch (err) {
+          said.textContent = err.code === 'short' ? t('keyPassShort') : err.message;
+        } finally {
+          go.disabled = false;
+        }
+      });
+      ex.append(box, r1, r2, go, said);
+    }
+
+    // Import: the file, its password, and online whether to remember the keys on this device.
+    const im = el('section', 'keyfile-part');
+    im.append(el('h3', '', t('keyImportHead')));
+    const [fr, picker] = field(t('keyImportFile'), 'file');
+    picker.accept = '.json,application/json';
+    const [pr, pass] = field(t('keyImportPassword'), 'password');
+    pass.autocomplete = 'current-password';
+    im.append(fr, pr);
+    let remember = null;
+    if (online) {
+      const row = el('label', 'check');
+      remember = document.createElement('input');
+      remember.type = 'checkbox';
+      remember.checked = true;
+      row.append(remember, el('span', '', t('remember')));
+      im.append(row);
+    }
+    const go = el('button', 'primary small', t('keyImportGo'));
+    go.type = 'button';
+    const said = result();
+    go.addEventListener('click', async () => {
+      const chosen = picker.files && picker.files[0];
+      if (!chosen) return (said.textContent = t('keyNoFile'));
+      said.textContent = t('keyWorking');
+      go.disabled = true;
+      try {
+        let file;
+        try {
+          file = chosen.size > 100000 ? null : JSON.parse(await chosen.text());
+        } catch (err) {
+          file = null;
+        }
+        if (!file) throw new Error(t('keyBadFile'));
+        let names;
+        if (online) {
+          const got = await unlockKeys(file, pass.value);
+          names = Object.keys(got);
+          for (const p of names) storeKey(p, got[p], remember.checked);
+        } else {
+          let r;
+          try {
+            r = await postJson('/api/keys/import', { file, password: pass.value });
+          } catch (err) {
+            if (err.code === 'password' || /password/i.test(err.message)) throw new Error(t('keyBadPass'));
+            if (err.code === 'notfile' || /not a Kara key file/i.test(err.message)) throw new Error(t('keyBadFile'));
+            throw err;
+          }
+          names = r.imported;
+          state.cfg.settings = r.settings;
+        }
+        pass.value = '';
+        picker.value = '';
+        said.textContent = names.length ? t('keyImportOk').replace('{list}', names.map(providerName).join(', ')) : t('keyImportEmpty');
+        if (names.length) {
+          renderSettings();
+          afterKeysChanged();
+        }
+      } catch (err) {
+        said.textContent = err.message;
+      } finally {
+        go.disabled = false;
+      }
+    });
+    im.append(go, said);
+
+    const close = el('button', 'ghost small about-close', t('close'));
+    close.type = 'button';
+    close.addEventListener('click', () => $('keyFile').close());
+    body.append(ex, im, el('p', 'menu-note', t('keyShareNote')), close);
+    $('keyFile').showModal();
   }
 
   /* ---------- ComfyUI on this computer: short how-to, model files, one-click install ---------- */
@@ -7597,6 +7881,9 @@ function addFaceDownload(root) {
     $('provDlg').addEventListener('close', () => {
       $('apiKey').value = '';
       pendingProvider = null;
+    });
+    $('keyFile').addEventListener('click', (e) => {
+      if (e.target === $('keyFile')) $('keyFile').close();
     });
     $('about').addEventListener('click', (e) => {
       if (e.target === $('about')) $('about').close();
