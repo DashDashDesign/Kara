@@ -2,6 +2,11 @@
 
 Each version, newest first. The section of a version is also the text of its release on GitHub.
 
+## Next version
+
+### New
+- Nano Banana 3 (Google, 8 December 2026), 73 models in all: precise edits, transparent backgrounds, up to 8K, up to 14 reference images. Available at fal, Replicate and OpenRouter.
+
 ## v1.6.0 (8 December 2026)
 
 ### New

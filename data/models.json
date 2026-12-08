@@ -2704,6 +2704,145 @@
       "family": "NB"
     },
     {
+      "id": "nano-banana-3",
+      "name": "Nano Banana 3",
+      "open": false,
+      "refs": true,
+      "maxRefs": 14,
+      "en": "The newest Nano Banana (8 Dec 2026): precise edits, transparent backgrounds, up to 8K, up to 14 reference images.",
+      "fr": "Le tout nouveau Nano Banana (8 déc. 2026) : retouches précises, fonds transparents, jusqu'à 8K, jusqu'à 14 images de référence.",
+      "engines": {
+        "fal": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ],
+          "price": {
+            "usdByRes": {
+              "1k": 0.04
+            },
+            "est": "token"
+          }
+        },
+        "replicate": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            },
+            {
+              "id": "8k",
+              "en": "8K",
+              "fr": "8K",
+              "mp": 64
+            }
+          ]
+        },
+        "openrouter": {
+          "ratios": [
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "5:4",
+            "4:3",
+            "3:2",
+            "16:9",
+            "21:9"
+          ],
+          "resolutions": [
+            {
+              "id": "1k",
+              "en": "1K",
+              "fr": "1K",
+              "mp": 1
+            },
+            {
+              "id": "2k",
+              "en": "2K",
+              "fr": "2K",
+              "mp": 4
+            },
+            {
+              "id": "4k",
+              "en": "4K",
+              "fr": "4K",
+              "mp": 16
+            }
+          ],
+          "maxRefs": 14,
+          "price": {
+            "usdByRes": {
+              "1k": 0.034
+            },
+            "est": "token"
+          }
+        }
+      },
+      "family": "NB"
+    },
+    {
       "id": "nano-banana-2-1",
       "name": "Nano Banana 2.1",
       "open": false,

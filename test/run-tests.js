@@ -977,6 +977,11 @@ async function main() {
       seen = await (await fetch(MOCK + '/__fal')).json();
       assert.equal(seen.path, '/google/nano-banana-2.1');
       assert.equal(seen.last.resolution, '2K');
+      res = await post('/api/generate', { selection: { layout: 'portrait' }, model: 'nano-banana-3', seed: 8, render: { ratio: '3:4', resolution: '8k' } });
+      assert.equal(res.status, 200, await res.clone().text());
+      seen = await (await fetch(MOCK + '/__fal')).json();
+      assert.equal(seen.path, '/google/nano-banana-3');
+      assert.equal(seen.last.resolution, '8K');
       res = await post('/api/generate', { selection: { layout: 'portrait' }, model: 'flux-3-klein', refs: [png, png], refMode: 'sheet', seed: 8 });
       assert.equal(res.status, 200, await res.clone().text());
       seen = await (await fetch(MOCK + '/__fal')).json();
@@ -1116,6 +1121,9 @@ async function main() {
       assert.equal(s.route, '/models/google/nano-banana-pro/predictions');
       assert.equal(s.body.input.image_input.length, 1);
       assert.equal(s.body.input.resolution, '1K');
+      s = await make('replicate', { selection: {}, model: 'nano-banana-3', refs: [png], refMode: 'sheet', render: { ratio: '3:4', resolution: '8k' } });
+      assert.equal(s.route, '/models/google/nano-banana-3/predictions');
+      assert.equal(s.body.input.resolution, '8K');
       s = await make('bfl', { selection: {}, model: 'flux-2-pro', refs: [png, png], refMode: 'sheet', seed: 4 });
       assert.equal(s.route, '/flux-2-pro');
       assert.equal(s.body.input_image_2, 'iVBORw0KGgo=');
@@ -1259,6 +1267,11 @@ async function main() {
       assert.equal(s.body.resolution, '2K');
       assert.deepEqual(s.body.input_references, [{ type: 'image_url', image_url: { url: png } }]);
       assert.equal((await (await fetch(APP + '/api/balance?provider=openrouter')).json()).error, 'unsupported');
+    });
+    await check('openrouter: Nano Banana 3 has its own name and takes up to 14 images', async () => {
+      const s = await make('openrouter', { selection: {}, model: 'nano-banana-3', render: { ratio: '1:1', resolution: '4k' } });
+      assert.equal(s.body.model, 'google/gemini-nano-banana-3');
+      assert.equal(s.body.resolution, '4K');
     });
     await check('higgsfield: Soul Cinema is not told "olive skin" (it paints the face green)', async () => {
       const { inputOf } = require('../lib/providers');
