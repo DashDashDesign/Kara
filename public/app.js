@@ -5333,12 +5333,8 @@ function addFaceDownload(root) {
               $('modelList').querySelector('.model-scroll').scrollTop = 0;
             }, r.mark);
             row.disabled = !!r.disabled;
-            // Your own machine costs nothing: tagged "free", and set apart from the paid providers by a line.
+            // Your own machine costs nothing: set apart from the paid providers by a line and a lighter row.
             if (r.free) {
-              const tag = document.createElement('em');
-              tag.className = 'free-tag';
-              tag.textContent = t('free');
-              row.querySelector('.side-pick-name').appendChild(tag);
               row.classList.add('side-free');
             }
             if (r.nokey) {

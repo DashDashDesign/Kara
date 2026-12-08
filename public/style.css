@@ -1442,9 +1442,8 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .maker-menu{display:flex;flex-direction:column;max-height:300px;overflow-y:auto;margin-top:4px;padding:4px;border:1px solid var(--bord);border-radius:10px;background:var(--bg-2)}
 .maker-menu .side-pick{flex:none}
 .maker-menu .side-pick:disabled{opacity:.4}
-.maker-menu .side-pick.side-free{margin-bottom:5px;border-bottom:1px solid var(--bord);border-radius:9px 9px 0 0;padding-bottom:9px}
-.side-pick .free-tag{flex:none;font:600 9px var(--mono);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:0 5px;margin-left:5px}
-.side-pick.side-free .side-pick-name{white-space:nowrap}
+.maker-menu .side-pick.side-free{margin-bottom:5px;border-bottom:1px solid var(--bord);border-radius:9px 9px 0 0;padding-bottom:9px;background:rgba(255,255,255,.07)}
+
 .sheet-side > .side-mine{flex:none;width:100%}
 .model-tile .thumb.no-pic{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23fff' fill-opacity='.1'%3E%3Ccircle cx='50' cy='42' r='17'/%3E%3Cpath d='M16 100c0-24 15-36 34-36s34 12 34 36z'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat,radial-gradient(120% 90% at 50% 15%,rgba(62,207,96,.28),rgba(62,207,96,.04) 55%,transparent),#17191c}
 .model-tile .thumb.no-pic .initial{display:none}
