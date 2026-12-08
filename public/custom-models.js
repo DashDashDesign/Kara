@@ -6,10 +6,11 @@
   const T = {
     en: {
       add: '+ Add a model',
-      addTip: 'Paste the page of a model found at fal or Replicate',
+      addTip: 'Add a model from fal, Replicate, WaveSpeed, Black Forest Labs or Comfy Router',
       title: 'Add your own model',
-      intro: 'Paste the address of a model page at fal or Replicate. Kara reads its settings by itself. Images only.',
-      url: 'fal.ai/models/…  or  replicate.com/…',
+      intro: 'Paste the address of a model: fal, Replicate, WaveSpeed or Black Forest Labs (api.bfl.ai/v1/…). Kara reads its settings by itself. Images only.',
+      orRouter: 'Or pick it in Comfy Router',
+      url: 'https://…',
       read: 'Read this model',
       reading: 'Reading…',
       name: 'Name in Kara',
@@ -29,8 +30,10 @@
         empty: 'Paste an address first.',
         url: 'This does not look like the address of a model page.',
         notmodel: 'This is a fal page, but not a model page. It should look like fal.ai/models/fal-ai/flux/dev.',
-        provider: 'For now only models from fal and Replicate can be added.',
-        nokeyrep: 'Your Replicate key is needed. Add it in Balance and keys, then try again.',
+        provider: 'This provider does not publish the settings of its models, so they cannot be added.',
+        nokeyp: 'Your {d} key is needed. Add it in Balance and keys, then try again.',
+        badkey: 'The provider refused your key. Check it in Balance and keys.',
+        family: 'Comfy Router sends this model a kind of request Kara does not know yet.',
         unknown: 'This model was not found. Check the address.',
         deprecated: 'fal has retired this model.',
         nosheet: 'fal gives no public sheet for this model, so Kara cannot set it up.',
@@ -51,10 +54,11 @@
     },
     fr: {
       add: '+ Ajouter un modèle',
-      addTip: 'Collez la page d’un modèle trouvé chez fal ou Replicate',
+      addTip: 'Ajouter un modèle de fal, Replicate, WaveSpeed, Black Forest Labs ou Comfy Router',
       title: 'Ajouter votre propre modèle',
-      intro: 'Collez l’adresse de la page d’un modèle chez fal ou Replicate. Kara lit ses réglages toute seule. Images seulement.',
-      url: 'fal.ai/models/…  ou  replicate.com/…',
+      intro: 'Collez l’adresse d’un modèle : fal, Replicate, WaveSpeed ou Black Forest Labs (api.bfl.ai/v1/…). Kara lit ses réglages toute seule. Images seulement.',
+      orRouter: 'Ou choisissez-le chez Comfy Router',
+      url: 'https://…',
       read: 'Lire ce modèle',
       reading: 'Lecture…',
       name: 'Nom dans Kara',
@@ -74,8 +78,10 @@
         empty: 'Collez d’abord une adresse.',
         url: 'Cela ne ressemble pas à l’adresse d’une page de modèle.',
         notmodel: 'C’est une page de fal, mais pas une page de modèle. Elle doit ressembler à fal.ai/models/fal-ai/flux/dev.',
-        provider: 'Pour l’instant, seuls les modèles de fal et de Replicate peuvent être ajoutés.',
-        nokeyrep: 'Il faut votre clé Replicate. Ajoutez-la dans Solde et clés, puis réessayez.',
+        provider: 'Ce fournisseur ne publie pas les réglages de ses modèles : impossible de les ajouter.',
+        nokeyp: 'Il faut votre clé {d}. Ajoutez-la dans Solde et clés, puis réessayez.',
+        badkey: 'Le fournisseur a refusé votre clé. Vérifiez-la dans Solde et clés.',
+        family: 'Comfy Router attend pour ce modèle un type de demande que Kara ne connaît pas encore.',
         unknown: 'Ce modèle est introuvable. Vérifiez l’adresse.',
         deprecated: 'fal a retiré ce modèle.',
         nosheet: 'fal ne donne pas de fiche publique pour ce modèle : Kara ne peut pas le régler.',
@@ -122,6 +128,7 @@
     dialog.custom-dlg p{margin:0 0 12px}
     dialog.custom-dlg .c-intro{color:var(--txt-72);font-size:14px}
     dialog.custom-dlg input{width:100%;padding:10px 12px;margin:0 0 10px;border-radius:10px;border:1px solid var(--bord);background:var(--bg-3);color:var(--txt);font:400 15px var(--corps)}
+    dialog.custom-dlg select{width:100%;padding:9px 10px;margin:0 0 10px;border-radius:10px;border:1px solid var(--bord);background:var(--bg-3);color:var(--txt);font:400 14px var(--corps)}
     dialog.custom-dlg label{display:block;font:500 12px var(--mono);color:var(--txt-60);margin:0 0 4px}
     dialog.custom-dlg .c-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
     dialog.custom-dlg .c-msg{font-size:14px;min-height:20px}
@@ -146,6 +153,7 @@
     const L = t();
     dlg.innerHTML = `<h2></h2><p class="c-intro"></p>
       <label></label><input type="text" class="c-url" autocomplete="off" spellcheck="false">
+      <div class="c-router" hidden><label></label><select></select></div>
       <div class="c-after" hidden>
         <p class="c-found"></p>
         <label class="l-name"></label><input type="text" class="c-name" maxlength="60">
@@ -228,6 +236,19 @@
     });
     q('.c-close').addEventListener('click', () => dlg.close());
     dlg.addEventListener('close', () => dlg.remove());
+    // Comfy Router has no page to copy: its models are listed (empty without a Comfy key).
+    fetch('/api/custom-models/catalog').then((r) => r.json()).then((d) => {
+      if (!d.models || !d.models.length) return;
+      const pick = q('.c-router select');
+      pick.append(new Option('…', ''), ...d.models.map((id) => new Option(id, id)));
+      pick.addEventListener('change', () => {
+        if (!pick.value) return;
+        q('.c-url').value = `https://api.comfy.org/v2/models/${pick.value}`;
+        read();
+      });
+      q('.c-router label').textContent = L.orRouter;
+      q('.c-router').hidden = false;
+    }).catch(() => {});
     document.body.appendChild(dlg);
     dlg.showModal();
     q('.c-url').focus();
@@ -346,8 +367,13 @@
       return b;
     };
     item(testing.has(id) ? L.testing : L.test, () => runTest(id)).disabled = testing.has(id);
-    const rep = m.provider === 'replicate';
-    item(L.page.replace('{p}', rep ? 'Replicate' : 'fal'), () => window.open(rep ? `https://replicate.com/${m.endpoint}` : `https://fal.ai/models/${m.endpoint}`, '_blank', 'noopener'));
+    const [who, page] = {
+      replicate: ['Replicate', `https://replicate.com/${m.endpoint}`],
+      wavespeed: ['WaveSpeed', `https://wavespeed.ai/models/${m.endpoint}`],
+      bfl: ['Black Forest Labs', 'https://docs.bfl.ai'],
+      router: ['Comfy', `https://docs.comfy.org/development/comfy-router/models/${m.endpoint}/code`],
+    }[m.provider] || ['fal', `https://fal.ai/models/${m.endpoint}`];
+    item(L.page.replace('{p}', who), () => window.open(page, '_blank', 'noopener'));
     item(L.remove, async () => {
       if (!window.confirm(L.removeAsk)) return;
       await post('/api/custom-models/remove', { id });

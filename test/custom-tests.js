@@ -61,3 +61,28 @@ delete fal.MODELS['custom-t'];
   assert.throws(() => custom.readReplicate('me/thing', model, ['1:1']), /notimage/);
   console.log('  ok   replicate: address, sheet, text answers refused');
 }
+
+// WaveSpeed, Black Forest Labs, Comfy Router: addresses and sheets.
+{
+  const assert = require('node:assert');
+  const custom = require('../lib/custom');
+  assert.deepStrictEqual(custom.parseOther('https://wavespeed.ai/models/meta/muse-image/text-to-image'), { provider: 'wavespeed', endpoint: 'meta/muse-image/text-to-image' });
+  assert.deepStrictEqual(custom.parseOther('https://api.bfl.ai/v1/flux-kontext-pro'), { provider: 'bfl', endpoint: 'flux-kontext-pro' });
+  assert.deepStrictEqual(custom.parseOther('https://api.comfy.org/v2/models/krea/krea-2'), { provider: 'router', endpoint: 'krea/krea-2' });
+  const sheet = (properties) => ({ api_schemas: [{ type: 'model_run', request_schema: { required: ['prompt'], properties } }] });
+  const ws = custom.readWaveSpeed('a/b/text-to-image', [
+    { model_id: 'a/b/text-to-image', type: 'text-to-image', base_price: 0.02, api_schema: sheet({ prompt: {}, aspect_ratio: { enum: ['1:1', '16:9'] } }) },
+    { model_id: 'a/b/edit', type: 'image-to-image', api_schema: sheet({ prompt: {}, images: { type: 'array', maxItems: 3 } }) },
+  ], ['1:1']);
+  assert.strictEqual(ws.spec.edit, 'a/b/edit');
+  assert.strictEqual(ws.spec.maxRefs, 3);
+  assert.strictEqual(ws.usd, 0.02);
+  const bfl = custom.readBfl('flux-x', { paths: { '/v1/flux-x': { post: { requestBody: { content: { 'application/json': { schema: { properties: { prompt: {}, width: {}, height: {}, input_image: {}, input_image_2: {} } } } } } } } } }, ['1:1']);
+  assert.strictEqual(bfl.spec.maxRefs, 2);
+  const route = (schema) => ({ paths: { '/v2/models/krea/krea-2': { post: { requestBody: { content: { 'application/json': { schema } } } } } } });
+  const open = { additionalProperties: false, required: ['prompt'], properties: { prompt: {}, aspect_ratio: {}, resolution: { enum: ['1K'] }, seed: {} } };
+  assert.strictEqual(custom.readRouter('krea/krea-2', route(open)).spec.family, 'krea');
+  assert.throws(() => custom.readRouter('krea/krea-2', route({ additionalProperties: false, properties: { text: {} } })), /family/);
+  assert.throws(() => custom.readRouter('stability/sd3.5-large', {}), /family/);
+  console.log('  ok   wavespeed, bfl, comfy router: addresses and sheets');
+}

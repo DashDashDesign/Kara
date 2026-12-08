@@ -4509,7 +4509,10 @@ function addFaceDownload(root) {
     const known = Object.keys(MAKERS).find((f) => flat(MAKERS[f].split(' (')[0]) === flat(name));
     return known || name.charAt(0).toUpperCase() + name.slice(1);
   }
-  let makerOpen = false;
+  // Which of the two menus of the left column is open: 'maker', 'prov' or none.
+  let sideMenu = '';
+  // The makers and providers the search field can offer as filters.
+  let modelFacets = [];
   // "Imported": only the models added by hand.
   let modelMine = false;
 
@@ -4628,6 +4631,39 @@ function addFaceDownload(root) {
     }
     const none = box.querySelector('.model-none');
     if (none) none.hidden = shown > 0;
+    offerFilters(q);
+  }
+
+  // Typing the name of a maker or of a provider offers it as a filter, under the search field.
+  function offerFilters(q) {
+    const box = $('modelList').querySelector('.find-offers');
+    if (!box) return;
+    box.textContent = '';
+    const found = q.length < 2 ? [] : modelFacets.filter((f) => f.name.toLowerCase().includes(q))
+      .sort((a, b) => Number(b.name.toLowerCase().startsWith(q)) - Number(a.name.toLowerCase().startsWith(q))).slice(0, 6);
+    for (const f of found) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'find-offer';
+      const kind = document.createElement('small');
+      kind.textContent = f.label;
+      b.append(f.mark(), kind, f.name);
+      b.addEventListener('click', () => {
+        if (f.kind === 'maker') {
+          modelMaker = f.id;
+          modelProv = 'all';
+        } else {
+          modelProv = f.id;
+          modelMaker = 'all';
+        }
+        modelMine = false;
+        modelQuery = '';
+        renderModels();
+        $('modelList').querySelector('.model-scroll').scrollTop = 0;
+      });
+      box.appendChild(b);
+    }
+    box.hidden = !found.length;
   }
 
   // Your own machine: what ComfyUI already has of each model's files, to offer the install (asked once in a while).
@@ -5202,6 +5238,13 @@ function addFaceDownload(root) {
       modelQuery = find.value;
       filterModels();
     });
+    find.addEventListener('keydown', (e) => {
+      const first = e.key === 'Enter' && $('modelList').querySelector('.find-offers:not([hidden]) button');
+      if (first) {
+        e.preventDefault();
+        first.click();
+      }
+    });
     const tools = document.createElement('div');
     tools.className = 'sheet-tools';
     tools.append(...(modelProv === 'all' || CREDIT_USD[modelProv] ? [moneyButtons()] : []), modelSortButtons(), modelSizeButtons());
@@ -5247,71 +5290,81 @@ function addFaceDownload(root) {
     }
     block(t('filterType'), MODEL_FILTERS.map((id) => sideCheck(t(id === 'open' ? 'weightsOpen' : 'weightsRefs'), id, all.filter((m) => inProv(m) && passes(m, id)).length)));
     {
+      // The two menus of the left column, built the same way (the menu of the browser cannot show logos).
+      const dropdown = (key, id, title, mark, text, on, rows) => {
+        const shut = () => {
+          sideMenu = '';
+          renderModels();
+          $(id).focus({ preventScroll: true });
+        };
+        const pick = document.createElement('button');
+        pick.type = 'button';
+        pick.className = `maker-select${on ? ' on' : ''}`;
+        pick.id = id;
+        pick.setAttribute('aria-label', title);
+        pick.setAttribute('aria-expanded', sideMenu === key ? 'true' : 'false');
+        const words = document.createElement('span');
+        words.textContent = text;
+        pick.append(mark, words);
+        pick.addEventListener('click', () => {
+          sideMenu = sideMenu === key ? '' : key;
+          renderModels();
+          $(id).focus({ preventScroll: true });
+        });
+        const items = [pick];
+        if (sideMenu === key) {
+          const menu = document.createElement('div');
+          menu.className = 'maker-menu';
+          for (const r of rows) {
+            const row = sideButton(r.name, r.on, r.count, () => {
+              r.act();
+              modelMine = false;
+              shut();
+              $('modelList').querySelector('.model-scroll').scrollTop = 0;
+            }, r.mark);
+            row.disabled = !!r.disabled;
+            if (r.nokey) {
+              row.classList.add('nokey');
+              row.title = r.nokey;
+            }
+            menu.appendChild(row);
+          }
+          menu.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            e.preventDefault();
+            e.stopPropagation();
+            shut();
+          });
+          items.push(menu);
+        }
+        block(title, items);
+      };
       const inProvOnly = (m) => modelProv === 'all' || !!m.engines[modelProv];
       const count = (f) => all.filter((m) => (f === 'all' || makerKey(m) === f) && inProvOnly(m) && passesAll(m)).length;
       const makers = [...new Set(all.map(makerKey).filter(Boolean))].sort((a, b) => makerName(a).localeCompare(makerName(b), undefined, { sensitivity: 'base' }));
-      const mark = (f) => (f === 'all' ? allMark() : logo(f, makerName(f).slice(0, 1), 'small'));
-      const shut = () => {
-        makerOpen = false;
-        renderModels();
-        $('modelMaker').focus({ preventScroll: true });
-      };
-      // A menu of our own: the one of the browser cannot show logos.
-      const pick = document.createElement('button');
-      pick.type = 'button';
-      pick.className = `maker-select${modelMaker !== 'all' ? ' on' : ''}`;
-      pick.id = 'modelMaker';
-      pick.setAttribute('aria-label', t('filterMaker'));
-      pick.setAttribute('aria-expanded', makerOpen ? 'true' : 'false');
-      const words = document.createElement('span');
-      words.textContent = modelMaker === 'all' ? `${t('makerAll')} (${count('all')})` : `${makerName(modelMaker)} (${count(modelMaker)})`;
-      pick.append(mark(modelMaker), words);
-      pick.addEventListener('click', () => {
-        makerOpen = !makerOpen;
-        renderModels();
-        $('modelMaker').focus({ preventScroll: true });
-      });
-      const items = [pick];
-      if (makerOpen) {
-        const menu = document.createElement('div');
-        menu.className = 'maker-menu';
-        for (const f of ['all', ...makers]) {
-          const row = sideButton(f === 'all' ? t('makerAll') : makerName(f), f === modelMaker, count(f), () => {
-            modelMaker = f;
-            modelMine = false;
-            shut();
-            $('modelList').querySelector('.model-scroll').scrollTop = 0;
-          }, mark(f));
-          row.disabled = f !== 'all' && f !== modelMaker && !count(f);
-          menu.appendChild(row);
-        }
-        menu.addEventListener('keydown', (e) => {
-          if (e.key !== 'Escape') return;
-          e.preventDefault();
-          e.stopPropagation();
-          shut();
-        });
-        items.push(menu);
-      }
-      block(t('filterMaker'), items);
+      const makerMark = (f) => (f === 'all' ? allMark() : logo(f, makerName(f).slice(0, 1), 'small'));
+      dropdown('maker', 'modelMaker', t('filterMaker'), makerMark(modelMaker),
+        modelMaker === 'all' ? `${t('makerAll')} (${count('all')})` : `${makerName(modelMaker)} (${count(modelMaker)})`, modelMaker !== 'all',
+        ['all', ...makers].map((f) => ({
+          name: f === 'all' ? t('makerAll') : makerName(f), mark: makerMark(f), count: count(f), on: f === modelMaker,
+          disabled: f !== 'all' && f !== modelMaker && !count(f), act: () => { modelMaker = f; },
+        })));
+      const n = (p) => all.filter((m) => (p === 'all' || m.engines[p]) && inMaker(m) && passesAll(m)).length;
+      const provMark = (p) => (p === 'all' ? allMark() : logo(p, shortName(p).slice(0, 2), 'small'));
+      // The providers with a key first.
+      const ordered = [...provs.filter((p) => hasKeyFor(p)), ...provs.filter((p) => !hasKeyFor(p))];
+      dropdown('prov', 'modelProvider', t('provider'), provMark(modelProv),
+        modelProv === 'all' ? `${t('provAll')} (${n('all')})` : `${shortName(modelProv)} (${n(modelProv)})`, modelProv !== 'all',
+        ['all', ...ordered].map((p) => ({
+          name: p === 'all' ? t('provAll') : shortName(p), mark: provMark(p), count: n(p), on: !modelMine && p === modelProv,
+          // Without a key yet: its models show dimmed, under a message that leads to the providers window.
+          nokey: p === 'all' || hasKeyFor(p) ? '' : t('noKeyTip').replace('{p}', shortName(p)), act: () => { modelProv = p; },
+        })));
+      modelFacets = [
+        ...makers.map((f) => ({ kind: 'maker', id: f, name: makerName(f), label: t('filterMaker'), mark: () => makerMark(f) })),
+        ...ordered.map((p) => ({ kind: 'prov', id: p, name: shortName(p), label: t('provider'), mark: () => provMark(p) })),
+      ];
     }
-    block(t('provider'), ['all', ...provs].map((p) => {
-      const ok = p === 'all' || hasKeyFor(p);
-      const n = all.filter((m) => (p === 'all' || m.engines[p]) && inMaker(m) && passesAll(m)).length;
-      const b = sideButton(p === 'all' ? t('provAll') : shortName(p), !modelMine && p === modelProv, n, () => {
-        modelMine = false;
-        // Without a key yet: its models show dimmed, under a message that leads to the providers window.
-        modelProv = p;
-        renderModels();
-        $('modelList').querySelector('.model-scroll').scrollTop = 0;
-      }, p === 'all' ? allMark() : logo(p, shortName(p).slice(0, 2), 'small'));
-      if (!ok) {
-        b.classList.add('nokey');
-        b.title = t('noKeyTip').replace('{p}', shortName(p));
-      }
-      return b;
-    }));
-    side.lastElementChild.classList.add('side-provs');
     const scroller = document.createElement('div');
     scroller.className = 'model-scroll';
     scroller.addEventListener('scroll', closeProvPick, { passive: true });
@@ -5340,7 +5393,27 @@ function addFaceDownload(root) {
       });
       main.appendChild(chip);
     }
-    main.append(scroller);
+    if (modelProv !== 'all') {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'maker-chip';
+      chip.title = t('provAll');
+      chip.append(`${t('provider')} : ${shortName(modelProv)}`);
+      const x = document.createElement('span');
+      x.setAttribute('aria-hidden', 'true');
+      x.textContent = '✕';
+      chip.appendChild(x);
+      chip.addEventListener('click', () => {
+        modelProv = 'all';
+        renderModels();
+        $('modelProvider').focus({ preventScroll: true });
+      });
+      main.appendChild(chip);
+    }
+    const offers = document.createElement('div');
+    offers.className = 'find-offers';
+    offers.hidden = true;
+    main.append(offers, scroller);
     cols.append(side, main);
     list.append(top, cols);
     if (modelProv !== 'all' && !hasKeyFor(modelProv)) showKeyNotice(modelProv);

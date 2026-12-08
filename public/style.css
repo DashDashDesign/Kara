@@ -1440,6 +1440,7 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .model-tile .thumb.no-pic .initial{display:none}
 @media (max-width:1200px){
   .side-block:has(.maker-menu){flex-wrap:wrap;overflow:visible}
+  .side-block .maker-select{flex:1 1 0;width:auto}
   .maker-menu{flex:1 0 100%;max-height:220px;overflow-x:hidden}
   .maker-menu .side-pick{border:0;border-radius:9px;min-height:36px}
   .sheet-side > .side-mine{display:inline-flex;width:auto;margin:6px 0 2px;gap:10px}
@@ -1458,12 +1459,11 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
   .sheet-side .side-block:has(.maker-menu){position:relative}
   .sheet-side .maker-menu{position:absolute;z-index:6;left:0;right:0;top:100%;max-height:min(340px,38vh);box-shadow:0 14px 34px rgba(0,0,0,.6)}
 }
-/* The top of the left column never moves: if the window is short, only the providers under "All" scroll */
-@media (min-width:1201px){
-  .sheet-side{display:flex;flex-direction:column}
-  .sheet-side > *{flex:none}
-  .sheet-side > .side-provs{flex:1 1 0;min-height:96px;overflow-y:auto;overscroll-behavior:contain;align-content:start}
-  .side-provs > .side-title,.side-provs > .side-title + .side-pick{position:sticky;top:0;z-index:2;background-color:#141416}
-  .side-provs > .side-title + .side-pick{top:19px}
-  .side-provs > .side-title + .side-pick[aria-pressed="true"]{background-color:#19261d}
-}
+/* Search field: makers and providers offered as filters */
+.find-offers{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.find-offers[hidden]{display:none}
+.find-offer{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(62,207,96,.5);border-radius:999px;background:rgba(62,207,96,.08);color:var(--txt);font:500 13px var(--corps);cursor:pointer}
+.find-offer:hover,.find-offer:focus-visible{background:rgba(62,207,96,.2);outline:none}
+.find-offer .logo{margin:0}
+.find-offer small{color:var(--txt-60);font:400 11px var(--mono)}
+.maker-menu .side-pick.nokey{opacity:.55}

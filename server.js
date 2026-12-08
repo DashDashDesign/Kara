@@ -213,6 +213,7 @@ async function handleApi(req, res, url) {
       throw err;
     }
   }
+  if (route === '/api/custom-models/catalog' && req.method === 'GET') return send(res, 200, { models: await custom.catalog().catch(() => []) });
   if (route === '/api/custom-models/remove' && req.method === 'POST') {
     const body = await readBody(req);
     return send(res, 200, { ok: custom.remove(String(body.id || '')) });
@@ -223,12 +224,12 @@ async function handleApi(req, res, url) {
     const body = await readBody(req);
     const m = custom.load().find((x) => x.id === body.id);
     if (!m) return send(res, 200, { ok: false, error: 'unknown' });
-    const replicate = m.provider === 'replicate';
-    const key = ((replicate ? process.env.REPLICATE_API_TOKEN : process.env.FAL_KEY) || '').trim();
-    if (!key) return send(res, 200, { ok: false, error: replicate ? 'nokeyrep' : 'nokey' });
-    const client = replicate
-      ? more.client('replicate', { key, api: process.env.REPLICATE_URL })
-      : require('./lib/fal').client({ key, queue: process.env.FAL_QUEUE_URL, api: process.env.FAL_API_URL });
+    const provider = m.provider || 'fal';
+    const key = custom.keyOf(provider);
+    if (!key) return send(res, 200, { ok: false, error: 'nokeyp', detail: custom.PROVIDERS[provider].name });
+    const client = provider === 'fal' ? require('./lib/fal').client({ key, queue: process.env.FAL_QUEUE_URL, api: process.env.FAL_API_URL })
+      : provider === 'router' ? require('./lib/router').client({ key, api: process.env.COMFY_ROUTER_URL || undefined })
+        : more.client(provider, { key, api: process.env[more.SPECS[provider].urlEnv] });
     try {
       const started = Date.now();
       const id = await client.queue({ prompt: 'studio portrait photo of a woman with wavy brown hair, white shirt, neutral grey background, head and shoulders', seed: randomSeed(), width: 1024, height: 1024, model: m.id, resolution: m.resolutions[0].id, refs: [] });
@@ -237,15 +238,17 @@ async function handleApi(req, res, url) {
         const j = await client.job(id);
         if (j.status === 'error') return send(res, 200, { ok: false, error: 'failed', detail: j.error });
         if (j.status !== 'done') continue;
-        if (!j.urls.length) return send(res, 200, { ok: false, error: 'noimage' });
+        const inline = j.inline && j.inline[0];
+        if (!j.urls.length && !inline) return send(res, 200, { ok: false, error: 'noimage' });
         const seconds = (Date.now() - started) / 1000;
-        const out = await fetch(j.urls[0], { signal: AbortSignal.timeout(60000) });
+        // Some models send the image itself instead of a link.
+        const out = inline ? new Response(Buffer.from(inline.data, 'base64'), { headers: { 'content-type': inline.type } }) : await fetch(j.urls[0], { signal: AbortSignal.timeout(60000) });
         const image = Buffer.from(await out.arrayBuffer());
         if (!out.ok || !image.length || image.length > 30e6) return send(res, 200, { ok: false, error: 'noimage' });
         const type = out.headers.get('content-type') || '';
         const ext = type.includes('jpeg') ? 'jpg' : type.includes('webp') ? 'webp' : 'png';
-        // Replicate gives no price through its API.
-        const usd = replicate ? null : custom.costOf(await client.price(m.endpoint), j.mp);
+        // Only fal gives a price per call; WaveSpeed's base price is already kept with the model.
+        const usd = provider === 'fal' ? custom.costOf(await client.price(m.endpoint), j.mp) : null;
         return send(res, 200, { ok: true, test: custom.setTest(m.id, { image, ext, seconds, usd }) });
       }
       return send(res, 200, { ok: false, error: 'slow' });
