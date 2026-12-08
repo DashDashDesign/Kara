@@ -3314,8 +3314,8 @@
       "name": "Midjourney V8.2",
       "open": false,
       "refs": false,
-      "en": "Midjourney's own model, known for its look. Text only. Makes four images at once.",
-      "fr": "Le modèle de Midjourney, connu pour son style. Texte seulement. Fait quatre images d'un coup.",
+      "en": "Unofficial access: Midjourney has no API, and its terms forbid automated tools and reselling. AceDataCloud gets it through its own accounts; image rights are uncertain and the service can stop at any time. Text only, four images at once.",
+      "fr": "Accès non officiel : Midjourney n'a pas d'API, et ses conditions interdisent les outils automatisés et la revente. AceDataCloud y accède avec ses propres comptes ; les droits sur les images sont incertains et le service peut s'arrêter à tout moment. Texte seulement, quatre images d'un coup.",
       "engines": {
         "acedata": {
           "ratios": [

@@ -1031,7 +1031,7 @@
   const LOGO_DOMAINS = {
     kie: 'kie.ai', fal: 'fal.ai', magnific: 'magnific.com', cloud: 'comfy.org', router: 'comfy.org', local: 'comfy.org',
     wavespeed: 'wavespeed.ai', replicate: 'replicate.com', bfl: 'bfl.ai', imagineart: 'imagine.art', toapis: 'toapis.com', acedata: 'acedata.cloud',
-    KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art', MJ: 'midjourney.com',
+    KL: 'kling.ai', MM: 'minimax.io', GK: 'x.ai', RC: 'recraft.ai', MG: 'magnific.com', MS: 'microsoft.com', IA: 'imagine.art',
     ZI: 'tongyi.aliyun.com', QW: 'qwen.ai', FX: 'bfl.ai', NB: 'gemini.google.com', GPT: 'openai.com', SD: 'seed.bytedance.com', KR: 'krea.ai', ID: 'ideogram.ai', HD: 'hidream.ai',
   };
   function logo(id, text, cls = '') {

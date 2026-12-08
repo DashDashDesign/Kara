@@ -83,9 +83,11 @@ Open **Balance and keys** at the top right of the app. Each provider has its pag
 | **Black Forest Labs** | An API key | FLUX 3.1, 3, 3 Klein, 2 Pro and 2 Max |
 | **ImagineArt** | An API key | Z-Image Turbo, ImagineArt 2.0, ImagineArt 1.5 Pro, ImagineArt 1.5 (text only) |
 | **ToAPIs** | An API key | Nano Banana (Pro, 2.1, 2, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Qwen-Image 3 and 3 Pro, FLUX 2 Pro and Flex, Seedream 5.5, 5 Pro, 5 Lite, 4.5 and 4, Kling Image 4.0, MiniMax H3 Image, Grok Imagine 2.0 |
-| **AceDataCloud** | An API key | Midjourney V8.2 (only here), Nano Banana (Pro, 2.1, 2, 2 Lite, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5, 5 Pro, 5 Flash, 5 Lite, 4.5 and 4, FLUX 2 Pro, Flex and Max (text only), Qwen-Image 3 and 3 Pro (text only) |
+| **AceDataCloud** | An API key | Midjourney V8.2 (unofficial access, see below), Nano Banana (Pro, 2.1, 2, 2 Lite, first version), GPT Image 2, 2.5 and 2.6 (Flare and Sunburst), Seedream 5.5, 5 Pro, 5 Flash, 5 Lite, 4.5 and 4, FLUX 2 Pro, Flex and Max (text only), Qwen-Image 3 and 3 Pro (text only) |
 
 When a model exists at several providers, Kara uses the first one you have a key for and remembers your choice per model. Every image keeps the name of the provider that made it.
+
+**About Midjourney:** Midjourney has no official API, and its terms of service forbid automated tools and reselling access. AceDataCloud offers it anyway, through its own accounts. Kara lists it as unofficial: use it at your own risk, the rights on its images are uncertain, and it can stop working at any time. Kara is not affiliated with Midjourney.
 
 Models with open weights are marked **Open** in the model window, the others **API**. Each model keeps its own license; this repository contains no model.
 
