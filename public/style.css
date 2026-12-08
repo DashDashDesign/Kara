@@ -1372,3 +1372,8 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .prov-total-chips button[aria-pressed="true"]{opacity:1;filter:none;border-color:rgba(62,207,96,.7)}
 .prov-total-chips button:hover{opacity:1}
 .prov-total-chips .logo{margin:0}
+
+.key-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.key-buttons[hidden]{display:none}
+.key-btn{text-decoration:none;justify-self:start;align-self:flex-start}
+.key-btn:hover{color:var(--txt);border-color:rgba(62,207,96,.55)}

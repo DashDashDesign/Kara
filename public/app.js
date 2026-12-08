@@ -369,7 +369,7 @@
       keySaved: 'A key is saved. Type a new one to replace it.',
       keyNone: 'Paste your key here',
       keyOwn: 'Your {p} key',
-      getKey: 'No key yet? Create one here',
+      getKey: 'Create a key',
       remember: 'Remember on this device',
       byokNote: 'Your key is sent with each generation over an encrypted connection, used for that call only, never stored on the server.',
       localNote: 'Saved in the .env file on your own machine. The key is never shown again.',
@@ -790,7 +790,7 @@
       keySaved: 'Une clé est enregistrée. Tapez-en une nouvelle pour la remplacer.',
       keyNone: 'Collez votre clé ici',
       keyOwn: 'Votre clé {p}',
-      getKey: 'Pas encore de clé ? Créez-la ici',
+      getKey: 'Créer une clé',
       remember: 'Retenir sur cet appareil',
       byokNote: "Votre clé part avec chaque génération sur une connexion chiffrée, sert pour cet appel seulement et n'est jamais stockée sur le serveur.",
       localNote: "Enregistrée dans le fichier .env de votre machine. La clé n'est plus jamais affichée.",
@@ -6525,7 +6525,7 @@ function addFaceDownload(root) {
     button(t('provModels'), () => openModels(provider));
     if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount))) {
       const a = document.createElement('a');
-      a.className = 'key-link';
+      a.className = 'ghost small key-btn';
       a.href = BALANCE_PAGES[provider];
       a.target = '_blank';
       a.rel = 'noopener';
@@ -6568,7 +6568,7 @@ function addFaceDownload(root) {
     if (!top) {
       top = document.createElement('a');
       top.id = 'topUpLink';
-      top.className = 'key-link';
+      top.className = 'ghost small key-btn';
       top.target = '_blank';
       top.rel = 'noopener';
       $('keyLink').after(top);
@@ -6576,6 +6576,7 @@ function addFaceDownload(root) {
     top.hidden = !TOPUP_PAGES[provider] || !saved;
     top.href = TOPUP_PAGES[provider] || '#';
     top.textContent = `${t('topUp')} ↗`;
+    $('keyButtons').hidden = $('keyLink').hidden && top.hidden;
     $('rememberRow').hidden = !info.byok;
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
