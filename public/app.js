@@ -8046,7 +8046,9 @@ function addFaceDownload(root) {
     await loadPreviews();
     state.selection = { ...state.cfg.options.defaults };
     const savedModel = modelById(read('kara-model'));
-    useModel(savedModel && readyProvidersOf(savedModel).length ? savedModel.id : state.cfg.models.default);
+    // First visit: Nano Banana 3 when a provider with a key can run it (the model window then opens in the middle of the list, not at its end), else the default model.
+    const starter = modelById('nano-banana-3');
+    useModel(savedModel && readyProvidersOf(savedModel).length ? savedModel.id : (starter && readyProvidersOf(starter).length ? starter.id : state.cfg.models.default));
     try {
       const r = JSON.parse(read('kara-render') || 'null');
       if (r && typeof r === 'object') state.render = { ...state.render, ...r };
