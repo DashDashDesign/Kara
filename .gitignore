@@ -21,3 +21,6 @@ notes/
 .claude/hooks/
 CRAFT_ANYTHING/
 .claude/launch.json
+
+# Models you added yourself (kept through updates)
+user/
