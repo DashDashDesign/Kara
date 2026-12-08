@@ -77,6 +77,11 @@ delete fal.MODELS['custom-t'];
   assert.strictEqual(ws.spec.edit, 'a/b/edit');
   assert.strictEqual(ws.spec.maxRefs, 3);
   assert.strictEqual(ws.usd, 0.02);
+  const other = custom.readWaveSpeed('a/c', [
+    { model_id: 'a/c', type: 'text-to-image', api_schema: sheet({ prompt: {} }) },
+    { model_id: 'a/c/edit', type: 'image-to-image', api_schema: sheet({ prompt: {}, image_urls: { type: 'array' } }) },
+  ], ['1:1']);
+  assert.strictEqual(other.spec.refsField, 'image_urls');
   const bfl = custom.readBfl('flux-x', { paths: { '/v1/flux-x': { post: { requestBody: { content: { 'application/json': { schema: { properties: { prompt: {}, width: {}, height: {}, input_image: {}, input_image_2: {} } } } } } } } } }, ['1:1']);
   assert.strictEqual(bfl.spec.maxRefs, 2);
   const route = (schema) => ({ paths: { '/v2/models/krea/krea-2': { post: { requestBody: { content: { 'application/json': { schema } } } } } } });
