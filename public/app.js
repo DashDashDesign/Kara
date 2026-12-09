@@ -380,6 +380,7 @@
       join: 'Create an account',
       referral: 'referral link',
       remember: 'Remember on this device',
+      rememberHint: 'Applies to all your keys. Unticked, they are forgotten when you close the page. They are kept only in this browser, never sent to Kara.',
       byokNote: 'Your key is sent with each generation over an encrypted connection, used for that call only, never stored on the server.',
       localNote: 'Saved in the .env file on your own machine. The key is never shown again.',
       save: 'Save',
@@ -810,6 +811,7 @@
       join: 'Créer un compte',
       referral: 'lien affilié',
       remember: 'Retenir sur cet appareil',
+      rememberHint: "Vaut pour toutes vos clés. Décochée, elles sont oubliées à la fermeture de la page. Elles restent uniquement dans ce navigateur, jamais envoyées à Kara.",
       byokNote: "Votre clé part avec chaque génération sur une connexion chiffrée, sert pour cet appel seulement et n'est jamais stockée sur le serveur.",
       localNote: "Enregistrée dans le fichier .env de votre machine. La clé n'est plus jamais affichée.",
       save: 'Enregistrer',
@@ -6703,6 +6705,11 @@ function addFaceDownload(root) {
   function renderProviderRows(provider) {
     const list = $('providerList');
     const at = list.scrollTop;
+    // The key-keeping choice is parked (hidden, in the page) while the list is redrawn, so it keeps its state and its texts.
+    if (rememberWrap && rememberWrap.parentNode === list) {
+      rememberWrap.hidden = true;
+      document.body.appendChild(rememberWrap);
+    }
     list.textContent = '';
     const q = $('provFind').value.trim().toLowerCase();
     const ids = SHOWN.filter((p) => providersHere().includes(p) && (!q || `${p} ${shortName(p)} ${STR[lang].providers[p].join(' ')}`.toLowerCase().includes(q)));
@@ -6756,7 +6763,38 @@ function addFaceDownload(root) {
       none.textContent = t('provNone');
       list.append(none);
     }
+    // Online: where the keys are kept is one choice for all of them, so it sits here and not in a provider's page.
+    if ((state.cfg.settings || {}).byok) list.append(rememberBlock());
     list.scrollTop = at;
+  }
+
+  let rememberWrap = null;
+  let rememberHint = null;
+  function rememberBlock() {
+    if (!rememberWrap) {
+      const row = $('rememberRow');
+      const box = $('rememberKey');
+      // Ticked, unless a key was kept for this visit only.
+      try {
+        box.checked = !BYOK.some((p) => keys[p] && !localStorage.getItem(`kara-user-key-${p}`) && sessionStorage.getItem(`kara-user-key-${p}`));
+      } catch (err) {
+        /* storage blocked: leave it ticked */
+      }
+      // Changing it applies to every key already entered.
+      box.addEventListener('change', () => {
+        for (const p of BYOK) if (keys[p]) storeKey(p, keys[p], box.checked);
+      });
+      const hint = document.createElement('p');
+      hint.className = 'menu-note';
+      rememberHint = hint;
+      rememberWrap = document.createElement('div');
+      rememberWrap.className = 'remember-block';
+      row.hidden = false;
+      rememberWrap.append(row, hint);
+    }
+    rememberHint.textContent = t('rememberHint');
+    rememberWrap.hidden = false;
+    return rememberWrap;
   }
 
   // What is left in all, in dollars: dollar balances as they are, credits at their known rate (CREDIT_USD, or the
@@ -6965,7 +7003,6 @@ function addFaceDownload(root) {
     top.href = TOPUP_PAGES[provider] || '#';
     top.textContent = `${t('topUp')} ↗`;
     $('keyButtons').hidden = $('keyLink').hidden && join.hidden && top.hidden;
-    $('rememberRow').hidden = !info.byok;
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
     $('saveSettings').hidden = !(info.editable || info.byok);
@@ -7552,7 +7589,8 @@ function addFaceDownload(root) {
       const help = s.mode === 'cloud' || s.mode === 'magnific' ? t(`${s.mode}Help_${s.code || 'http'}`) : s.mode === 'local' ? `${t('comfyHelp')} ${s.url}` : s.error;
       if (Number.isFinite(s.credits)) state.credits = s.credits;
       syncProvMenu();
-      if (!s.ok && !state.busy) showError(help);
+      // A missing key is no error to greet someone with: it is explained where it matters (the models, the providers window, the first image).
+      if (!s.ok && !state.busy && s.code !== 'nokey') showError(help);
       if (s.ok) {
         const shown = $('error').textContent;
         if (shown.startsWith(t('comfyHelp')) || shown.startsWith(t('cloudHelp_nokey').slice(0, 20)) || shown.startsWith(t('magnificHelp_nokey').slice(0, 20))) showError('');

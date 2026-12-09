@@ -1476,3 +1476,6 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .find-offer .logo{margin:0}
 .find-offer small{color:var(--txt-60);font:400 11px var(--mono)}
 .maker-menu .side-pick.nokey{opacity:.55}
+
+.remember-block{position:sticky;bottom:-12px;margin:14px -12px -12px;padding:12px;border-top:1px solid var(--bord);background:var(--bg);display:grid;gap:6px;z-index:2}
+.remember-block .check{white-space:normal}
