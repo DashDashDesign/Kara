@@ -678,6 +678,7 @@
       "id": "qwen-2-1",
       "name": "Qwen-Image 2.1",
       "open": true,
+      "license": "Qwen Research License",
       "refs": true,
       "maxRefs": 10,
       "en": "Text, or up to 10 reference images.",
