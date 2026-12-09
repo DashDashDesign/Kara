@@ -5389,7 +5389,8 @@ function addFaceDownload(root) {
       const makerMark = (f) => (f === 'all' ? allMark() : logo(f, makerName(f).slice(0, 1), 'small'));
       dropdown('maker', 'modelMaker', t('filterMaker'), makerMark(modelMaker),
         modelMaker === 'all' ? `${t('makerAll')} (${count('all')})` : `${makerName(modelMaker)} (${count(modelMaker)})`, modelMaker !== 'all',
-        ['all', ...makers].map((f) => ({
+        // On your own machine the makers with nothing to install are left out rather than greyed.
+        ['all', ...makers.filter((f) => modelProv !== 'local' || f === modelMaker || count(f))].map((f) => ({
           name: f === 'all' ? t('makerAll') : makerName(f), mark: makerMark(f), count: count(f), on: f === modelMaker,
           disabled: f !== 'all' && f !== modelMaker && !count(f), act: () => { modelMaker = f; },
         })));
