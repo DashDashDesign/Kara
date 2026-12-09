@@ -320,6 +320,7 @@
       removeConfirm: 'Delete {name} from your ComfyUI? This frees up to {gb} GB and cannot be undone (you can download it again). Files that another installed model needs are kept.',
       removedMsg: '{name} deleted: {gb} GB freed. Files shared with another model kept: {kept}.',
       sortBy: 'Sort by',
+      sortNew: 'New',
       sortDefault: 'A-Z',
       sortPrice: 'Price',
       sortTime: 'Time',
@@ -751,6 +752,7 @@
       removeConfirm: "Supprimer {name} de votre ComfyUI ? Cela libère jusqu'à {gb} Go et ne peut pas s'annuler (vous pourrez le retélécharger). Les fichiers dont un autre modèle installé a besoin sont gardés.",
       removedMsg: '{name} supprimé : {gb} Go libérés. Fichiers partagés avec un autre modèle et gardés : {kept}.',
       sortBy: 'Trier par',
+      sortNew: 'Nouveautés',
       sortDefault: 'A-Z',
       sortPrice: 'Prix',
       sortTime: 'Durée',
@@ -4772,8 +4774,9 @@ function addFaceDownload(root) {
   }
 
   // Sorting the models window: as listed, cheapest first, or fastest first (within each group, the models of the chosen provider only).
-  const SORTS = ['default', 'price', 'time'];
-  const modelSort = () => (SORTS.includes(read('kara-model-sort')) ? read('kara-model-sort') : 'default');
+  // 'default' is the A-Z order (its id is kept for the choice already saved in browsers); the order proposed first is the newest additions.
+  const SORTS = ['new', 'default', 'price', 'time'];
+  const modelSort = () => (SORTS.includes(read('kara-model-sort')) ? read('kara-model-sort') : 'new');
   // A number to compare, in the unit of the provider (dollars, or credits at Magnific). Unknown goes last.
   function priceValue(m, provider) {
     const engine = m.engines && m.engines[provider];
@@ -5442,9 +5445,11 @@ function addFaceDownload(root) {
     // A stable sort: models with the same figure keep the usual order (two unknown figures: infinity minus infinity is not a number).
     // Default order: alphabetical by name, so a family stays together (Ideogram 4, 4.5, 4.6...), numbers in numeric order.
     // The models without a key are not pushed to the end any more: they are already dimmed. With a price or a time sort, the ones you can run still come first.
-    const byName = modelSort() === 'default';
+    const byName = modelSort() === 'default' || modelSort() === 'new';
+    // Newest additions first (date and time of the commit that added the model); the ones added together stay in A-Z order.
+    const addedKey = (m) => (modelSort() === 'new' ? String(m.added || '') : '');
     const nameKey = (m) => m.name.replace(/([a-z])\.(\d)/gi, '$1 $2');
-    const order = (items) => items.map((m, i) => [m, i, byName ? 0 : late(m), sortKey(m)]).sort((a, b) => a[2] - b[2] || (byName ? nameKey(a[0]).localeCompare(nameKey(b[0]), undefined, { numeric: true, sensitivity: 'base' }) : a[3] === b[3] ? a[1] - b[1] : a[3] - b[3])).map(([m]) => m);
+    const order = (items) => items.map((m, i) => [m, i, byName ? 0 : late(m), sortKey(m)]).sort((a, b) => a[2] - b[2] || (byName ? addedKey(b[0]).localeCompare(addedKey(a[0])) || nameKey(a[0]).localeCompare(nameKey(b[0]), undefined, { numeric: true, sensitivity: 'base' }) : a[3] === b[3] ? a[1] - b[1] : a[3] - b[3])).map(([m]) => m);
     const grid = document.createElement('div');
     grid.className = 'tiles models';
     const shown = modelMine ? imported : all.filter((x) => inProv(x) && passesAll(x));

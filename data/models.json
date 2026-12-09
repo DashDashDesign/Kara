@@ -285,7 +285,8 @@
           }
         }
       },
-      "family": "ZI"
+      "family": "ZI",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "moss-image",
@@ -399,7 +400,8 @@
           }
         }
       },
-      "family": "MO"
+      "family": "MO",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "z-image-base",
@@ -494,7 +496,8 @@
           ]
         }
       },
-      "family": "ZI"
+      "family": "ZI",
+      "added": "2026-10-31T19:31"
     },
     {
       "id": "hidream-i1",
@@ -566,7 +569,8 @@
           }
         }
       },
-      "family": "HD"
+      "family": "HD",
+      "added": "2026-10-31T19:31"
     },
     {
       "id": "flux-2-dev",
@@ -640,7 +644,8 @@
           ]
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-10-31T19:31"
     },
     {
       "id": "qwen-2-1",
@@ -753,7 +758,8 @@
           }
         }
       },
-      "family": "QW"
+      "family": "QW",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "flux-3",
@@ -1033,7 +1039,8 @@
           }
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "flux-2-pro",
@@ -1271,7 +1278,8 @@
           }
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-10-31T19:31"
     },
     {
       "id": "flux-2-flex",
@@ -1391,7 +1399,8 @@
           }
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "flux-2-turbo",
@@ -1423,7 +1432,8 @@
           "secs": 12
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "flux-1-1-pro",
@@ -1471,7 +1481,8 @@
           ]
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "flux-2-max",
@@ -1644,7 +1655,8 @@
           }
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-10-31T19:31"
     },
     {
       "id": "flux-3-klein",
@@ -1884,7 +1896,8 @@
         }
       },
       "license": "FLUX Community License",
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "qwen-3",
@@ -2145,7 +2158,8 @@
           }
         }
       },
-      "family": "QW"
+      "family": "QW",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "qwen-3-pro",
@@ -2355,7 +2369,8 @@
           }
         }
       },
-      "family": "QW"
+      "family": "QW",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "nano-banana-pro",
@@ -2701,7 +2716,8 @@
           "maxRefs": 8
         }
       },
-      "family": "NB"
+      "family": "NB",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "nano-banana-3",
@@ -2928,7 +2944,8 @@
           }
         }
       },
-      "family": "NB"
+      "family": "NB",
+      "added": "2026-12-08T20:47"
     },
     {
       "id": "nano-banana-2-1",
@@ -3275,7 +3292,8 @@
           "maxRefs": 10
         }
       },
-      "family": "NB"
+      "family": "NB",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "nano-banana-2",
@@ -3614,7 +3632,8 @@
           "maxRefs": 10
         }
       },
-      "family": "NB"
+      "family": "NB",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "nano-banana-2-lite",
@@ -3799,7 +3818,8 @@
           "maxRefs": 10
         }
       },
-      "family": "NB"
+      "family": "NB",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "nano-banana",
@@ -4024,7 +4044,8 @@
           "maxRefs": 3
         }
       },
-      "family": "NB"
+      "family": "NB",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "midjourney",
@@ -4062,7 +4083,8 @@
           }
         }
       },
-      "family": "MJ"
+      "family": "MJ",
+      "added": "2026-12-08T07:06"
     },
     {
       "id": "gpt-image-2",
@@ -4375,7 +4397,8 @@
           "maxRefs": 16
         }
       },
-      "family": "GPT"
+      "family": "GPT",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "gpt-image-2-5-flare",
@@ -4680,7 +4703,8 @@
           "maxRefs": 16
         }
       },
-      "family": "GPT"
+      "family": "GPT",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "gpt-image-2-5-sunburst",
@@ -4985,7 +5009,8 @@
           "maxRefs": 16
         }
       },
-      "family": "GPT"
+      "family": "GPT",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "gpt-image-2-6-flare",
@@ -5232,7 +5257,8 @@
           "maxRefs": 16
         }
       },
-      "family": "GPT"
+      "family": "GPT",
+      "added": "2026-11-07T18:13"
     },
     {
       "id": "gpt-image-2-6-sunburst",
@@ -5479,7 +5505,8 @@
           "maxRefs": 16
         }
       },
-      "family": "GPT"
+      "family": "GPT",
+      "added": "2026-11-07T18:13"
     },
     {
       "id": "seedream-5-pro",
@@ -5825,7 +5852,8 @@
           }
         }
       },
-      "family": "SD"
+      "family": "SD",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "seedream-5-lite",
@@ -6098,7 +6126,8 @@
           }
         }
       },
-      "family": "SD"
+      "family": "SD",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "seedream-4-5",
@@ -6250,7 +6279,8 @@
           }
         }
       },
-      "family": "SD"
+      "family": "SD",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "seedream-4",
@@ -6378,7 +6408,8 @@
           "maxRefs": 10
         }
       },
-      "family": "SD"
+      "family": "SD",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "seedream-5-flash",
@@ -6607,7 +6638,8 @@
           }
         }
       },
-      "family": "SD"
+      "family": "SD",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "krea-3",
@@ -6726,7 +6758,8 @@
           ]
         }
       },
-      "family": "KR"
+      "family": "KR",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "krea-2-turbo",
@@ -6804,7 +6837,8 @@
           }
         }
       },
-      "family": "KR"
+      "family": "KR",
+      "added": "2026-10-31T19:31"
     },
     {
       "id": "ideogram-4-5",
@@ -6907,7 +6941,8 @@
           }
         }
       },
-      "family": "ID"
+      "family": "ID",
+      "added": "2026-10-30T13:24"
     },
     {
       "id": "ideogram-4",
@@ -6994,7 +7029,8 @@
           }
         }
       },
-      "family": "ID"
+      "family": "ID",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "seedream-5-5",
@@ -7257,7 +7293,8 @@
           }
         }
       },
-      "family": "SD"
+      "family": "SD",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "flux-3-1",
@@ -7479,7 +7516,8 @@
           }
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "kling-4",
@@ -7737,7 +7775,8 @@
           }
         }
       },
-      "family": "KL"
+      "family": "KL",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "minimax-h3",
@@ -7960,7 +7999,8 @@
           "maxRefs": 16
         }
       },
-      "family": "MM"
+      "family": "MM",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "ideogram-4-6",
@@ -8041,7 +8081,8 @@
           }
         }
       },
-      "family": "ID"
+      "family": "ID",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "grok-imagine-2",
@@ -8285,7 +8326,8 @@
           }
         }
       },
-      "family": "GK"
+      "family": "GK",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "recraft-4-1-pro",
@@ -8451,7 +8493,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "recraft-4-1",
@@ -8564,7 +8607,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "magnific-one",
@@ -8608,7 +8652,8 @@
           ]
         }
       },
-      "family": "MG"
+      "family": "MG",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "mai-image-2-7",
@@ -8699,7 +8744,8 @@
           "maxRefs": 5
         }
       },
-      "family": "MS"
+      "family": "MS",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "imagineart-2",
@@ -8736,7 +8782,8 @@
           "secs": 60
         }
       },
-      "family": "IA"
+      "family": "IA",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "imagineart-1-5-pro",
@@ -8770,7 +8817,8 @@
           "secs": 30
         }
       },
-      "family": "IA"
+      "family": "IA",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "imagineart-1-5",
@@ -8804,7 +8852,8 @@
           "secs": 32
         }
       },
-      "family": "IA"
+      "family": "IA",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "mystic",
@@ -8849,7 +8898,8 @@
           ]
         }
       },
-      "family": "MG"
+      "family": "MG",
+      "added": "2026-12-07T22:06"
     },
     {
       "id": "muse-image",
@@ -8941,7 +8991,8 @@
           }
         }
       },
-      "family": "MT"
+      "family": "MT",
+      "added": "2026-12-08T12:01"
     },
     {
       "id": "krea-2",
@@ -8976,7 +9027,8 @@
           "secs": 54
         }
       },
-      "family": "KR"
+      "family": "KR",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "krea-2-large",
@@ -9053,7 +9105,8 @@
           }
         }
       },
-      "family": "KR"
+      "family": "KR",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "krea-2-medium",
@@ -9130,7 +9183,8 @@
           }
         }
       },
-      "family": "KR"
+      "family": "KR",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "recraft-2",
@@ -9194,7 +9248,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "recraft-3",
@@ -9281,7 +9336,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "recraft-4",
@@ -9368,7 +9424,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "recraft-4-pro",
@@ -9455,7 +9512,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "recraft-4-1-flash",
@@ -9542,7 +9600,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "recraft-4-1-utility",
@@ -9655,7 +9714,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "recraft-4-1-utility-pro",
@@ -9768,7 +9828,8 @@
           }
         }
       },
-      "family": "RC"
+      "family": "RC",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "grok-imagine",
@@ -9840,7 +9901,8 @@
           "secs": 8
         }
       },
-      "family": "GK"
+      "family": "GK",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "grok-imagine-pro",
@@ -9886,7 +9948,8 @@
           "secs": 17
         }
       },
-      "family": "GK"
+      "family": "GK",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "grok-imagine-quality",
@@ -9961,7 +10024,8 @@
           "secs": 14
         }
       },
-      "family": "GK"
+      "family": "GK",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "flux-1-dev",
@@ -9999,7 +10063,8 @@
           "secs": 5
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "flux-1-1-pro-ultra",
@@ -10046,7 +10111,8 @@
           "secs": 10
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "flux-kontext-pro",
@@ -10096,7 +10162,8 @@
           "secs": 5
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "flux-kontext-max",
@@ -10146,7 +10213,8 @@
           "secs": 10
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "flux-2-klein-9b",
@@ -10199,7 +10267,8 @@
           "secs": 1
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "flux-2-klein-4b",
@@ -10276,7 +10345,8 @@
           }
         }
       },
-      "family": "FX"
+      "family": "FX",
+      "added": "2026-12-08T12:37"
     },
     {
       "id": "soul-2",
@@ -10320,7 +10390,8 @@
         }
       },
       "family": "HF",
-      "maxRefs": 1
+      "maxRefs": 1,
+      "added": "2026-12-08T16:08"
     },
     {
       "id": "soul-cinema",
@@ -10363,7 +10434,8 @@
           "secs": 15
         }
       },
-      "family": "HF"
+      "family": "HF",
+      "added": "2026-12-08T16:08"
     },
     {
       "id": "soul",
@@ -10406,7 +10478,8 @@
           "secs": 15
         }
       },
-      "family": "HF"
+      "family": "HF",
+      "added": "2026-12-08T16:08"
     }
   ],
   "default": "z-image-turbo",
