@@ -5531,7 +5531,12 @@ function addFaceDownload(root) {
     $('modelValue').textContent = current ? current.name : '';
     $('modelLabel').textContent = userProvider ? `${t('model')} · ${shortName(userProvider)}` : t('model');
     syncGuideDock();
-    if (current) infoLine.textContent = `${current.name}: ${label(current)}`;
+    if (current) {
+      // The chosen model's line shows the same way as on hover (name, description, pills).
+      const chosen = scroller.querySelector('.model-tile[aria-pressed="true"]');
+      if (chosen) chosen.dispatchEvent(new Event('mouseenter'));
+      else infoLine.textContent = `${current.name}: ${label(current)}`;
+    }
     scroller.scrollTop = at;
   }
 
