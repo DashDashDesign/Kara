@@ -4789,6 +4789,16 @@ function addFaceDownload(root) {
     return pill;
   }
 
+  // What each licence of the open models means, in a sentence, with where to read it.
+  const LICENSES = {
+    'Apache 2.0': { url: 'https://www.apache.org/licenses/LICENSE-2.0', en: 'Free for any use, commercial included. Just keep the licence notice.', fr: "Libre pour tout usage, commercial compris. Il suffit de garder la mention de la licence." },
+    MIT: { url: 'https://opensource.org/license/mit', en: 'Free for any use, commercial included, as long as the licence notice is kept.', fr: 'Libre pour tout usage, commercial compris, tant que la mention de la licence est conservée.' },
+    'FLUX Non-Commercial': { url: 'https://huggingface.co/black-forest-labs/FLUX.2-dev', en: 'Free for personal and research use. Using the model commercially needs a paid licence from Black Forest Labs.', fr: "Libre pour un usage personnel ou de recherche. Un usage commercial du modèle demande une licence payante de Black Forest Labs." },
+    'FLUX Community License': { url: 'https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy', en: 'Free for non-commercial use; commercial use only for qualifying users (see the licence).', fr: "Libre hors usage commercial ; l'usage commercial est réservé à certains utilisateurs (voir la licence)." },
+    'Krea 2 Community License': { url: 'https://huggingface.co/krea/Krea-2-Turbo/blob/main/LICENSE.pdf', en: "Krea's community licence: free to use within its terms. Read it before any commercial use.", fr: "Licence communautaire de Krea : libre dans le cadre de ses conditions. À lire avant tout usage commercial." },
+    'MiniMax Community License': { url: '', en: 'The weights are public, but the licence excludes the EU, the UK, the US and South Korea.', fr: "Les poids sont publics, mais la licence exclut l'UE, le Royaume-Uni, les États-Unis et la Corée du Sud." },
+  };
+
   // Sorting the models window: as listed, cheapest first, or fastest first (within each group, the models of the chosen provider only).
   // 'default' is the A-Z order (its id is kept for the choice already saved in browsers); the order proposed first is the newest additions.
   const SORTS = ['new', 'default', 'price', 'time'];
@@ -5159,12 +5169,8 @@ function addFaceDownload(root) {
     b.appendChild(pills);
     b.dataset.search = [m.name, m.id, m.family, m.license, m.en, m.fr].filter(Boolean).join(' ').toLowerCase();
     const info = () => {
-      const tags = [t(m.open ? 'openBadge' : 'apiBadge') + (m.license ? ` · ${m.license}` : '')];
-      if (m.refs) tags.push(`${t('refsBadge')} (${((m.engines && m.engines[provider] && m.engines[provider].maxRefs) || m.maxRefs) || m.maxRefs || ''})`);
-      if (m.needsRefs) tags.push(t('needsRefsBadge'));
-      const others = providersOf(m).filter((p) => p !== provider);
-      if (others.length) tags.push(`${t('via')} ${others.map(shortName).join(', ')}`);
-      // The name, the description in larger type, then the facts as small pills.
+      // The name and description, then a line of facts: how it is offered (API / open), the licence (a link, with what it allows),
+      // the reference images, and the providers that run it (with their logos).
       const head = document.createElement('p');
       head.className = 'mi-text';
       const nm = document.createElement('strong');
@@ -5172,12 +5178,50 @@ function addFaceDownload(root) {
       head.append(nm, ` ${label(m)}`);
       const facts = document.createElement('p');
       facts.className = 'mi-tags';
-      for (const tag of tags) {
-        const pill = document.createElement('span');
-        pill.textContent = tag;
-        facts.appendChild(pill);
+      const kind = document.createElement('span');
+      kind.className = `mi-kind ${m.open ? 'open' : 'api'}`;
+      kind.textContent = t(m.open ? 'openBadge' : 'apiBadge');
+      facts.appendChild(kind);
+      const lic = m.license ? LICENSES[m.license] : null;
+      if (m.license) {
+        const el = document.createElement(lic && lic.url ? 'a' : 'span');
+        el.className = 'mi-pill mi-license';
+        el.textContent = m.license;
+        if (lic) {
+          el.title = lic[lang] || lic.en;
+          if (lic.url) {
+            el.href = lic.url;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+            el.textContent += ' ↗';
+          }
+        }
+        facts.appendChild(el);
       }
-      $('modelInfo').replaceChildren(head, facts);
+      const takes = m.refs ? ((m.engines && m.engines[provider] && m.engines[provider].maxRefs) || m.maxRefs || '') : null;
+      if (m.refs) facts.appendChild(Object.assign(document.createElement('span'), { className: 'mi-pill', textContent: `${t('refsBadge')} (${takes})` }));
+      if (m.needsRefs) facts.appendChild(Object.assign(document.createElement('span'), { className: 'mi-pill', textContent: t('needsRefsBadge') }));
+      const others = providersOf(m).filter((p) => p !== provider);
+      if (others.length) {
+        const via = document.createElement('span');
+        via.className = 'mi-via';
+        via.append(`${t('via')} `);
+        for (const o of others) {
+          const chip = document.createElement('span');
+          chip.className = 'mi-prov';
+          chip.append(logo(o, shortName(o).slice(0, 1), 'tiny'), o === 'local' ? t('whereLocal') : shortName(o));
+          via.appendChild(chip);
+        }
+        facts.appendChild(via);
+      }
+      const rows = [head, facts];
+      if (lic) {
+        const note = document.createElement('p');
+        note.className = 'mi-lic-note';
+        note.textContent = `${m.license}: ${lic[lang] || lic.en}`;
+        rows.push(note);
+      }
+      $('modelInfo').replaceChildren(...rows);
     };
     b.addEventListener('mouseenter', info);
     b.addEventListener('focus', info);
