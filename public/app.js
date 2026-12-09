@@ -321,6 +321,8 @@
       removedMsg: '{name} deleted: {gb} GB freed. Files shared with another model kept: {kept}.',
       sortBy: 'Sort by',
       sortNew: 'New',
+      whereOnline: 'Online',
+      whereLocal: 'Your machine',
       sortDefault: 'A-Z',
       sortPrice: 'Price',
       sortTime: 'Time',
@@ -753,6 +755,8 @@
       removedMsg: '{name} supprimé : {gb} Go libérés. Fichiers partagés avec un autre modèle et gardés : {kept}.',
       sortBy: 'Trier par',
       sortNew: 'Nouveautés',
+      whereOnline: 'En ligne',
+      whereLocal: 'Sur ma machine',
       sortDefault: 'A-Z',
       sortPrice: 'Prix',
       sortTime: 'Durée',
@@ -5109,7 +5113,10 @@ function addFaceDownload(root) {
     // Your own machine: a model whose files are not in ComfyUI yet gets an install button, with the size to download.
     const files = provider === 'local' && here ? localInfo[m.id] : null;
     if (files && files.supported && files.comfy) {
-      if (files.files.some((f) => !f.present)) pills.appendChild(installPill(m, files));
+      if (files.files.some((f) => !f.present)) {
+        b.classList.add('not-installed');
+        pills.appendChild(installPill(m, files));
+      }
       else {
         // Everything is already in ComfyUI: say so, quietly.
         const ok = document.createElement('small');
@@ -5162,6 +5169,12 @@ function addFaceDownload(root) {
       refreshStatus();
       syncBalances();
       $('modelDlg').close();
+      // A short pulse of the Model button confirms the choice.
+      const mb = $('modelBtn');
+      mb.classList.remove('pulse');
+      void mb.offsetWidth;
+      mb.classList.add('pulse');
+      setTimeout(() => mb.classList.remove('pulse'), 900);
       renderModels();
       renderAdvanced();
       renderRefs();
@@ -5373,13 +5386,35 @@ function addFaceDownload(root) {
       // The providers with a key first.
       // Your own machine (free) always comes first, right after "All".
       const rest = provs.filter((p) => p !== 'local');
-      const ordered = [...provs.filter((p) => p === 'local'), ...rest.filter((p) => hasKeyFor(p)), ...rest.filter((p) => !hasKeyFor(p))];
-      dropdown('prov', 'modelProvider', t('provider'), provMark(modelProv),
+      const ordered = [...rest.filter((p) => hasKeyFor(p)), ...rest.filter((p) => !hasKeyFor(p))];
+      // Online or on your own machine: a switch above the providers, which only list the online ones.
+      if (provs.includes('local')) {
+        const where = document.createElement('div');
+        where.className = 'where-switch';
+        where.setAttribute('role', 'group');
+        for (const [id, label] of [['online', t('whereOnline')], ['local', t('whereLocal')]]) {
+          const on = (modelProv === 'local') === (id === 'local');
+          const wb = document.createElement('button');
+          wb.type = 'button';
+          wb.textContent = label;
+          wb.setAttribute('aria-pressed', on ? 'true' : 'false');
+          wb.addEventListener('click', () => {
+            if (on) return;
+            modelProv = id === 'local' ? 'local' : 'all';
+            modelMine = false;
+            sideMenu = '';
+            renderModels();
+            $('modelList').querySelector('.model-scroll').scrollTop = 0;
+          });
+          where.appendChild(wb);
+        }
+        side.prepend(where);
+      }
+      if (modelProv !== 'local') dropdown('prov', 'modelProvider', t('provider'), provMark(modelProv),
         modelProv === 'all' ? `${t('provAll')} (${n('all')})` : `${shortName(modelProv)} (${n(modelProv)})`, modelProv !== 'all',
         ['all', ...ordered].map((p) => ({
           name: p === 'all' ? t('provAll') : shortName(p), mark: provMark(p), count: n(p), on: !modelMine && p === modelProv,
           // Without a key yet: its models show dimmed, under a message that leads to the providers window.
-          free: p === 'local',
           nokey: p === 'all' || hasKeyFor(p) ? '' : t('noKeyTip').replace('{p}', shortName(p)), act: () => { modelProv = p; },
         })));
       modelFacets = [
@@ -5415,7 +5450,7 @@ function addFaceDownload(root) {
       });
       main.appendChild(chip);
     }
-    if (modelProv !== 'all') {
+    if (modelProv !== 'all' && modelProv !== 'local') {
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'maker-chip';
