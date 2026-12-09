@@ -5,7 +5,7 @@ Each version, newest first. The section of a version is also the text of its rel
 ## v1.6.0 (8 December 2026)
 
 ### New
-- Nano Banana 3 (Google, 8 December 2026), 73 models in all: precise edits, transparent backgrounds, up to 8K, up to 14 reference images. Available at fal, Replicate, and OpenRouter. It is the model chosen on a first visit.
+- Nano Banana 3 (Google, 8 December 2026), 73 models in all: precise edits, transparent backgrounds, up to 8K, up to 14 reference images. Available at KIE, fal, WaveSpeed, Replicate, and OpenRouter. It is the model chosen on a first visit.
 - Two more providers, each with your own key: OpenRouter (39 of Kara's models) and Higgsfield, with its own models Soul 2, Soul Cinema and Soul. Kara now has 13 providers.
 - Twenty-three other new models: Muse Image, Krea 2, Krea 2 Large and Medium, Recraft V2, V3, V4, V4 Pro, 4.1 Flash, 4.1 Utility and Utility Pro, Grok Imagine, Grok Imagine Pro and Quality, FLUX 1 dev, FLUX 1.1 Pro Ultra, FLUX Kontext Pro and Max, FLUX 2 Klein 9B and 4B, Soul 2, Soul Cinema and Soul. Many models already there can now run at more providers.
 - Installed version: add your own models by pasting the address of a fal, Replicate, WaveSpeed, Black Forest Labs or Comfy Router model page. A test image becomes its preview, with its time and price.

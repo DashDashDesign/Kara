@@ -935,6 +935,12 @@ async function main() {
       assert.equal(last.input.aspect_ratio, '3:4');
       assert.equal(last.input.seed, undefined, 'Nano Banana takes no seed');
     });
+    await check('kie: Nano Banana 3 goes by its name, with images in image_input and 8K', async () => {
+      const last = await sent({ model: 'nano-banana-3', refs: [png, png], refMode: 'sheet', render: { ratio: '3:4', resolution: '8k' } });
+      assert.equal(last.model, 'nano-banana-3');
+      assert.equal(last.input.image_input.length, 2);
+      assert.equal(last.input.resolution, '8K');
+    });
     await check('kie: Seedream 5 Pro sets its size by quality; GPT Image 2 switches to image-to-image with input_urls', async () => {
       const sd = await sent({ model: 'seedream-5-pro', render: { ratio: '16:9', resolution: '2k' } });
       assert.equal(sd.model, 'seedream/5-pro-text-to-image');
@@ -1111,6 +1117,9 @@ async function main() {
       assert.equal(s.body.resolution, '3k');
       assert.equal(s.body.aspect_ratio, '16:9');
       assert.equal(s.body.images.length, 2);
+      s = await make('wavespeed', { selection: {}, model: 'nano-banana-3', refs: [png], refMode: 'sheet', render: { ratio: '3:4', resolution: '8k' } });
+      assert.equal(s.route, '/google/nano-banana-3/edit');
+      assert.equal(s.body.resolution, '8k');
       s = await make('wavespeed', { selection: {}, model: 'ideogram-4-6', refs: [png, png, png], refMode: 'sheet' });
       assert.match(s.body.image, /^http/);
       assert.equal(s.body.reference_images.length, 2);
