@@ -120,7 +120,7 @@
       mine: 'Imported',
       makerAll: 'All makers',
       makerClear: 'Show all makers',
-      weightsRefs: 'With reference images',
+      weightsRefs: 'Accepts reference images',
       onlyBadge: 'Only',
       onlyTip: 'In Kara, only {p} has this model',
       provAll: 'All',
@@ -323,7 +323,7 @@
       sortNew: 'New',
       heavyConfirm: '{name} is very heavy: {gb} GB to download, and it needs a high-end graphics card. Install anyway?',
       whereOnline: 'Online',
-      whereLocal: 'Your machine',
+      whereLocal: 'Local',
       sortDefault: 'A-Z',
       sortPrice: 'Price',
       sortTime: 'Time',
@@ -555,7 +555,7 @@
       mine: 'Importés',
       makerAll: 'Tous les créateurs',
       makerClear: 'Afficher tous les créateurs',
-      weightsRefs: 'Avec images de référence',
+      weightsRefs: 'Accepte des images de référence',
       onlyBadge: 'Exclu',
       onlyTip: 'Dans Kara, ce modèle n’existe que chez {p}',
       provAll: 'Tous',
@@ -758,7 +758,7 @@
       sortNew: 'Nouveautés',
       heavyConfirm: '{name} est très lourd : {gb} Go à télécharger, et il demande une carte graphique haut de gamme. Installer quand même ?',
       whereOnline: 'En ligne',
-      whereLocal: 'Sur ma machine',
+      whereLocal: 'Local',
       sortDefault: 'A-Z',
       sortPrice: 'Prix',
       sortTime: 'Durée',
@@ -4537,13 +4537,22 @@ function addFaceDownload(root) {
   let modelMine = false;
 
   // Two boxes to tick, together or not: open weights, models that take reference images.
-  const MODEL_FILTERS = ['open', 'refs'];
+  const MODEL_FILTERS = ['refs'];
   const filterOn = (id) => read(`kara-model-${id}`) === '1';
   const takesRefs = (m) => !!m.refs && (modelProv === 'all' || !m.engines[modelProv] || m.engines[modelProv].maxRefs !== 0);
   const passes = (m, id) => (id === 'open' ? !!m.open : takesRefs(m));
-  const passesAll = (m) => MODEL_FILTERS.every((id) => !filterOn(id) || passes(m, id));
+  // Online only: on your own machine the box is not shown, so it must not filter either.
+  const passesAll = (m) => modelProv === 'local' || MODEL_FILTERS.every((id) => !filterOn(id) || passes(m, id));
   // The provider a model shows with when none is chosen: the one running it now, else the one that would.
-  const tileProvider = (m) => (modelProv !== 'all' ? modelProv : m.id === state.model && userProvider ? userProvider : pickProvider(m));
+  // In the online list, a model that also runs on your machine shows with an online provider.
+  const hasOnline = (m) => Object.keys(m.engines || {}).some((p) => p !== 'local');
+  const tileProvider = (m) => {
+    if (modelProv !== 'all') return modelProv;
+    const p = m.id === state.model && userProvider ? userProvider : pickProvider(m);
+    if (p !== 'local' || !hasOnline(m)) return p;
+    const online = ORDER.filter((x) => x !== 'local' && providersOf(m).includes(x));
+    return online.find(hasKeyFor) || online[0] || p;
+  };
 
   // The mark of "All" in the providers column: four small squares, the size of a logo.
   function allMark() {
@@ -5303,7 +5312,7 @@ function addFaceDownload(root) {
       side.append(box);
     };
     const inMaker = (m) => modelMaker === 'all' || makerKey(m) === modelMaker;
-    const inProv = (m) => (modelProv === 'all' || !!m.engines[modelProv]) && inMaker(m);
+    const inProv = (m) => (modelProv === 'all' ? hasOnline(m) : !!m.engines[modelProv]) && inMaker(m);
     // A maker with nothing left (a family that vanished): back to all.
     if (modelMaker !== 'all' && !all.some((m) => makerKey(m) === modelMaker)) modelMaker = 'all';
     const imported = all.filter((m) => m.custom);
@@ -5319,7 +5328,7 @@ function addFaceDownload(root) {
       b.classList.add('side-mine');
       side.append(b);
     }
-    block(t('filterType'), MODEL_FILTERS.map((id) => sideCheck(t(id === 'open' ? 'weightsOpen' : 'weightsRefs'), id, all.filter((m) => inProv(m) && passes(m, id)).length)));
+    if (modelProv !== 'local') block(t('filterType'), MODEL_FILTERS.map((id) => sideCheck(t('weightsRefs'), id, all.filter((m) => inProv(m) && passes(m, id)).length)));
     {
       // The two menus of the left column, built the same way (the menu of the browser cannot show logos).
       const dropdown = (key, id, title, mark, text, on, rows) => {
@@ -5374,7 +5383,7 @@ function addFaceDownload(root) {
         }
         block(title, items);
       };
-      const inProvOnly = (m) => modelProv === 'all' || !!m.engines[modelProv];
+      const inProvOnly = (m) => (modelProv === 'all' ? hasOnline(m) : !!m.engines[modelProv]);
       const count = (f) => all.filter((m) => (f === 'all' || makerKey(m) === f) && inProvOnly(m) && passesAll(m)).length;
       const makers = [...new Set(all.map(makerKey).filter(Boolean))].sort((a, b) => makerName(a).localeCompare(makerName(b), undefined, { sensitivity: 'base' }));
       const makerMark = (f) => (f === 'all' ? allMark() : logo(f, makerName(f).slice(0, 1), 'small'));
@@ -5384,7 +5393,7 @@ function addFaceDownload(root) {
           name: f === 'all' ? t('makerAll') : makerName(f), mark: makerMark(f), count: count(f), on: f === modelMaker,
           disabled: f !== 'all' && f !== modelMaker && !count(f), act: () => { modelMaker = f; },
         })));
-      const n = (p) => all.filter((m) => (p === 'all' || m.engines[p]) && inMaker(m) && passesAll(m)).length;
+      const n = (p) => all.filter((m) => (p === 'all' ? hasOnline(m) : m.engines[p]) && inMaker(m) && passesAll(m)).length;
       const provMark = (p) => (p === 'all' ? allMark() : logo(p, shortName(p).slice(0, 2), 'small'));
       // The providers with a key first.
       // Your own machine (free) always comes first, right after "All".
