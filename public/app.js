@@ -5164,7 +5164,20 @@ function addFaceDownload(root) {
       if (m.needsRefs) tags.push(t('needsRefsBadge'));
       const others = providersOf(m).filter((p) => p !== provider);
       if (others.length) tags.push(`${t('via')} ${others.map(shortName).join(', ')}`);
-      $('modelInfo').textContent = `${m.name}: ${label(m)} [${tags.join(' · ')}]`;
+      // The name, the description in larger type, then the facts as small pills.
+      const head = document.createElement('p');
+      head.className = 'mi-text';
+      const nm = document.createElement('strong');
+      nm.textContent = m.name;
+      head.append(nm, ` ${label(m)}`);
+      const facts = document.createElement('p');
+      facts.className = 'mi-tags';
+      for (const tag of tags) {
+        const pill = document.createElement('span');
+        pill.textContent = tag;
+        facts.appendChild(pill);
+      }
+      $('modelInfo').replaceChildren(head, facts);
     };
     b.addEventListener('mouseenter', info);
     b.addEventListener('focus', info);
