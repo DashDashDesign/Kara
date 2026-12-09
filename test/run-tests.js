@@ -1489,6 +1489,22 @@ async function main() {
     }
   });
 
+  await check('local FLUX.2 and Krea 2 workflows: prompt, seed and size reach the nodes', async () => {
+    const comfy = require('../lib/comfy.js');
+    const models = require('../data/models.json');
+    const list = Array.isArray(models) ? models : models.models;
+    for (const id of ['flux-2-klein-4b', 'flux-2-klein-9b', 'flux-2-dev', 'krea-2-turbo', 'krea-2-raw']) {
+      const m = list.find((x) => x.id === id);
+      assert(m && m.engines.local, `${id}: no local engine`);
+      const wf = comfy.inject(require(`../workflows/${m.engines.local.workflow}`), { prompt: 'HELLO', seed: 42, width: 832, height: 1216 });
+      const nodes = Object.values(wf);
+      assert(JSON.stringify(wf).includes('HELLO'), `${id}: prompt missing`);
+      assert(nodes.some((n) => /^Empty.*Latent/.test(n.class_type) && n.inputs.width === 832 && n.inputs.height === 1216), `${id}: size missing`);
+      assert(nodes.some((n) => n.inputs.seed === 42 || n.inputs.noise_seed === 42), `${id}: seed missing`);
+      for (const n of nodes) if (n.class_type === 'Flux2Scheduler') assert(n.inputs.width === 832 && n.inputs.height === 1216, `${id}: scheduler size`);
+    }
+  });
+
   try {
     fs.unlinkSync(ENV_FILE);
   } catch (err) {

@@ -321,6 +321,7 @@
       removedMsg: '{name} deleted: {gb} GB freed. Files shared with another model kept: {kept}.',
       sortBy: 'Sort by',
       sortNew: 'New',
+      heavyConfirm: '{name} is very heavy: {gb} GB to download, and it needs a high-end graphics card. Install anyway?',
       whereOnline: 'Online',
       whereLocal: 'Your machine',
       sortDefault: 'A-Z',
@@ -755,6 +756,7 @@
       removedMsg: '{name} supprimé : {gb} Go libérés. Fichiers partagés avec un autre modèle et gardés : {kept}.',
       sortBy: 'Trier par',
       sortNew: 'Nouveautés',
+      heavyConfirm: '{name} est très lourd : {gb} Go à télécharger, et il demande une carte graphique haut de gamme. Installer quand même ?',
       whereOnline: 'En ligne',
       whereLocal: 'Sur ma machine',
       sortDefault: 'A-Z',
@@ -4763,6 +4765,7 @@ function addFaceDownload(root) {
         loadLocalInfo(true);
         return;
       }
+      if (m.heavy && !(await askConfirm(t('heavyConfirm').replace('{name}', m.name).replace('{gb}', size)))) return;
       try {
         await postJson('/api/local/install', { model: m.id });
       } catch (err) {

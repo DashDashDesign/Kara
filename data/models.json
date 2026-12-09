@@ -578,8 +578,8 @@
       "open": true,
       "license": "FLUX Non-Commercial",
       "refs": false,
-      "en": "Black Forest Labs' open 32B FLUX.2: the weights are free to download but only for non-commercial use. Too heavy for most machines. Text only.",
-      "fr": "Le FLUX.2 libre de Black Forest Labs (32 milliards de paramètres) : les poids sont téléchargeables, mais pour un usage non commercial seulement. Trop lourd pour la plupart des machines. Texte seulement.",
+      "en": "Black Forest Labs' open 32B FLUX.2: the weights are free to download but only for non-commercial use. Too heavy for most machines. Text only. Local install: very heavy (about 54 GB to download, a high-end graphics card is needed), not recommended.",
+      "fr": "Le FLUX.2 libre de Black Forest Labs (32 milliards de paramètres) : les poids sont téléchargeables, mais pour un usage non commercial seulement. Trop lourd pour la plupart des machines. Texte seulement. Installation locale : très lourd (environ 54 Go à télécharger, carte graphique haut de gamme nécessaire), déconseillé.",
       "engines": {
         "fal": {
           "ratios": "all",
@@ -642,10 +642,37 @@
               "mp": 1
             }
           ]
+        },
+        "local": {
+          "workflow": "flux2_dev_t2i.api.json",
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "1.5mp",
+              "en": "1.5 MP",
+              "fr": "1,5 MP",
+              "mp": 1.5
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "price": "free",
+          "maxRefs": 0
         }
       },
       "family": "FX",
-      "added": "2026-10-31T19:31"
+      "added": "2026-12-09T09:30",
+      "heavy": true
     },
     {
       "id": "qwen-2-1",
@@ -6764,7 +6791,7 @@
     {
       "id": "krea-2-turbo",
       "name": "Krea 2 Turbo",
-      "open": false,
+      "open": true,
       "refs": false,
       "maxRefs": 0,
       "en": "Krea's fast model, text only, 1K.",
@@ -6835,10 +6862,37 @@
           "price": {
             "usd": 0.012
           }
+        },
+        "local": {
+          "workflow": "krea2_turbo_t2i.api.json",
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "1.5mp",
+              "en": "1.5 MP",
+              "fr": "1,5 MP",
+              "mp": 1.5
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "price": "free",
+          "maxRefs": 0
         }
       },
       "family": "KR",
-      "added": "2026-10-31T19:31"
+      "added": "2026-12-09T09:30",
+      "license": "Krea 2 Community License"
     },
     {
       "id": "ideogram-4-5",
@@ -10265,10 +10319,36 @@
           },
           "maxRefs": 4,
           "secs": 1
+        },
+        "local": {
+          "workflow": "flux2_klein_9b_t2i.api.json",
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "1.5mp",
+              "en": "1.5 MP",
+              "fr": "1,5 MP",
+              "mp": 1.5
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "price": "free",
+          "maxRefs": 0
         }
       },
       "family": "FX",
-      "added": "2026-12-08T12:37"
+      "added": "2026-12-09T09:30"
     },
     {
       "id": "flux-2-klein-4b",
@@ -10343,10 +10423,36 @@
           "price": {
             "usd": 0.014
           }
+        },
+        "local": {
+          "workflow": "flux2_klein_4b_t2i.api.json",
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "1.5mp",
+              "en": "1.5 MP",
+              "fr": "1,5 MP",
+              "mp": 1.5
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "price": "free",
+          "maxRefs": 0
         }
       },
       "family": "FX",
-      "added": "2026-12-08T12:37"
+      "added": "2026-12-09T09:30"
     },
     {
       "id": "soul-2",
@@ -10480,6 +10586,45 @@
       },
       "family": "HF",
       "added": "2026-12-08T16:08"
+    },
+    {
+      "id": "krea-2-raw",
+      "name": "Krea 2 Raw",
+      "open": true,
+      "license": "Krea 2 Community License",
+      "refs": false,
+      "en": "Krea's open base model (undistilled), more varied and slower than Turbo. Text only. Runs on your machine.",
+      "fr": "Le modèle de base ouvert de Krea (non distillé), plus varié et plus lent que Turbo. Texte seul. Tourne sur ta machine.",
+      "engines": {
+        "local": {
+          "workflow": "krea2_raw_t2i.api.json",
+          "ratios": "all",
+          "resolutions": [
+            {
+              "id": "1mp",
+              "en": "1 MP",
+              "fr": "1 MP",
+              "mp": 1
+            },
+            {
+              "id": "1.5mp",
+              "en": "1.5 MP",
+              "fr": "1,5 MP",
+              "mp": 1.5
+            },
+            {
+              "id": "2mp",
+              "en": "2 MP",
+              "fr": "2 MP",
+              "mp": 2
+            }
+          ],
+          "price": "free",
+          "maxRefs": 0
+        }
+      },
+      "family": "KR",
+      "added": "2026-12-09T09:30"
     }
   ],
   "default": "z-image-turbo",
