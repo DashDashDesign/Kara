@@ -122,7 +122,7 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    .custom-add{width:100%;text-align:center;color:var(--accent);border-color:rgba(62,207,96,.4)}
+    .custom-add{width:100%;margin-top:12px;text-align:center;color:var(--accent);border-color:rgba(62,207,96,.4)}
     dialog.custom-dlg{max-width:min(520px,calc(100vw - 32px));width:520px}
     dialog.custom-dlg h2{margin:0 0 6px;font:600 22px var(--titres)}
     dialog.custom-dlg p{margin:0 0 12px}
@@ -260,14 +260,17 @@
     const list = document.getElementById('modelList');
     if (!list) return;
     const side = list.querySelector('.sheet-side');
-    if (side && !side.querySelector('.custom-add')) {
+    // Only in the online view, and after the providers menu.
+    const local = !!list.querySelector('.where-switch button:last-child[aria-pressed="true"]');
+    if (side && local) side.querySelectorAll('.custom-add').forEach((el) => el.remove());
+    if (side && !local && !side.querySelector('.custom-add')) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'ghost small custom-add';
       b.textContent = t().add;
       b.title = t().addTip;
       b.addEventListener('click', open);
-      side.prepend(b);
+      side.append(b);
     }
     for (const tile of list.querySelectorAll('.model-tile')) {
       const id = tile.dataset.model;
