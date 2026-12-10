@@ -193,8 +193,10 @@
       refModes: { sheet: 'sheet of this character', inspire: 'inspired by it' },
       payeeTip: 'These images are made and billed by {p}.',
       payeeFree: 'These images are made on your own machine, for free.',
-      localSetupDone: 'Set up complete: ready to use',
-      localSetupTodo: 'Set up in progress',
+      localSetupDone: 'ComfyUI is installed and running: ready to use',
+      localSetupOff: 'ComfyUI is installed',
+      localOffNow: 'ComfyUI is installed but not running. Start it, then reopen this panel.',
+      localSetupTodo: 'ComfyUI is not installed yet',
       localSteps: ['Install ComfyUI Desktop (free) from {link}, then start it.', 'Leave it open in the background: the dot at the top turns green.', 'Open the Model window, choose "Your machine" and click "Install" on the model you want: its size is shown, once only.'],
       localNoComfy: 'ComfyUI does not answer at this address. Start it, then reopen this panel.',
       localReady: 'Z-Image Turbo is installed in ComfyUI. You can generate for free.',
@@ -637,8 +639,10 @@
       refModes: { sheet: 'planche de ce perso', inspire: "s'en inspirer" },
       payeeTip: 'Ces images sont faites et facturées par {p}.',
       payeeFree: 'Ces images sont faites sur votre machine, gratuitement.',
-      localSetupDone: 'Installation terminée : prêt à l\'emploi',
-      localSetupTodo: 'Installation à terminer',
+      localSetupDone: 'ComfyUI est installé et lancé : prêt à l\'emploi',
+      localSetupOff: 'ComfyUI est installé',
+      localOffNow: 'ComfyUI est installé mais pas lancé. Démarrez-le, puis rouvrez ce panneau.',
+      localSetupTodo: 'ComfyUI n\'est pas encore installé',
       localSteps: ['Installez ComfyUI Desktop (gratuit) depuis {link}, puis lancez-le.', 'Laissez-le ouvert en arrière-plan : le point en haut passe au vert.', 'Ouvrez la fenêtre Modèle, choisissez « Votre machine » et cliquez sur « Installer » sur le modèle voulu : sa taille est indiquée, une seule fois.'],
       localNoComfy: 'ComfyUI ne répond pas à cette adresse. Lancez-le, puis rouvrez ce panneau.',
       localReady: 'Z-Image Turbo est installé dans ComfyUI. Vous pouvez générer gratuitement.',
@@ -7546,15 +7550,22 @@ function addFaceDownload(root) {
     const size = total.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: 0 });
     const steps = $('localSteps');
     steps.textContent = '';
-    // Each step shows a light, lit when done; once all are done the whole box turns green. Step 3 counts as done once a model is on this machine.
-    const doneAt = [!!st.comfy, !!st.comfy, !!st.comfy && (st.files || []).some((f) => f.present)];
+    // Each step shows a light, lit when done; once all are done the whole box turns green.
+    // ComfyUI answers only while it runs: once seen (or a model seen), it is remembered as installed, so closing it does not look like a missing install.
+    if (st.comfy) store('kara-comfy-seen', '1');
+    const installed = !!st.comfy || read('kara-comfy-seen') === '1';
+    // Two steps only: installed (remembered) and running (live). Installing a model is done later, in the Models window.
+    const doneAt = [installed, !!st.comfy];
     const allDone = doneAt.every(Boolean);
     steps.classList.toggle('all-done', allDone);
     const sum = document.createElement('li');
-    sum.className = `sum${allDone ? ' done' : ''}`;
-    sum.textContent = t(allDone ? 'localSetupDone' : 'localSetupTodo');
+    // The title says where things stand: not installed, installed (but closed), installed and open.
+    sum.className = `sum${installed ? ' done' : ''}`;
+    sum.textContent = t(allDone ? 'localSetupDone' : installed ? 'localSetupOff' : 'localSetupTodo');
     steps.appendChild(sum);
-    t('localSteps').forEach((text, i) => {
+    t('localSteps').slice(0, 2).forEach((text, i) => {
+      // Only what is left to do: a step already done is said by the title above.
+      if (doneAt[i]) return;
       const li = document.createElement('li');
       const [before, after] = text.replace('{gb}', size || '20').split('{link}');
       li.append(before);
@@ -7569,7 +7580,7 @@ function addFaceDownload(root) {
       li.classList.toggle('done', doneAt[i]);
       steps.appendChild(li);
     });
-    $('localState').textContent = !st.comfy ? t('localNoComfy') : '';
+    $('localState').textContent = !st.comfy ? t(installed ? 'localOffNow' : 'localNoComfy') : '';
     const files = $('localFiles');
     files.textContent = '';
     // The files of one model are listed in the Model window, where each model is installed: not here.
@@ -7857,6 +7868,8 @@ function addFaceDownload(root) {
       state.comfyOk = s.ok;
       state.comfyUrl = s.url;
       $('dot').className = `dot ${s.ok ? 'on' : 'off'}`;
+      // ComfyUI on this machine answered: remembered as installed (see the "Your machine" page).
+      if (s.ok && s.mode === 'local') store('kara-comfy-seen', '1');
       // Comfy Cloud and Magnific have translated messages; the other providers' come from the server as they are.
       const help = s.mode === 'cloud' || s.mode === 'magnific' ? t(`${s.mode}Help_${s.code || 'http'}`) : s.mode === 'local' ? `${t('comfyHelp')} ${s.url}` : s.error;
       if (Number.isFinite(s.credits)) state.credits = s.credits;
