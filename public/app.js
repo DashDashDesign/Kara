@@ -7114,7 +7114,7 @@ function addFaceDownload(root) {
     // A referral link says so.
     $('keyLink').textContent = `${t('getKey')}${provider === 'acedata' ? ` (${t('referral')})` : ''} ↗`;
     // Greg's referral links to open an account (the key page above stays direct).
-    const comfy = 'https://www.comfy.org/?via=gregoire';
+    const comfy = 'https://www.comfy.org/?via=dashdash';
     const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ', kie: 'https://kie.ai/?ref=8e17eca13aea7bb298d93472c28f288f', acedata: 'https://share.acedata.cloud/1uNnVPU0Yq', wavespeed: 'https://wavespeed.ai/?ref=dashdash' };
     // The others have no referral link: a plain account page, so nobody is left without a way in.
     const PLAIN_JOIN = { fal: 'https://fal.ai/login', replicate: 'https://replicate.com/signin', bfl: 'https://dashboard.bfl.ai', imagineart: 'https://platform.imagine.art', openrouter: 'https://openrouter.ai' };
