@@ -7146,7 +7146,7 @@ function addFaceDownload(root) {
       bonus.className = 'ghost small key-btn';
       bonus.target = '_blank';
       bonus.rel = 'noopener';
-      $('keyLink').before(bonus);
+      $('keyLink').parentNode.append(bonus); // last button
     }
     bonus.hidden = $('keyRow').hidden || provider !== 'higgsfield';
     bonus.href = 'https://higgsfield.ai?fpr=dashdash';
@@ -7556,13 +7556,13 @@ function addFaceDownload(root) {
   const TOPUP_PAGES = {
     magnific: 'https://www.magnific.com/user/my-subscriptions',
     kie: 'https://kie.ai/billing',
-    fal: 'https://fal.ai/dashboard/billing',
-    router: 'https://platform.comfy.org',
-    cloud: 'https://platform.comfy.org',
-    wavespeed: 'https://wavespeed.ai',
+    fal: 'https://fal.ai/dashboard/usage-billing/credits',
+    router: 'https://platform.comfy.org/settings/billing',
+    cloud: 'https://platform.comfy.org/settings/billing',
+    wavespeed: 'https://wavespeed.ai/top-up',
     replicate: 'https://replicate.com/account/billing',
     bfl: 'https://dashboard.bfl.ai',
-    imagineart: 'https://platform.imagine.art',
+    imagineart: 'https://platform.imagine.art/billing',
     toapis: 'https://toapis.com/dashboard/billing',
     acedata: 'https://platform.acedata.cloud',
     openrouter: 'https://openrouter.ai/settings/credits',
