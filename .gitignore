@@ -24,3 +24,4 @@ CRAFT_ANYTHING/
 
 # Models you added yourself (kept through updates)
 user/
+.oauth.json

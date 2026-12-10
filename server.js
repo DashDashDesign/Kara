@@ -22,6 +22,7 @@ const install = require('./lib/install');
 const updater = require('./lib/update');
 const { buildPrompt, PACK_LAYOUT, packOptions, packCounts } = require('./lib/prompt');
 const mcpb = require('./lib/mcpb');
+const mcpOauth = require('./lib/mcp-oauth');
 const custom = require('./lib/custom');
 const { resolveSize, refModeOf, packRefs, engineOf } = require('./lib/models');
 
@@ -504,6 +505,39 @@ async function handleApi(req, res, url) {
       if (!done) return send(res, 404, { error: 'Nobody is waiting for this answer.' });
       done(body);
       return send(res, 200, { ok: true });
+    }
+  }
+
+  // Connection to a platform account (official MCP + OAuth), ImagineArt first. Only from this computer.
+  const oauthRoute = route.match(/^\/api\/oauth\/([a-z]+)\/(start|callback|status|tools|call|disconnect)$/);
+  if (oauthRoute && mcpOauth.PLATFORMS[oauthRoute[1]]) {
+    const [, platform, action] = oauthRoute;
+    const host = String(req.headers.host || '');
+    if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host)) return send(res, 403, { error: 'Only from this computer.' });
+    const back = `http://${host}/api/oauth/${platform}/callback`;
+    const page = (text) => { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); return res.end(`<!doctype html><meta charset="utf-8"><body style="font:18px system-ui;padding:3rem;text-align:center">${text}<p><a href="/">Back to Kara</a></p>`); };
+    try {
+      if (action === 'status') return send(res, 200, mcpOauth.status(platform));
+      if (action === 'start') {
+        res.writeHead(302, { location: await mcpOauth.begin(platform, back) });
+        return res.end();
+      }
+      if (action === 'callback') {
+        if (url.searchParams.get('error')) return page(`Sign-in cancelled (${String(url.searchParams.get('error')).replace(/[<>&]/g, '')}).`);
+        await mcpOauth.finish(url.searchParams.get('state') || '', url.searchParams.get('code') || '');
+        return page('Connected. You can close this tab.');
+      }
+      if (action === 'tools') return send(res, 200, { tools: await mcpOauth.listTools(platform) });
+      if (action === 'call' && req.method === 'POST') {
+        // Read-only tools only for now (no credit spent): balance, organizations, model list, job status.
+        const body = await readBody(req);
+        if (!['get_balance', 'select_organization', 'list_options', 'fetch_status'].includes(body.name)) return send(res, 400, { error: 'This tool is not allowed yet.' });
+        return send(res, 200, await mcpOauth.callTool(platform, body.name, body.args || {}));
+      }
+      if (action === 'disconnect' && req.method === 'POST') { mcpOauth.disconnect(platform); return send(res, 200, { ok: true }); }
+    } catch (err) {
+      if (action === 'callback') return page(`Could not connect: ${String(err.message).replace(/[<>&]/g, '')}`);
+      return send(res, 502, { error: err.message });
     }
   }
 
