@@ -113,6 +113,8 @@ function settingsInfo() {
     hasKey: Object.fromEntries(Object.entries(KEY_NAMES).map(([p, name]) => [p, !!(process.env[name] || '').trim() || (p === 'imagineart' && mcpOauth.status('imagineart').connected)])),
     // Providers connected with the user's own account instead of a key.
     accounts: { imagineart: mcpOauth.status('imagineart').connected },
+    // A real API key is saved (hasKey also counts a connected account).
+    ownKey: { imagineart: !!(process.env.IMAGINEART_API_KEY || '').trim() },
   };
 }
 

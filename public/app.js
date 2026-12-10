@@ -255,6 +255,8 @@
       accountConnect: 'Connect my ImagineArt account',
       accountOn: 'ImagineArt account connected ✓ (click to disconnect)',
       accountWait: 'Waiting for the ImagineArt sign-in…',
+      accountKeyLabel: 'Or use an API key instead (4 models)',
+      onCredits: 'on your credits',
       viewBalance: 'View my {p} balance',
       manualSave: 'Save this amount',
       manualTitle: 'Keep track of my balance',
@@ -704,6 +706,8 @@
       accountConnect: 'Connecter mon compte ImagineArt',
       accountOn: 'Compte ImagineArt connecté ✓ (cliquer pour déconnecter)',
       accountWait: 'En attente de la connexion à ImagineArt…',
+      accountKeyLabel: 'Ou utiliser une clé API à la place (4 modèles)',
+      onCredits: 'sur vos crédits',
       viewBalance: 'Voir mon solde {p}',
       manualSave: 'Enregistrer ce montant',
       manualTitle: 'Suivre mon solde',
@@ -4410,6 +4414,8 @@ function addFaceDownload(root) {
   // Price of one image of a model with a provider: known prices come from models.json,
   // KIE prices are measured on the balance after an image. '' when unknown.
   function priceText(m, provider) {
+    // ImagineArt through the account: the plan's credits, no dollar price.
+    if (provider === 'imagineart' && state.cfg && state.cfg.settings && state.cfg.settings.accounts && state.cfg.settings.accounts.imagineart) return t('onCredits');
     const engine = m && m.engines ? m.engines[provider] : null;
     const price = engine && engine.price;
     if (price === 'free') return t('free');
@@ -7175,7 +7181,10 @@ function addFaceDownload(root) {
     if (!$('comfyUrl').value) $('comfyUrl').value = info.comfyUrl || '';
     $('keyRow').hidden = provider === 'local' || !(info.editable || info.byok);
     $('keyLabel').textContent = info.byok ? t('keyOwn').replace('{p}', STR[lang].providers[provider][0]) : t('keyLabel');
-    const saved = info.byok ? !!keys[provider] : info.hasKey && info.hasKey[provider];
+    const accountOnHere = provider === 'imagineart' && !!(info.accounts && info.accounts.imagineart);
+    // With the account connected, "a key is saved" only counts a real API key.
+    const saved = info.byok ? !!keys[provider] : accountOnHere ? !!(info.ownKey && info.ownKey.imagineart) : info.hasKey && info.hasKey[provider];
+    if (accountOnHere) $('keyLabel').textContent = t('accountKeyLabel');
     $('apiKey').placeholder = saved ? t('keySaved') : t('keyNone');
     // Where a newcomer creates a key, for each provider (pages named in the providers' own docs).
     const KEY_PAGES = {
