@@ -7008,7 +7008,7 @@ function addFaceDownload(root) {
         continue;
       }
       if (b.unit === 'credits') {
-        if (!CREDIT_USD[p] || b.account) {
+        if (!CREDIT_USD[p]) {
           missing.push(shortName(p));
           continue;
         }
@@ -7690,7 +7690,7 @@ function addFaceDownload(root) {
       if (b.unit === 'credits') {
         const credits = `${b.amount.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('credits')}`;
         // The switch: the real credits, or what they are worth in dollars when that is known (both on the provider's own page).
-        const rate = b.account ? 0 : CREDIT_USD[Object.keys(balances).find((p) => balances[p] === b)];
+        const rate = CREDIT_USD[Object.keys(balances).find((p) => balances[p] === b)];
         if (!rate) return credits;
         const usd = `≈ ${new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD' }).format(b.amount * rate)}`;
         const [first, second] = moneyMode() === 'credits' ? [credits, usd] : [usd, credits];
