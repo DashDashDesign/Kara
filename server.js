@@ -110,7 +110,9 @@ function settingsInfo() {
     comfyUrl: (process.env.COMFY_URL || 'http://127.0.0.1:8188').trim(),
     comfyDir: (process.env.COMFY_DIR || '').trim(),
     hasHfToken: !!(process.env.HF_TOKEN || '').trim(),
-    hasKey: Object.fromEntries(Object.entries(KEY_NAMES).map(([p, name]) => [p, !!(process.env[name] || '').trim()])),
+    hasKey: Object.fromEntries(Object.entries(KEY_NAMES).map(([p, name]) => [p, !!(process.env[name] || '').trim() || (p === 'imagineart' && mcpOauth.status('imagineart').connected)])),
+    // Providers connected with the user's own account instead of a key.
+    accounts: { imagineart: mcpOauth.status('imagineart').connected },
   };
 }
 

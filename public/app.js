@@ -252,6 +252,9 @@
       sameAsHair: 'Same colour as the hair',
       hairLink: 'Choose the hair colour',
       topUp: 'Add credits',
+      accountConnect: 'Connect my ImagineArt account',
+      accountOn: 'ImagineArt account connected ✓ (click to disconnect)',
+      accountWait: 'Waiting for the ImagineArt sign-in…',
       viewBalance: 'View my {p} balance',
       manualSave: 'Save this amount',
       manualTitle: 'Keep track of my balance',
@@ -698,6 +701,9 @@
       sameAsHair: 'Même couleur que les cheveux',
       hairLink: 'Choisir la couleur des cheveux',
       topUp: 'Recharger des crédits',
+      accountConnect: 'Connecter mon compte ImagineArt',
+      accountOn: 'Compte ImagineArt connecté ✓ (cliquer pour déconnecter)',
+      accountWait: 'En attente de la connexion à ImagineArt…',
       viewBalance: 'Voir mon solde {p}',
       manualSave: 'Enregistrer ce montant',
       manualTitle: 'Suivre mon solde',
@@ -6994,7 +7000,7 @@ function addFaceDownload(root) {
         continue;
       }
       if (b.unit === 'credits') {
-        if (!CREDIT_USD[p]) {
+        if (!CREDIT_USD[p] || b.account) {
           missing.push(shortName(p));
           continue;
         }
@@ -7239,7 +7245,20 @@ function addFaceDownload(root) {
     top.hidden = !TOPUP_PAGES[provider] || !saved;
     top.href = TOPUP_PAGES[provider] || '#';
     top.textContent = `${t('topUp')} ↗`;
-    $('keyButtons').hidden = $('keyLink').hidden && join.hidden && top.hidden && bonus.hidden;
+    // ImagineArt: sign in with the account (plan credits, more models) instead of a key. Only on your own computer.
+    let acct = $('accountBtn');
+    if (!acct) {
+      acct = document.createElement('button');
+      acct.id = 'accountBtn';
+      acct.type = 'button';
+      acct.className = 'ghost small key-btn';
+      $('keyLink').parentNode.prepend(acct);
+    }
+    const accountOn = !!(info.accounts && info.accounts.imagineart);
+    acct.hidden = $('keyRow').hidden || provider !== 'imagineart' || !info.editable;
+    acct.textContent = accountOn ? t('accountOn') : t('accountConnect');
+    acct.onclick = accountOn ? disconnectAccount : connectAccount;
+    $('keyButtons').hidden = $('keyLink').hidden && join.hidden && top.hidden && bonus.hidden && acct.hidden;
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
     $('saveSettings').hidden = !(info.editable || info.byok);
@@ -7247,6 +7266,36 @@ function addFaceDownload(root) {
     $('keySafety').hidden = $('keyRow').hidden;
     $('keySafety').textContent = info.byok ? t('keySafetyWeb') : t('keySafetyLocal');
     syncProvMenu();
+  }
+
+  // Sign in to ImagineArt in a new tab, then wait until Kara is connected (the page asks the server every 2 seconds).
+  async function refreshSettings() {
+    state.cfg.settings = await api('/api/settings');
+    renderSettings();
+    afterKeysChanged();
+  }
+  function connectAccount() {
+    window.open('/api/oauth/imagineart/start', '_blank');
+    $('settingsResult').textContent = t('accountWait');
+    let tries = 0;
+    const timer = setInterval(async () => {
+      tries += 1;
+      try {
+        const s = await api('/api/settings');
+        if (s.accounts && s.accounts.imagineart) {
+          clearInterval(timer);
+          state.cfg.settings = s;
+          renderSettings();
+          afterKeysChanged();
+          $('settingsResult').textContent = t('savedOk');
+        }
+      } catch (err) { /* try again */ }
+      if (tries > 90) clearInterval(timer);
+    }, 2000);
+  }
+  async function disconnectAccount() {
+    await postJson('/api/oauth/imagineart/disconnect', {}).catch(() => null);
+    await refreshSettings();
   }
 
   async function saveSettings() {
@@ -7625,7 +7674,7 @@ function addFaceDownload(root) {
       if (b.unit === 'credits') {
         const credits = `${b.amount.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('credits')}`;
         // The switch: the real credits, or what they are worth in dollars when that is known (both on the provider's own page).
-        const rate = CREDIT_USD[Object.keys(balances).find((p) => balances[p] === b)];
+        const rate = b.account ? 0 : CREDIT_USD[Object.keys(balances).find((p) => balances[p] === b)];
         if (!rate) return credits;
         const usd = `≈ ${new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: 'USD' }).format(b.amount * rate)}`;
         const [first, second] = moneyMode() === 'credits' ? [credits, usd] : [usd, credits];
