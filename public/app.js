@@ -374,7 +374,7 @@
         wavespeed: ['WaveSpeed', 'Paid per image, often among the cheapest (Seedream, FLUX, Kling...). Needs a WaveSpeed API key.'],
         replicate: ['Replicate', 'Paid per image (Nano Banana, Kling, Grok...). Needs a Replicate API token.'],
         bfl: ['Black Forest Labs', 'The makers of FLUX, without a middleman. Paid per image. Needs a BFL API key.'],
-        imagineart: ['ImagineArt', 'Paid per image, from the balance of your ImagineArt account. Text only: no reference images. Needs an ImagineArt API key.'],
+        imagineart: ['ImagineArt', 'Paid per image. Connect your ImagineArt account (the credits of your plan, 33 models) or use an API key (4 models). Text only: no reference images yet.'],
         toapis: ['ToAPIs', 'Paid per image, many models (Nano Banana, GPT Image, Seedream...). An independent reseller. Needs a ToAPIs API key.'],
         acedata: ['AceDataCloud', 'Paid per image, many models (Midjourney, Nano Banana, GPT Image, Seedream...). An independent reseller. Needs an AceDataCloud API key.'],
         openrouter: ['OpenRouter', 'Paid per image, many models (Nano Banana, GPT Image, Seedream, Recraft, FLUX...). Needs an OpenRouter API key.'],
@@ -823,7 +823,7 @@
         wavespeed: ['WaveSpeed', "Payant à l'image, souvent parmi les moins chers (Seedream, FLUX, Kling...). Demande une clé API WaveSpeed."],
         replicate: ['Replicate', "Payant à l'image (Nano Banana, Kling, Grok...). Demande un jeton API Replicate."],
         bfl: ['Black Forest Labs', "Les créateurs de FLUX, sans intermédiaire. Payant à l'image. Demande une clé API BFL."],
-        imagineart: ['ImagineArt', "Payant à l'image, sur le solde de votre compte ImagineArt. Texte seulement : pas d'images de référence. Demande une clé API ImagineArt."],
+        imagineart: ['ImagineArt', "Payant à l'image. Connectez votre compte ImagineArt (les crédits de votre forfait, 33 modèles) ou utilisez une clé API (4 modèles). Texte seulement : pas encore d'images de référence."],
         toapis: ['ToAPIs', "Payant à l'image, beaucoup de modèles (Nano Banana, GPT Image, Seedream...). Un revendeur indépendant. Demande une clé API ToAPIs."],
         acedata: ['AceDataCloud', "Payant à l'image, beaucoup de modèles (Midjourney, Nano Banana, GPT Image, Seedream...). Un revendeur indépendant. Demande une clé API AceDataCloud."],
         openrouter: ['OpenRouter', "Payant à l'image, beaucoup de modèles (Nano Banana, GPT Image, Seedream, Recraft, FLUX...). Demande une clé API OpenRouter."],
@@ -7100,8 +7100,10 @@ function addFaceDownload(root) {
     // Its models can be looked at before any key is saved.
     button(t('provModels'), () => openModels(provider));
     if (!isReady(provider)) return;
-    if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount) && !balances[provider].manual)
-        || (MANUAL_BALANCE.includes(provider) && BALANCE_PAGES[provider])) {
+    // The connected ImagineArt account gives its balance by itself: no manual tracking.
+    const byAccount = !!(balances[provider] && balances[provider].account);
+    if (!byAccount && BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount) && !balances[provider].manual)
+        || (!byAccount && MANUAL_BALANCE.includes(provider) && BALANCE_PAGES[provider])) {
       const a = document.createElement('a');
       a.className = 'ghost small key-btn balance-link';
       a.href = BALANCE_PAGES[provider];
@@ -7110,7 +7112,7 @@ function addFaceDownload(root) {
       a.textContent = `${t('viewBalance').replace('{p}', shortName(provider))} ↗`;
       actions.append(a);
     }
-    if (MANUAL_BALANCE.includes(provider)) {
+    if (MANUAL_BALANCE.includes(provider) && !byAccount) {
       // A small card under the buttons: why, then the amount, then what the buttons do.
       const card = document.createElement('div');
       card.className = 'manual-card';
