@@ -383,6 +383,7 @@
       keyOwn: 'Your {p} key',
       getKey: 'Create a key',
       join: 'Create an account',
+      joinHiggsfield: 'Regular Higgsfield account',
       referral: 'referral link',
       remember: 'Remember on this device',
       rememberHint: 'Applies to all your keys. Unticked, they are forgotten when you close the page. They are kept only in this browser, never sent to Kara.',
@@ -819,6 +820,7 @@
       keyOwn: 'Votre clé {p}',
       getKey: 'Créer une clé',
       join: 'Créer un compte',
+      joinHiggsfield: 'Compte Higgsfield classique',
       referral: 'lien affilié',
       remember: 'Retenir sur cet appareil',
       rememberHint: "Vaut pour toutes vos clés. Décochée, elles sont oubliées à la fermeture de la page. Elles restent uniquement dans ce navigateur, jamais envoyées à Kara.",
@@ -7135,6 +7137,21 @@ function addFaceDownload(root) {
     const counted = () => trackUsage('clic-affilie', { provider });
     join.onclick = counted;
     $('keyLink').onclick = provider === 'acedata' ? counted : null;
+    // Higgsfield: the API is a separate account from the regular one. The first button above leads to the API console;
+    // Greg's referral link (regular account) is only a bonus, clearly labelled.
+    let bonus = $('bonusLink');
+    if (!bonus) {
+      bonus = document.createElement('a');
+      bonus.id = 'bonusLink';
+      bonus.className = 'ghost small key-btn';
+      bonus.target = '_blank';
+      bonus.rel = 'noopener';
+      $('keyLink').before(bonus);
+    }
+    bonus.hidden = $('keyRow').hidden || provider !== 'higgsfield';
+    bonus.href = 'https://higgsfield.ai?fpr=dashdash';
+    bonus.textContent = `${t('joinHiggsfield')} (${t('referral')}) ↗`;
+    bonus.onclick = counted;
     let top = $('topUpLink');
     if (!top) {
       top = document.createElement('a');
@@ -7147,7 +7164,7 @@ function addFaceDownload(root) {
     top.hidden = !TOPUP_PAGES[provider] || !saved;
     top.href = TOPUP_PAGES[provider] || '#';
     top.textContent = `${t('topUp')} ↗`;
-    $('keyButtons').hidden = $('keyLink').hidden && join.hidden && top.hidden;
+    $('keyButtons').hidden = $('keyLink').hidden && join.hidden && top.hidden && bonus.hidden;
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
     $('saveSettings').hidden = !(info.editable || info.byok);
