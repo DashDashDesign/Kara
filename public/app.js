@@ -146,6 +146,7 @@
       provBalance: 'Left: {m}.',
       provFree: 'Free.',
       aboutLicense: 'MIT license: free to use, change and share.',
+      aboutFeatured: 'Featured on',
       mcpBtn: 'MCP',
       mcpTip: 'Use Kara from Claude or another AI agent',
       mcpTitle: 'Connect Kara to Claude',
@@ -581,6 +582,7 @@
       provBalance: 'Reste : {m}.',
       provFree: 'Gratuit.',
       aboutLicense: "Licence MIT : libre d'utiliser, de modifier et de partager.",
+      aboutFeatured: 'Vu sur',
       mcpBtn: 'MCP',
       mcpTip: 'Utiliser Kara depuis Claude ou un autre agent IA',
       mcpTitle: 'Connecter Kara à Claude',
@@ -4453,7 +4455,7 @@ function addFaceDownload(root) {
   const ORDER = ['kie', 'fal', 'router', 'magnific', 'wavespeed', 'bfl', 'replicate', 'imagineart', 'toapis', 'acedata', 'openrouter', 'higgsfield', 'cloud', 'local'];
   // How providers are listed on screen: the three Comfy ways first, then the other APIs.
   // Shown first: this computer, then the providers with a referral link, then the others.
-  const SHOWN = ['local', 'router', 'kie', 'magnific', 'toapis', 'acedata', 'higgsfield', 'fal', 'wavespeed', 'replicate', 'bfl', 'imagineart', 'openrouter'];
+  const SHOWN = ['local', 'router', 'kie', 'magnific', 'toapis', 'acedata', 'higgsfield', 'wavespeed', 'fal', 'replicate', 'bfl', 'imagineart', 'openrouter'];
 
   // Comfy Cloud is not offered (30/10, Greg: same key as Comfy Router, only Z-Image Turbo, a subscription, never tested):
   // its code stays in the server, it just does not appear.
@@ -5995,6 +5997,14 @@ function addFaceDownload(root) {
     { name: 'Anurag Dubey', github: 'anuragdubey2004' },
   ];
 
+  // Sites that feature Kara, shown in the About window ("Featured on"). To add, change or remove one, edit this list:
+  // name (also read aloud), url (the page about Kara there), logo (a file in public/assets, shown on a dark badge).
+  // A site that supplies a ready-made badge: use badge instead of logo (the badge is shown as it is).
+  const FEATURED_ON = [
+    { name: 'Origin Tech', url: 'https://origintech.live/products/kara?o=e29c526', logo: 'assets/featured-origintech.svg' },
+    { name: 'Shaike', url: 'https://shaike.ai/ai-tool/kara/', logo: 'assets/featured-shaike.png' },
+  ];
+
   function openAbout() {
     const body = $('aboutBody');
     body.textContent = '';
@@ -6035,8 +6045,22 @@ function addFaceDownload(root) {
       people.append(a);
     }
     people.append(link(`${REPO}/graphs/contributors`, t('aboutContribAll'), 'about-contrib-all'));
+    const featured = el('div', 'about-featured');
+    featured.append(el('p', 'about-label', t('aboutFeatured')));
+    const featuredRow = el('div', 'about-featured-row');
+    for (const f of FEATURED_ON) {
+      const a = link(f.url, '', `about-featured-logo${f.badge ? ' is-badge' : ''}`);
+      a.title = f.name;
+      a.setAttribute('aria-label', f.name);
+      const img = document.createElement('img');
+      img.src = f.badge || f.logo;
+      img.alt = '';
+      a.append(img);
+      featuredRow.append(a);
+    }
+    featured.append(featuredRow);
     const row = el('div', 'about-links');
-    row.append(link(REPO, t('aboutRepo')), link(`${REPO}/issues/new`, t('aboutFeedback'), 'primary small'), link(SITE, `${t('aboutSite')} · dashdash.design`));
+    row.append(link(REPO, t('aboutRepo')), Object.assign(link(`${REPO}/issues/new`, t('aboutFeedback'), 'primary small'), { title: t('aboutFeedbackNote') }), link(SITE, `${t('aboutSite')} · dashdash.design`));
     const close = el('button', 'ghost small about-close', t('close'));
     close.type = 'button';
     close.addEventListener('click', () => $('about').close());
@@ -6063,7 +6087,12 @@ function addFaceDownload(root) {
       watch.observe($('about'), { attributes: true, attributeFilter: ['open'] });
     });
     demo.append(play, el('span', 'menu-note', t('aboutDemoNote')));
-    body.append(el('p', 'mono', `// Kara${state.cfg.version ? ` · ${t('versionWord')} ${state.cfg.version}` : ''}`), el('p', 'about-text', t('aboutText')), demo, by, people, el('p', 'menu-note', t('aboutLicense')), row, el('p', 'menu-note', t('aboutFeedbackNote')));
+    const zone = (...nodes) => { const z = el('div', 'about-zone'); z.append(...nodes); return z; };
+    body.append(
+      zone(el('p', 'mono', `// Kara${state.cfg.version ? ` · ${t('versionWord')} ${state.cfg.version}` : ''}`), el('p', 'about-text', t('aboutText')), demo),
+      zone(by, row, el('p', 'menu-note', t('aboutLicense'))),
+      zone(featured, people),
+    );
     // The app installed on a computer can update itself from GitHub; the online version is always up to date.
     if (state.cfg.settings && state.cfg.settings.editable) body.append(updateBox(el));
     body.append(close);
@@ -7086,9 +7115,9 @@ function addFaceDownload(root) {
     $('keyLink').textContent = `${t('getKey')}${provider === 'acedata' ? ` (${t('referral')})` : ''} ↗`;
     // Greg's referral links to open an account (the key page above stays direct).
     const comfy = 'https://www.comfy.org/?via=gregoire';
-    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ', kie: 'https://kie.ai/?ref=8e17eca13aea7bb298d93472c28f288f', acedata: 'https://share.acedata.cloud/1uNnVPU0Yq' };
+    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ', kie: 'https://kie.ai/?ref=8e17eca13aea7bb298d93472c28f288f', acedata: 'https://share.acedata.cloud/1uNnVPU0Yq', wavespeed: 'https://wavespeed.ai/?ref=dashdash' };
     // The others have no referral link: a plain account page, so nobody is left without a way in.
-    const PLAIN_JOIN = { fal: 'https://fal.ai/login', wavespeed: 'https://wavespeed.ai', replicate: 'https://replicate.com/signin', bfl: 'https://dashboard.bfl.ai', imagineart: 'https://platform.imagine.art', openrouter: 'https://openrouter.ai' };
+    const PLAIN_JOIN = { fal: 'https://fal.ai/login', replicate: 'https://replicate.com/signin', bfl: 'https://dashboard.bfl.ai', imagineart: 'https://platform.imagine.art', openrouter: 'https://openrouter.ai' };
     const joinHref = JOIN_PAGES[provider] || PLAIN_JOIN[provider];
     let join = $('joinLink');
     if (!join) {
