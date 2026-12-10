@@ -253,7 +253,8 @@
       hairLink: 'Choose the hair colour',
       topUp: 'Add credits',
       accountConnect: 'Connect my ImagineArt account',
-      accountOn: 'ImagineArt account connected ✓ (click to disconnect)',
+      accountOn: '✓ Account connected',
+      accountOnTip: 'Click to disconnect your ImagineArt account',
       accountWait: 'Waiting for the ImagineArt sign-in…',
       accountKeyLabel: 'Or use an API key instead (4 models)',
       onCredits: 'on your credits',
@@ -704,7 +705,8 @@
       hairLink: 'Choisir la couleur des cheveux',
       topUp: 'Recharger des crédits',
       accountConnect: 'Connecter mon compte ImagineArt',
-      accountOn: 'Compte ImagineArt connecté ✓ (cliquer pour déconnecter)',
+      accountOn: '✓ Compte connecté',
+      accountOnTip: 'Cliquer pour déconnecter votre compte ImagineArt',
       accountWait: 'En attente de la connexion à ImagineArt…',
       accountKeyLabel: 'Ou utiliser une clé API à la place (4 modèles)',
       onCredits: 'sur vos crédits',
@@ -7268,7 +7270,10 @@ function addFaceDownload(root) {
     const accountOn = !!(info.accounts && info.accounts.imagineart);
     acct.hidden = $('keyRow').hidden || provider !== 'imagineart' || !info.editable;
     acct.textContent = accountOn ? t('accountOn') : t('accountConnect');
+    acct.title = accountOn ? t('accountOnTip') : '';
     acct.onclick = accountOn ? disconnectAccount : connectAccount;
+    // Already signed in: no "create an account" button next to it.
+    if (accountOn && provider === 'imagineart') join.hidden = true;
     $('keyButtons').hidden = $('keyLink').hidden && join.hidden && top.hidden && bonus.hidden && acct.hidden;
     $('forgetKey').hidden = $('keyRow').hidden || !saved;
     $('settingsNote').textContent = info.byok ? t('byokNote') : provider !== 'local' && info.editable ? t('localNote') : '';
