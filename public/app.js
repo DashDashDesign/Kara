@@ -193,6 +193,8 @@
       refModes: { sheet: 'sheet of this character', inspire: 'inspired by it' },
       payeeTip: 'These images are made and billed by {p}.',
       payeeFree: 'These images are made on your own machine, for free.',
+      localSetupDone: 'Set up complete: ready to use',
+      localSetupTodo: 'Set up in progress',
       localSteps: ['Install ComfyUI Desktop (free) from {link}, then start it.', 'Leave it open in the background: the dot at the top turns green.', 'Open the Model window, choose "Your machine" and click "Install" on the model you want: its size is shown, once only.'],
       localNoComfy: 'ComfyUI does not answer at this address. Start it, then reopen this panel.',
       localReady: 'Z-Image Turbo is installed in ComfyUI. You can generate for free.',
@@ -249,6 +251,11 @@
       hairLink: 'Choose the hair colour',
       topUp: 'Add credits',
       viewBalance: 'View my {p} balance',
+      manualSave: 'Save this amount',
+      manualTitle: 'Keep track of my balance',
+      manualReset: 'Forget this amount',
+      manualPh: 'Amount',
+      manualNote: "{p} does not let other apps read your balance, so Kara cannot show it by itself. Look at your balance on their site (green button above), then type it here once, in US dollars. From then on Kara takes off the price of each image you make (when the price is known), so the figure stays roughly right. It is an estimate: type it again whenever you want to correct it.",
       guide: 'Guide the image with this drawing',
       guideShort: 'Face drawing',
       layoutGuided: 'Portrait (locked)',
@@ -630,6 +637,8 @@
       refModes: { sheet: 'planche de ce perso', inspire: "s'en inspirer" },
       payeeTip: 'Ces images sont faites et facturées par {p}.',
       payeeFree: 'Ces images sont faites sur votre machine, gratuitement.',
+      localSetupDone: 'Installation terminée : prêt à l\'emploi',
+      localSetupTodo: 'Installation à terminer',
       localSteps: ['Installez ComfyUI Desktop (gratuit) depuis {link}, puis lancez-le.', 'Laissez-le ouvert en arrière-plan : le point en haut passe au vert.', 'Ouvrez la fenêtre Modèle, choisissez « Votre machine » et cliquez sur « Installer » sur le modèle voulu : sa taille est indiquée, une seule fois.'],
       localNoComfy: 'ComfyUI ne répond pas à cette adresse. Lancez-le, puis rouvrez ce panneau.',
       localReady: 'Z-Image Turbo est installé dans ComfyUI. Vous pouvez générer gratuitement.',
@@ -686,6 +695,11 @@
       hairLink: 'Choisir la couleur des cheveux',
       topUp: 'Recharger des crédits',
       viewBalance: 'Voir mon solde {p}',
+      manualSave: 'Enregistrer ce montant',
+      manualTitle: 'Suivre mon solde',
+      manualReset: 'Effacer ce montant',
+      manualPh: 'Montant',
+      manualNote: "{p} ne laisse pas les autres applis lire votre solde, donc Kara ne peut pas l'afficher toute seule. Regardez votre solde sur leur site (bouton vert ci-dessus), puis tapez-le ici une seule fois, en dollars américains. Ensuite Kara retire le prix de chaque image que vous faites (quand le prix est connu), pour que le chiffre reste à peu près juste. C'est une estimation : retapez-le quand vous voulez le corriger.",
       guide: "Guider l'image avec ce dessin",
       guideShort: 'Dessin du visage',
       layoutGuided: 'Portrait (verrouillé)',
@@ -3952,6 +3966,7 @@ function addFaceDownload(root) {
       showProgress('');
       if (made) {
         measureCost(creditsBefore, engineUsed, prov, made);
+        takeOffManual(prov, engineUsed, made);
         loadBalances();
       }
       if (errors.length) showError(made ? `${made}/${count} · ${errors[0]}` : errors[0]);
@@ -4879,6 +4894,28 @@ function addFaceDownload(root) {
     return row;
   }
 
+  // Use model m with provider p, close the window: the provider pill at the top follows (name and balance).
+  function pickModelWith(m, provider) {
+    state.model = m.id;
+    store('kara-model', m.id);
+    store(`kara-prov-${m.id}`, provider);
+    userProvider = provider;
+    refreshStatus();
+    syncBalances();
+    $('modelDlg').close();
+    // A short pulse of the Model button confirms the choice.
+    const mb = $('modelBtn');
+    mb.classList.remove('pulse');
+    void mb.offsetWidth;
+    mb.classList.add('pulse');
+    setTimeout(() => mb.classList.remove('pulse'), 900);
+    renderModels();
+    renderAdvanced();
+    renderRefs();
+    syncCost();
+    schedulePreview();
+  }
+
   // Use provider p for model m (no key yet: the message that leads to the providers window).
   function chooseProvider(m, p) {
     if (!hasKeyFor(p)) {
@@ -4887,7 +4924,7 @@ function addFaceDownload(root) {
     }
     store(`kara-prov-${m.id}`, p);
     if (m.id === state.model) useProvider(p);
-    else renderModels();
+    else pickModelWith(m, p);
   }
 
   // The providers of a model, those with a key first, then the cheapest first.
@@ -5236,24 +5273,7 @@ function addFaceDownload(root) {
         showKeyNotice(provider, m);
         return;
       }
-      state.model = m.id;
-      store('kara-model', m.id);
-      store(`kara-prov-${m.id}`, provider);
-      userProvider = provider;
-      refreshStatus();
-      syncBalances();
-      $('modelDlg').close();
-      // A short pulse of the Model button confirms the choice.
-      const mb = $('modelBtn');
-      mb.classList.remove('pulse');
-      void mb.offsetWidth;
-      mb.classList.add('pulse');
-      setTimeout(() => mb.classList.remove('pulse'), 900);
-      renderModels();
-      renderAdvanced();
-      renderRefs();
-      syncCost();
-      schedulePreview();
+      pickModelWith(m, provider);
     });
     return b;
   }
@@ -7070,14 +7090,65 @@ function addFaceDownload(root) {
     // Its models can be looked at before any key is saved.
     button(t('provModels'), () => openModels(provider));
     if (!isReady(provider)) return;
-    if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount))) {
+    if (BALANCE_PAGES[provider] && !(balances[provider] && Number.isFinite(balances[provider].amount) && !balances[provider].manual)
+        || (MANUAL_BALANCE.includes(provider) && BALANCE_PAGES[provider])) {
       const a = document.createElement('a');
-      a.className = 'ghost small key-btn';
+      a.className = 'ghost small key-btn balance-link';
       a.href = BALANCE_PAGES[provider];
       a.target = '_blank';
       a.rel = 'noopener';
       a.textContent = `${t('viewBalance').replace('{p}', shortName(provider))} ↗`;
       actions.append(a);
+    }
+    if (MANUAL_BALANCE.includes(provider)) {
+      // A small card under the buttons: why, then the amount, then what the buttons do.
+      const card = document.createElement('div');
+      card.className = 'manual-card';
+      const title = document.createElement('strong');
+      title.textContent = t('manualTitle');
+      const note = document.createElement('p');
+      note.textContent = t('manualNote').replace('{p}', shortName(provider));
+      const row = document.createElement('div');
+      row.className = 'manual-wrap';
+      const box = document.createElement('span');
+      box.className = 'manual-field';
+      const sign = document.createElement('span');
+      sign.textContent = '$';
+      sign.setAttribute('aria-hidden', 'true');
+      const field = document.createElement('input');
+      field.type = 'number';
+      field.min = '0';
+      field.step = '0.01';
+      field.className = 'manual-balance';
+      field.placeholder = t('manualPh');
+      field.setAttribute('aria-label', t('manualPh'));
+      box.append(sign, field);
+      const save = document.createElement('button');
+      save.type = 'button';
+      save.className = 'ghost small';
+      save.textContent = t('manualSave');
+      save.addEventListener('click', () => {
+        const n = Number(String(field.value).replace(',', '.'));
+        if (field.value === '' || !Number.isFinite(n) || n < 0) return;
+        setManualBalance(provider, n);
+        field.value = '';
+        loadBalances();
+      });
+      row.append(box, save);
+      if (manualBalance(provider)) {
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'ghost small manual-reset';
+        reset.textContent = t('manualReset');
+        reset.addEventListener('click', () => {
+          store(manualKey(provider), '');
+          balances[provider] = { error: 'unsupported' };
+          loadBalances();
+        });
+        row.append(reset);
+      }
+      card.append(title, note, row);
+      actions.append(card);
     }
   }
 
@@ -7475,6 +7546,14 @@ function addFaceDownload(root) {
     const size = total.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US', { maximumFractionDigits: 0 });
     const steps = $('localSteps');
     steps.textContent = '';
+    // Each step shows a light, lit when done; once all are done the whole box turns green. Step 3 counts as done once a model is on this machine.
+    const doneAt = [!!st.comfy, !!st.comfy, !!st.comfy && (st.files || []).some((f) => f.present)];
+    const allDone = doneAt.every(Boolean);
+    steps.classList.toggle('all-done', allDone);
+    const sum = document.createElement('li');
+    sum.className = `sum${allDone ? ' done' : ''}`;
+    sum.textContent = t(allDone ? 'localSetupDone' : 'localSetupTodo');
+    steps.appendChild(sum);
     t('localSteps').forEach((text, i) => {
       const li = document.createElement('li');
       const [before, after] = text.replace('{gb}', size || '20').split('{link}');
@@ -7487,7 +7566,7 @@ function addFaceDownload(root) {
         a.textContent = 'comfy.org/download';
         li.append(a, after);
       }
-      li.classList.toggle('done', !!st.comfy && i < 2);
+      li.classList.toggle('done', doneAt[i]);
       steps.appendChild(li);
     });
     $('localState').textContent = !st.comfy ? t('localNoComfy') : '';
@@ -7541,7 +7620,7 @@ function addFaceDownload(root) {
         const [first, second] = moneyMode() === 'credits' ? [credits, usd] : [usd, credits];
         return full ? `${first} (${second})` : first;
       }
-      const cash = new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: b.unit || 'USD' }).format(b.amount);
+      const cash = (b.manual ? '≈ ' : '') + new Intl.NumberFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { style: 'currency', currency: b.unit || 'USD' }).format(b.amount);
       // A provider that gives both (ToAPIs, Comfy Router): the switch picks, and neither is an estimate.
       if (!Number.isFinite(b.credits)) return cash;
       const own = `${b.credits.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US')} ${t('credits')}`;
@@ -7570,7 +7649,33 @@ function addFaceDownload(root) {
   };
 
   // Where to read the balance when the provider does not give it.
-  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing', acedata: 'https://platform.acedata.cloud/console/applications', openrouter: 'https://openrouter.ai/settings/credits', imagineart: 'https://platform.imagine.art', higgsfield: 'https://console.higgsfield.ai' };
+  const BALANCE_PAGES = { magnific: 'https://www.magnific.com/user/my-subscriptions', router: 'https://platform.comfy.org', cloud: 'https://platform.comfy.org', replicate: 'https://replicate.com/account/billing', acedata: 'https://platform.acedata.cloud/console/applications', openrouter: 'https://openrouter.ai/settings/credits', imagineart: 'https://platform.imagine.art/billing', bfl: 'https://dashboard.bfl.ai', higgsfield: 'https://console.higgsfield.ai' };
+
+  // Providers that give no balance to other apps: the user types it once, Kara takes off the price of each image.
+  const MANUAL_BALANCE = ['imagineart', 'replicate', 'acedata', 'openrouter', 'higgsfield'];
+  const manualKey = (p) => `kara-manual-${p}`;
+  function manualBalance(p) {
+    try {
+      const v = JSON.parse(read(manualKey(p)) || 'null');
+      return v && Number.isFinite(v.amount) ? v : null;
+    } catch (err) {
+      return null;
+    }
+  }
+  function setManualBalance(p, amount) {
+    store(manualKey(p), JSON.stringify({ amount: Math.max(0, Math.round(amount * 1000) / 1000), at: Date.now() }));
+  }
+  // After images: the known price of one image, times the images made.
+  function takeOffManual(provider, engine, images) {
+    const typed = manualBalance(provider);
+    const price = engine && engine.price;
+    if (!typed || !MANUAL_BALANCE.includes(provider) || !price) return;
+    // Only prices in dollars are known: a fixed price, one per resolution, or per megapixel.
+    const one = price.usd != null ? price.usd
+      : price.usdByRes ? price.usdByRes[resolutionId(engine)]
+      : price.usdPerMp != null && state.size ? (price.usdPerMp * state.size[0] * state.size[1]) / 1e6 : null;
+    if (Number.isFinite(one)) setManualBalance(provider, typed.amount - one * images);
+  }
 
   async function loadBalances() {
     const info = state.cfg.settings || {};
@@ -7584,6 +7689,9 @@ function addFaceDownload(root) {
         } catch (err) {
           balances[id] = { error: 'http' };
         }
+        // No balance from the provider: the figure typed by the user, minus the images made since.
+        const typed = manualBalance(id);
+        if (typed && MANUAL_BALANCE.includes(id) && balances[id] && !Number.isFinite(balances[id].amount) && ['unsupported', 'noright', 'http'].includes(balances[id].error)) balances[id] = { amount: typed.amount, unit: 'USD', manual: true };
       })
     );
     syncBalances();
@@ -7609,6 +7717,8 @@ function addFaceDownload(root) {
       mark.textContent = '';
       if (userProvider) mark.appendChild(logo(userProvider, shortName(userProvider).slice(0, 2), 'small'));
     }
+    // The light only matters for ComfyUI on this machine (green when it answers, red when it does not).
+    $('dot').hidden = userProvider !== 'local';
     $('statusLabel').textContent = t('budgetLabel');
     // The tooltip in plain words: what the pill is, whether the provider answers, what is left (no technical details).
     const who = userProvider ? shortName(userProvider) : '';
@@ -8526,6 +8636,12 @@ function addFaceDownload(root) {
       }
       if (typing) return;
       const key = e.key.toLowerCase();
+      // M opens the models window (not while another window is open).
+      if (key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && !document.querySelector('dialog[open]')) {
+        e.preventDefault();
+        openModels();
+        return;
+      }
       if ((e.ctrlKey || e.metaKey) && ((e.shiftKey && key === 'z') || key === 'y')) {
         e.preventDefault();
         redo();

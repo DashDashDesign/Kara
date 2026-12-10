@@ -9,12 +9,15 @@ Each version, newest first. The section of a version is also the text of its rel
 - Five models that run on your own machine, free: FLUX 2 Klein 4B and 9B, FLUX.2 dev (very heavy, about 54 GB: Kara asks before installing it), Krea 2 Turbo and Krea 2 Raw. Text only for now.
 - Models window: a switch "Online / Local" at the top of the left column. In "Local", every model you can install is shown, the ones not installed yet are greyed with their download size.
 - Models window: sorted by "New" by default (the latest additions first), with a short pulse of the Model button when you pick a model.
+- Balance typed by hand for the providers that do not give theirs to other apps (ImagineArt, Replicate, AceDataCloud, OpenRouter, Higgsfield): you type it once, in US dollars, and Kara takes off the price of each image. A button clears it.
+- Press M anywhere to open the models window. Choosing a provider under another model picks that model with that provider, and the provider at the top follows.
 - Models window: the description at the bottom is bigger. It shows how the model is offered (API or open), its licence as a link with a one-line explanation of what it allows, and the providers that run it, with their logos.
 
 ### Changed
 - Models window: the "Open weights" box is gone (the badge stays on each model). "Accepts reference images" only shows in "Online", and the "Add a model" button comes after the providers, also in "Online" only.
 - The "Remember on this device" box for keys is shown once, at the bottom of the providers list, instead of under each provider.
 - Typing anywhere in the models window goes straight to the search field.
+- Providers window: bigger, "Forget my key" in dark red, a clearer "Your machine" page (each step has a light, the box turns green when everything is set up), and the connection light at the top only shows for ComfyUI on your machine (red when it does not answer).
 
 ### Fixed
 - The "No fal API key" banner no longer greets you on a first visit.

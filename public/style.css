@@ -1216,7 +1216,7 @@ body.layout-side .menu-tools{box-shadow:none;padding-bottom:16px}
 /* ---------- Models and providers: two large windows ---------- */
 dialog.sheet{width:min(1240px,calc(100vw - 64px));height:min(860px,calc(100dvh - 64px));max-width:none;max-height:none;padding:0;overflow:hidden;background:#141416;color:var(--txt);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-carte);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog.sheet::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
-dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc(100dvh - 64px))}
+dialog.providers-sheet{width:min(1040px,calc(100vw - 48px));height:min(860px,calc(100dvh - 40px))}
 .sheet-body{display:flex;flex-direction:column;width:100%;height:100%;min-height:0}
 .sheet-head{flex:none;display:flex;align-items:center;gap:12px 16px;padding:14px 16px 14px 20px;border-bottom:1px solid var(--bord)}
 .sheet-head .mono{flex:none;min-width:190px}
@@ -1514,3 +1514,37 @@ dialog.providers-sheet{width:min(960px,calc(100vw - 64px));height:min(720px,calc
 .model-info .mi-via{display:flex;align-items:center;gap:6px;font:500 11px var(--mono);color:var(--txt-60);white-space:nowrap}
 .model-info .mi-prov{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 3px;border:1px solid var(--bord);border-radius:999px}
 .model-info .mi-lic-note{margin:5px 0 0;font-size:12.5px;line-height:17px;color:var(--txt-72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.manual-wrap { display: flex; flex-basis: 100%; align-items: center; gap: 10px; }
+.manual-field { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--bord); border-radius: 999px; padding: 6px 16px; font: 500 13px var(--corps); color: var(--txt-72); }
+.manual-field:focus-within { border-color: var(--accent); }
+.manual-balance { width: 11rem; font: inherit; color: var(--txt); background: transparent; border: 0; outline: 0; padding: 0; -moz-appearance: textfield; appearance: textfield; }
+.manual-balance::-webkit-outer-spin-button, .manual-balance::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.manual-note { flex-basis: 100%; opacity: .75; font-size: .8rem; line-height: 1.4; }
+.balance-link { border-color: rgba(62,207,96,.7); color: var(--accent); }
+#forgetKey { border-color: #8f2a2a; color: #e07070; background: rgba(143,42,42,.18); }
+#forgetKey:hover { border-color: #c03a3a; color: #fff; background: #8f2a2a; }
+
+
+.manual-field .manual-balance { width: 7rem !important; height: auto !important; padding: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 0 !important; }
+.prov-total-chips { flex-wrap: nowrap; }
+.prov-total-chips button { flex: 0 1 40px; min-width: 0; }
+.prov-total-chips button .logo.big { width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 0; }
+
+.manual-card { flex-basis: 100%; display: grid; gap: 8px; margin-top: 6px; padding: 14px 16px; border: 1px solid var(--bord); border-radius: 12px; background: rgba(255,255,255,.03); }
+.manual-card strong { font: 600 14px var(--corps); color: var(--txt); }
+.manual-card p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--txt-72); }
+.manual-card .manual-wrap { margin-top: 4px; flex-wrap: wrap; }
+.manual-reset { border-color: #8f2a2a; color: #e07070; }
+.manual-reset:hover { border-color: #c03a3a; color: #fff; background: #8f2a2a; }
+
+
+.status-mark .dot[hidden] { display: none; }
+.status-mark .dot.off { background: #d64545; }
+.local-steps { list-style: none; padding: 12px 14px; border: 1px solid var(--bord); border-radius: 12px; }
+.local-steps.all-done { border-color: rgba(62,207,96,.55); background: rgba(62,207,96,.06); }
+.local-steps li { position: relative; padding-left: 22px; text-decoration: none !important; color: var(--txt-72) !important; }
+.local-steps li::before { content: ''; position: absolute; left: 0; top: .45em; width: 9px; height: 9px; border-radius: 50%; background: #555; }
+.local-steps li.done::before { background: var(--accent); box-shadow: 0 0 0 4px rgba(62,207,96,.18); }
+.local-steps li.sum { font-weight: 600; color: var(--txt) !important; }
+.local-steps li.sum.done { color: var(--accent) !important; }
