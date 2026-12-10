@@ -4455,7 +4455,7 @@ function addFaceDownload(root) {
   const ORDER = ['kie', 'fal', 'router', 'magnific', 'wavespeed', 'bfl', 'replicate', 'imagineart', 'toapis', 'acedata', 'openrouter', 'higgsfield', 'cloud', 'local'];
   // How providers are listed on screen: the three Comfy ways first, then the other APIs.
   // Shown first: this computer, then the providers with a referral link, then the others.
-  const SHOWN = ['local', 'router', 'kie', 'magnific', 'toapis', 'acedata', 'higgsfield', 'wavespeed', 'fal', 'replicate', 'bfl', 'imagineart', 'openrouter'];
+  const SHOWN = ['local', 'router', 'kie', 'magnific', 'toapis', 'acedata', 'wavespeed', 'higgsfield', 'fal', 'replicate', 'bfl', 'imagineart', 'openrouter'];
 
   // Comfy Cloud is not offered (30/10, Greg: same key as Comfy Router, only Z-Image Turbo, a subscription, never tested):
   // its code stays in the server, it just does not appear.
@@ -7107,7 +7107,7 @@ function addFaceDownload(root) {
       // Greg's referral link: leads to platform.acedata.cloud.
       acedata: 'https://share.acedata.cloud/1uNnVPU0Yq',
       openrouter: 'https://openrouter.ai/settings/keys',
-      higgsfield: 'https://console.higgsfield.ai',
+      higgsfield: 'https://open.higgsfield.ai/api-keys',
     };
     $('keyLink').hidden = $('keyRow').hidden || !KEY_PAGES[provider];
     $('keyLink').href = KEY_PAGES[provider] || '#';
@@ -7115,9 +7115,9 @@ function addFaceDownload(root) {
     $('keyLink').textContent = `${t('getKey')}${provider === 'acedata' ? ` (${t('referral')})` : ''} ↗`;
     // Greg's referral links to open an account (the key page above stays direct).
     const comfy = 'https://www.comfy.org/?via=dashdash';
-    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, higgsfield: 'https://higgsfield.ai?fpr=gregoire-fb3748', toapis: 'https://toapis.com/login?aff=OtkJ', kie: 'https://kie.ai/?ref=8e17eca13aea7bb298d93472c28f288f', acedata: 'https://share.acedata.cloud/1uNnVPU0Yq', wavespeed: 'https://wavespeed.ai/?ref=dashdash' };
+    const JOIN_PAGES = { magnific: 'https://referral.magnific.com/mzLVKcD', cloud: comfy, router: comfy, toapis: 'https://toapis.com/login?aff=OtkJ', kie: 'https://kie.ai/?ref=8e17eca13aea7bb298d93472c28f288f', acedata: 'https://share.acedata.cloud/1uNnVPU0Yq', wavespeed: 'https://wavespeed.ai/?ref=dashdash' };
     // The others have no referral link: a plain account page, so nobody is left without a way in.
-    const PLAIN_JOIN = { fal: 'https://fal.ai/login', replicate: 'https://replicate.com/signin', bfl: 'https://dashboard.bfl.ai', imagineart: 'https://platform.imagine.art', openrouter: 'https://openrouter.ai' };
+    const PLAIN_JOIN = { fal: 'https://fal.ai/login', replicate: 'https://replicate.com/signin', bfl: 'https://dashboard.bfl.ai', imagineart: 'https://platform.imagine.art', openrouter: 'https://openrouter.ai', higgsfield: 'https://open.higgsfield.ai' };
     const joinHref = JOIN_PAGES[provider] || PLAIN_JOIN[provider];
     let join = $('joinLink');
     if (!join) {
@@ -7549,7 +7549,7 @@ function addFaceDownload(root) {
     toapis: 'https://toapis.com/dashboard/billing',
     acedata: 'https://platform.acedata.cloud',
     openrouter: 'https://openrouter.ai/settings/credits',
-    higgsfield: 'https://console.higgsfield.ai',
+    higgsfield: 'https://open.higgsfield.ai',
   };
 
   // Where to read the balance when the provider does not give it.
